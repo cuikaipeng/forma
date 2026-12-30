@@ -9,7 +9,7 @@ import webbrowser
 from pathlib import Path
 from typing import List, Optional
 
-from forma.engine import diff_reports, scan_repository
+from forma.engine import diff_reports, parse_remote_target, scan_target
 from forma.model import FormaReport
 from forma.model.version import __version__
 from forma.themes import get_theme, list_themes
@@ -28,11 +28,12 @@ def _build_parser() -> argparse.ArgumentParser:
 
     sub = parser.add_subparsers(dest="command")
 
-    # scan (default command when given a path directly)
-    p_scan = sub.add_parser("scan", help="Scan a repository and generate an interactive 3D HTML view.")
-    p_scan.add_argument("path", nargs="?", default=".", help="Path to target repository (default: .)")
+    # scan (default command when given a path or remote URL directly)
+    p_scan = sub.add_parser("scan", help="Scan a local repo or remote GitHub URL and generate an interactive 3D view.")
+    p_scan.add_argument("path", nargs="?", default=".", help="Local path, GitHub URL, or owner/repo shorthand (default: .)")
     p_scan.add_argument("-t", "--theme", default="galaxy", help="Visual theme name (default: galaxy)")
     p_scan.add_argument("-o", "--out", default="", help="Output HTML path (default: .forma/<repo>-<theme>.html)")
+    p_scan.add_argument("--ref", default="", help="Optional branch or tag when scanning a remote repository")
     p_scan.add_argument("--embed", action="store_true", help="Render compact inline embed HTML (<=412px height)")
     p_scan.add_argument("--open", dest="open_browser", action="store_true", help="Open generated HTML in browser")
     p_scan.add_argument("--snapshot", default="", help="Also save FormaReport JSON snapshot to this path")
@@ -41,10 +42,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p_scan.add_argument("--ignore", action="append", default=[], help="Extra directory name to ignore (repeatable)")
 
     # timeline
-    p_tl = sub.add_parser("timeline", help="Sample Git history and render an interactive architecture evolution view.")
-    p_tl.add_argument("path", nargs="?", default=".", help="Path to target Git repository (default: .)")
+    p_tl = sub.add_parser("timeline", help="Sample Git history (local or remote) and render an evolution view.")
+    p_tl.add_argument("path", nargs="?", default=".", help="Local Git repo, GitHub URL, or owner/repo shorthand (default: .)")
     p_tl.add_argument("-t", "--theme", default="plan", help="Visual theme name (default: plan)")
     p_tl.add_argument("-n", "--commits", type=int, default=8, help="Number of historical commits to sample (2-20, default: 8)")
+    p_tl.add_argument("--ref", default="", help="Optional branch or tag when scanning a remote repository")
     p_tl.add_argument("-o", "--out", default="", help="Output HTML path (default: .forma/<repo>-<theme>-timeline.html)")
     p_tl.add_argument("--embed", action="store_true", help="Render compact inline embed HTML")
     p_tl.add_argument("--open", dest="open_browser", action="store_true", help="Open generated HTML in browser")
@@ -53,7 +55,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
     # inspect
     p_insp = sub.add_parser("inspect", help="Print fast architecture health summary without writing HTML.")
-    p_insp.add_argument("path", nargs="?", default=".", help="Path to target repository (default: .)")
+    p_insp.add_argument("path", nargs="?", default=".", help="Local path, GitHub URL, or owner/repo shorthand (default: .)")
+    p_insp.add_argument("--ref", default="", help="Optional branch or tag when scanning a remote repository")
     p_insp.add_argument("--json", dest="print_json", action="store_true", help="Output FormaReport JSON")
     p_insp.add_argument("--snapshot", default="", help="Save FormaReport JSON snapshot to this path")
     p_insp.add_argument("--ignore", action="append", default=[], help="Extra directory name to ignore (repeatable)")
@@ -89,18 +92,24 @@ def _load_or_scan(target: str) -> FormaReport:
     if p.is_file() and p.suffix.lower() == ".json":
         raw = json.loads(p.read_text(encoding="utf-8"))
         return FormaReport.from_dict(raw)
-    return scan_repository(p)
+    return scan_target(target)
+
+
+def _default_output_base(target: str) -> Path:
+    if parse_remote_target(target) is not None:
+        return Path.cwd()
+    return Path(target).resolve()
 
 
 def _cmd_scan(args: argparse.Namespace) -> int:
     theme = get_theme(args.theme)
-    repo = Path(args.path).resolve()
     tl_count = getattr(args, "timeline", 0) or 0
-    report = scan_repository(
-        repo,
+    report = scan_target(
+        args.path,
         extra_ignore=args.ignore,
         include_timeline=tl_count > 1,
         timeline_frames=max(2, tl_count) if tl_count > 1 else 8,
+        ref=(args.ref or None),
     )
 
     if args.snapshot:
@@ -111,10 +120,11 @@ def _cmd_scan(args: argparse.Namespace) -> int:
             encoding="utf-8",
         )
 
+    out_base = _default_output_base(args.path)
     out_path = (
         Path(args.out)
         if args.out
-        else (repo / ".forma" / f"{report.summary.repo_name}-{theme.info.name}.html")
+        else (out_base / ".forma" / f"{report.summary.repo_name}-{theme.info.name}.html")
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     html_content = theme.render(report, embed=args.embed)
@@ -131,7 +141,7 @@ def _cmd_scan(args: argparse.Namespace) -> int:
 
 
 def _cmd_inspect(args: argparse.Namespace) -> int:
-    report = scan_repository(Path(args.path), extra_ignore=args.ignore)
+    report = scan_target(args.path, extra_ignore=args.ignore, ref=(args.ref or None))
     if args.snapshot:
         snap_path = Path(args.snapshot)
         snap_path.parent.mkdir(parents=True, exist_ok=True)
@@ -163,17 +173,18 @@ def _cmd_diff(args: argparse.Namespace) -> int:
 
 def _cmd_timeline(args: argparse.Namespace) -> int:
     theme = get_theme(args.theme)
-    repo = Path(args.path).resolve()
-    report = scan_repository(
-        repo,
+    report = scan_target(
+        args.path,
         extra_ignore=args.ignore,
         include_timeline=True,
         timeline_frames=args.commits,
+        ref=(args.ref or None),
     )
+    out_base = _default_output_base(args.path)
     out_path = (
         Path(args.out)
         if args.out
-        else (repo / ".forma" / f"{report.summary.repo_name}-{theme.info.name}-timeline.html")
+        else (out_base / ".forma" / f"{report.summary.repo_name}-{theme.info.name}-timeline.html")
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(theme.render(report, embed=args.embed), encoding="utf-8")
@@ -204,6 +215,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.command == "timeline":
             return _cmd_timeline(args)
         return _cmd_scan(args)
-    except (FileNotFoundError, KeyError, ValueError) as exc:
+    except (FileNotFoundError, KeyError, RuntimeError, ValueError) as exc:
         print(f"forma error: {exc}", file=sys.stderr)
         return 1

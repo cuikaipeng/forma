@@ -58,7 +58,8 @@ AI 写代码极其擅长把**局部**写得漂漂亮亮——命名工整、注�
 
 ## 核心特性
 
-- **零第三方依赖确定性内核** — 纯 Python 3.9+ 标准库（`dependencies = []`），1～3 秒完成中大型仓库扫描，分数完全可复现。
+- **零第三方依赖确定性内核** — 纯 Python 3.9+ 标准库（`dependencies = []`），支持本地目录与线上 GitHub/Git 仓库，秒级扫描、分数完全可复现。
+- **直接分析线上 GitHub 仓库** — 支持传入 `https://github.com/owner/repo`、`/tree/<branch>`、SSH 地址或 `owner/repo` 简写；自动临时浅克隆、出图后自动清理临时目录。
 - **多语言静态分析器** — 内置 **Go / TypeScript & JavaScript / Python / Swift / Rust / Java & Kotlin** 扫描器及通用语言兜底。
 - **0–100 美感评分 + MIT 公理设计双轴** — 透明的五维中文评分，同时映射到 MIT 公理设计（Axiomatic Design）两大公理：**独立性（Independence）**与**信息纯度（Information Quality）**。
 - **「真实态 vs 理想修缮」一键变形对比** — 点击切换即可亲眼看到巨型失衡模块被拆解归位、护盾点亮后的黄金形态与预期提分。
@@ -80,8 +81,12 @@ cd forma
 # 生成当前仓库的「古建营造舆图」并在浏览器打开
 python3 -m forma . -t plan --open
 
-# 抽样 10 个历史 Git 提交，回放仓库架构演化时间轴
-python3 -m forma timeline /path/to/your/repo -t plan -n 10 --open
+# 直接分析任意线上 GitHub 仓库（自动临时浅克隆并在扫描后清理）
+python3 -m forma https://github.com/cuikaipeng/forma -t plan --open
+python3 -m forma cuikaipeng/forma -t city --open
+
+# 抽样 10 个历史 Git 提交，回放本地或线上仓库架构演化时间轴
+python3 -m forma timeline https://github.com/owner/repo -t plan -n 10 --open
 
 # 终端极速体检（不写 HTML）
 python3 -m forma inspect /path/to/your/repo
@@ -105,7 +110,12 @@ forma /path/to/repo -t tower --open     # 3D 全息圣城
 forma /path/to/repo -t bonsai --open    # 3D 圣树灵岛
 forma /path/to/repo -t city --open      # 3D 夜之城 NIGHT CITY
 
-# 为任意主题开启 Git 演化时间轴
+# 直接扫描线上 GitHub 仓库（支持完整 URL、/tree/<分支>、--ref 或 owner/repo 简写）
+forma https://github.com/owner/repo -t plan --open
+forma owner/repo -t galaxy --open
+forma timeline https://github.com/owner/repo -t plan -n 8 --open
+
+# 为任意本地或线上主题开启 Git 演化时间轴
 forma timeline /path/to/repo -t plan -n 8 --open
 forma /path/to/repo -t city --timeline 8 --open
 ```

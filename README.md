@@ -58,7 +58,8 @@ And the flagship light-mode theme shown at the top:
 
 ## Key Features
 
-- **Zero-Dependency Deterministic Core** — Pure Python 3.9+ standard library (`dependencies = []`). Scans medium-to-large repos in 1–3 seconds with 100% reproducible scores.
+- **Zero-Dependency Deterministic Core** — Pure Python 3.9+ standard library (`dependencies = []`). Scans local directories or online GitHub/Git repositories in seconds with 100% reproducible scores.
+- **Analyze Online GitHub Repos Directly** — Pass any `https://github.com/owner/repo`, `/tree/<branch>`, SSH URL, or `owner/repo` shorthand; `forma` performs an ephemeral shallow clone and cleans up automatically.
 - **Multi-Language Static Analyzers** — Built-in scanners for **Go, TypeScript / JavaScript, Python, Swift, Rust, Java / Kotlin**, plus a generic fallback analyzer.
 - **0–100 Beauty Score + MIT Axiomatic Design** — Transparent 5-dimension scoring paired with Nam P. Suh's two design axioms: **Independence** (decoupling & acyclicity) and **Information Quality** (low entropy, bounded size & test shields).
 - **Real vs. Ideal Refactoring Morph** — Toggle one button in any 3D view to watch bloated giants split into balanced companion modules and preview the projected score lift.
@@ -80,8 +81,12 @@ cd forma
 # Generate a Classical Chinese Architectural Plan and open in your browser
 python3 -m forma . -t plan --open
 
-# Replay Git evolution across 10 sampled historical commits
-python3 -m forma timeline /path/to/your/repo -t plan -n 10 --open
+# Analyze an online GitHub repository directly (auto shallow-clone & cleanup)
+python3 -m forma https://github.com/cuikaipeng/forma -t plan --open
+python3 -m forma cuikaipeng/forma -t city --open
+
+# Replay Git evolution across 10 sampled historical commits (local or remote!)
+python3 -m forma timeline https://github.com/owner/repo -t plan -n 10 --open
 
 # Fast terminal health inspection (no HTML written)
 python3 -m forma inspect /path/to/your/repo
@@ -105,7 +110,12 @@ forma /path/to/repo -t tower --open     # Holographic Citadel
 forma /path/to/repo -t bonsai --open    # World-Tree Island
 forma /path/to/repo -t city --open      # Night City
 
-# Add Git timeline playback to any theme
+# Scan any online GitHub repo (supports full URL, /tree/<branch>, --ref, or owner/repo)
+forma https://github.com/owner/repo -t plan --open
+forma owner/repo -t galaxy --open
+forma timeline https://github.com/owner/repo -t plan -n 8 --open
+
+# Add Git timeline playback to any local or remote theme
 forma timeline /path/to/repo -t plan -n 8 --open
 forma /path/to/repo -t city --timeline 8 --open
 ```

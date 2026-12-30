@@ -11,6 +11,7 @@ from forma.model import FormaReport, RepoSummary
 
 from .graph import build_graph
 from .layout import compute_layout
+from .remote import resolve_target
 from .scoring import compute_beauty_score
 from .timeline import collect_git_timeline
 
@@ -23,8 +24,10 @@ def scan_repository(
     *,
     include_timeline: bool = False,
     timeline_frames: int = 8,
+    repo_name_override: Optional[str] = None,
+    repo_path_display: Optional[str] = None,
 ) -> FormaReport:
-    """Scan any repository deterministically into a theme-agnostic FormaReport."""
+    """Scan a local repository directory deterministically into a theme-agnostic FormaReport."""
     root = repo_path.resolve()
     if not root.exists() or not root.is_dir():
         raise FileNotFoundError(f"Repository path does not exist or is not a directory: {root}")
@@ -35,8 +38,8 @@ def scan_repository(
     companions = compute_layout(graph)
 
     summary = RepoSummary(
-        repo_name=root.name,
-        repo_path=str(root),
+        repo_name=repo_name_override or root.name,
+        repo_path=repo_path_display or str(root),
         languages=graph.languages,
         prod_files=graph.prod_files,
         prod_loc=graph.prod_loc,
@@ -74,3 +77,27 @@ def scan_repository(
             extra_ignore=extra_ignore,
         )
     return report
+
+
+def scan_target(
+    target: str,
+    extra_ignore: Optional[Iterable[str]] = None,
+    *,
+    include_timeline: bool = False,
+    timeline_frames: int = 8,
+    ref: Optional[str] = None,
+) -> FormaReport:
+    """Scan either a local repository path or a remote GitHub/Git URL."""
+    with resolve_target(
+        target,
+        include_timeline=include_timeline,
+        ref_override=ref,
+    ) as (local_root, remote_spec):
+        return scan_repository(
+            local_root,
+            extra_ignore=extra_ignore,
+            include_timeline=include_timeline,
+            timeline_frames=timeline_frames,
+            repo_name_override=remote_spec.repo_name if remote_spec else None,
+            repo_path_display=remote_spec.display_url if remote_spec else None,
+        )

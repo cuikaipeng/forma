@@ -42,16 +42,16 @@ interactive 3D HTML from the exact same `FormaReport` IR.
 
 ## Workflow 1: Visualize a Repository (Inline 3D Preview)
 
-1. Run the deterministic launcher script against the target repository:
+1. Run the deterministic launcher script against the target local directory **or online GitHub repository** (`https://github.com/owner/repo`, `/tree/<branch>`, or `owner/repo`):
 
    ```bash
-   python3 ./scripts/run_forma.py <repo_path> --theme <galaxy|tower|bonsai|city|plan> --embed -o /tmp/forma-<repo>-<theme>.html
+   python3 ./scripts/run_forma.py <repo_path_or_github_url> --theme <galaxy|tower|bonsai|city|plan> --embed -o /tmp/forma-<repo>-<theme>.html
    ```
 
-   To include Git evolution timeline playback across historical commits:
+   To include Git evolution timeline playback across historical commits (local or remote):
 
    ```bash
-   python3 ./scripts/run_forma.py timeline <repo_path> --theme plan -n 8 --embed -o /tmp/forma-<repo>-timeline.html
+   python3 ./scripts/run_forma.py timeline <repo_path_or_github_url> --theme plan -n 8 --embed -o /tmp/forma-<repo>-timeline.html
    ```
 
    *(Resolve `./scripts/run_forma.py` relative to this skill directory.)*
