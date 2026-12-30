@@ -16,12 +16,14 @@ class TestRemoteTargets(unittest.TestCase):
         self.assertIsNotNone(s1)
         self.assertEqual(s1.clone_url, "https://github.com/cuikaipeng/forma.git")
         self.assertEqual(s1.repo_name, "forma")
+        self.assertEqual(s1.display_name, "cuikaipeng/forma")
         self.assertIsNone(s1.ref)
 
         s2 = parse_remote_target("https://github.com/vercel/next.js/tree/canary")
         self.assertIsNotNone(s2)
         self.assertEqual(s2.clone_url, "https://github.com/vercel/next.js.git")
         self.assertEqual(s2.repo_name, "next.js")
+        self.assertEqual(s2.display_name, "vercel/next.js")
         self.assertEqual(s2.ref, "canary")
 
         s3 = parse_remote_target("git@github.com:zed-industries/zed.git")

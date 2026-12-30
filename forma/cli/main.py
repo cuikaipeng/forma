@@ -101,6 +101,10 @@ def _default_output_base(target: str) -> Path:
     return Path(target).resolve()
 
 
+def _safe_filename(name: str) -> str:
+    return name.replace("/", "-").replace("\\", "-").strip("-") or "repo"
+
+
 def _cmd_scan(args: argparse.Namespace) -> int:
     theme = get_theme(args.theme)
     tl_count = getattr(args, "timeline", 0) or 0
@@ -124,7 +128,7 @@ def _cmd_scan(args: argparse.Namespace) -> int:
     out_path = (
         Path(args.out)
         if args.out
-        else (out_base / ".forma" / f"{report.summary.repo_name}-{theme.info.name}.html")
+        else (out_base / ".forma" / f"{_safe_filename(report.summary.repo_name)}-{theme.info.name}.html")
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     html_content = theme.render(report, embed=args.embed)
@@ -184,7 +188,7 @@ def _cmd_timeline(args: argparse.Namespace) -> int:
     out_path = (
         Path(args.out)
         if args.out
-        else (out_base / ".forma" / f"{report.summary.repo_name}-{theme.info.name}-timeline.html")
+        else (out_base / ".forma" / f"{_safe_filename(report.summary.repo_name)}-{theme.info.name}-timeline.html")
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(theme.render(report, embed=args.embed), encoding="utf-8")

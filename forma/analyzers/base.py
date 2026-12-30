@@ -49,6 +49,8 @@ DEFAULT_SKIP_DIRS: Set[str] = {
     "static",
     "migrations",
     "generated",
+    "benchmarks",
+    "__benchmarks__",
 }
 
 DEBRIS_SEGMENTS: Set[str] = {
@@ -81,6 +83,10 @@ TEST_DIR_SEGMENTS: Set[str] = {
     "specs",
     "e2e",
     "integration",
+    "dts-test",
+    "dts-built-test",
+    "type-tests",
+    "__mocks__",
 }
 
 TODO_RE = re.compile(r"(?://|#|\*)\s*\b(?:TODO|FIXME|HACK|XXX)\b", re.IGNORECASE)
@@ -102,6 +108,8 @@ class RepoContext:
     py_roots: List[str] = field(default_factory=list)
     ts_aliases: Dict[str, str] = field(default_factory=dict)
     ts_base_url: str = ""
+    ts_workspaces: Dict[str, str] = field(default_factory=dict)
+    ts_workspace_dirs: List[str] = field(default_factory=list)
     rust_crates: Dict[str, str] = field(default_factory=dict)
     jvm_roots: List[str] = field(default_factory=list)
 

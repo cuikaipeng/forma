@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "forma"
-version = "0.1.1"
+version = "0.1.2"
 description = "Judge AI-written code by its beauty — turn any repository into living 3D art."
 readme = "README.md"
 license = {text = "MIT"}

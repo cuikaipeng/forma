@@ -98,6 +98,6 @@ def scan_target(
             extra_ignore=extra_ignore,
             include_timeline=include_timeline,
             timeline_frames=timeline_frames,
-            repo_name_override=remote_spec.repo_name if remote_spec else None,
+            repo_name_override=(remote_spec.display_name or remote_spec.repo_name) if remote_spec else None,
             repo_path_display=remote_spec.display_url if remote_spec else None,
         )

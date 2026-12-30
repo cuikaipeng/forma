@@ -20,21 +20,21 @@
       padding: 4px 0;
     }
     body.is-standalone {
-      background: #efe9dc;
-      color: #26221c;
+      background: #ece3cf;
+      color: #262018;
       overflow: hidden;
     }
     .stage-wrap {
       position: relative;
       width: 100%;
       overflow: hidden;
-      background: #f4efe2;
+      background: #f3ead6;
     }
     body.is-embed .stage-wrap {
-      height: 404px;
+      height: 410px;
       border-radius: 14px;
-      border: 1px solid rgba(92, 79, 58, 0.28);
-      box-shadow: 0 10px 30px rgba(42, 34, 22, 0.14);
+      border: 1px solid rgba(98, 82, 56, 0.30);
+      box-shadow: 0 12px 32px rgba(42, 32, 18, 0.16);
     }
     body.is-standalone .stage-wrap {
       width: 100vw;
@@ -61,9 +61,9 @@
       gap: 4px;
       padding: 3px 5px;
       border-radius: 999px;
-      background: rgba(248, 244, 234, 0.90);
-      border: 1px solid rgba(72, 62, 46, 0.24);
-      box-shadow: 0 4px 16px rgba(42, 34, 22, 0.08);
+      background: rgba(248, 243, 230, 0.88);
+      border: 1px solid rgba(82, 68, 48, 0.25);
+      box-shadow: 0 4px 16px rgba(42, 32, 18, 0.09);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       z-index: 12;
@@ -74,7 +74,7 @@
       border: none;
       outline: none;
       background: transparent;
-      color: #4a4134;
+      color: #4a3f30;
       font-size: 12px;
       font-weight: 500;
       padding: 4px 10px;
@@ -83,18 +83,18 @@
       transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
       white-space: nowrap;
     }
-    .tb-btn:hover { background: rgba(72, 62, 46, 0.08); color: #1c1813; }
+    .tb-btn:hover { background: rgba(72, 60, 42, 0.09); color: #1d1710; }
     .tb-btn:active { transform: scale(0.96); }
-    .tb-btn.active { background: #2d2821; color: #f7f3e8; }
-    .tb-btn.active-ideal { background: #2d6a5b; color: #f7f3e8; }
-    .tb-sep { width: 1px; height: 14px; background: rgba(72, 62, 46, 0.20); margin: 0 2px; }
+    .tb-btn.active { background: #2c241b; color: #f8f2e4; }
+    .tb-btn.active-ideal { background: #276255; color: #f8f2e4; }
+    .tb-sep { width: 1px; height: 14px; background: rgba(82, 68, 48, 0.22); margin: 0 2px; }
     .tb-export {
-      border: 1px solid rgba(184, 64, 46, 0.34);
-      color: #9e2f20;
-      background: rgba(184, 64, 46, 0.06);
+      border: 1px solid rgba(178, 56, 40, 0.36);
+      color: #9b2a1c;
+      background: rgba(178, 56, 40, 0.07);
       font-weight: 600;
     }
-    .tb-export:hover { background: rgba(184, 64, 46, 0.14); color: #7f1d1d; }
+    .tb-export:hover { background: rgba(178, 56, 40, 0.15); color: #7a1c12; }
 
     /* Bottom overlay: Archival Score/Hover Card + Timeline Scrubber + Controls */
     .hud-bottom {
@@ -116,14 +116,14 @@
       pointer-events: auto;
       padding: 8px 12px;
       border-radius: 10px;
-      background: rgba(249, 245, 236, 0.90);
-      border: 1px solid rgba(72, 62, 46, 0.22);
-      box-shadow: 0 6px 20px rgba(42, 34, 22, 0.09);
+      background: rgba(249, 244, 232, 0.90);
+      border: 1px solid rgba(82, 68, 48, 0.24);
+      box-shadow: 0 6px 20px rgba(42, 32, 18, 0.10);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       max-width: min(46%, 340px);
       min-width: 210px;
-      color: #26221c;
+      color: #262018;
     }
     .sc-main { display: flex; align-items: center; gap: 10px; }
     .sc-ring {
@@ -136,27 +136,27 @@
       align-items: center;
       justify-content: center;
       border-radius: 999px;
-      border: 2px solid #2d6a5b;
-      background: rgba(255, 253, 248, 0.94);
+      border: 2px solid #276255;
+      background: rgba(255, 252, 244, 0.95);
     }
     .sc-num { font-size: 15px; font-weight: 700; line-height: 1.05; font-family: ui-monospace, Menlo, monospace; }
-    .sc-tag { font-size: 9px; letter-spacing: 0.05em; color: #6b5f4d; margin-top: 1px; white-space: nowrap; }
+    .sc-tag { font-size: 9px; letter-spacing: 0.05em; color: #6c5d47; margin-top: 1px; white-space: nowrap; }
     .sc-body { min-width: 0; flex: 1; }
     .sc-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 600; }
     .sc-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sc-cycles { font-size: 11px; font-family: ui-monospace, Menlo, monospace; color: #b8402e; white-space: nowrap; }
+    .sc-cycles { font-size: 11px; font-family: ui-monospace, Menlo, monospace; color: #b23828; white-space: nowrap; }
     .ax-row { margin-top: 4px; }
-    .ax-line { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #544a3c; margin-bottom: 2px; }
-    .ax-bar { height: 3.5px; border-radius: 999px; background: rgba(72, 62, 46, 0.14); overflow: hidden; }
+    .ax-line { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #544736; margin-bottom: 2px; }
+    .ax-bar { height: 3.5px; border-radius: 999px; background: rgba(82, 68, 48, 0.14); overflow: hidden; }
     .ax-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
     .hover-body { display: none; }
     .score-card.is-hover .sc-main { display: none; }
     .score-card.is-hover .hover-body { display: block; }
     .hv-head { display: flex; align-items: center; gap: 6px; }
     .hv-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
-    .hv-title { font-size: 12px; font-weight: 600; color: #1e1a15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .hv-meta { font-size: 11px; font-family: ui-monospace, Menlo, monospace; color: #6b5f4d; flex-shrink: 0; }
-    .hv-note { margin-top: 3px; font-size: 12px; color: #443b2e; line-height: 1.38; }
+    .hv-title { font-size: 12px; font-weight: 600; color: #1f1912; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hv-meta { font-size: 11px; font-family: ui-monospace, Menlo, monospace; color: #6c5d47; flex-shrink: 0; }
+    .hv-note { margin-top: 3px; font-size: 12px; color: #463a2a; line-height: 1.38; }
 
     /* Git Evolution Timeline Scrubber */
     .timeline-bar {
@@ -166,19 +166,19 @@
       max-width: 390px;
       padding: 7px 12px;
       border-radius: 10px;
-      background: rgba(249, 245, 236, 0.92);
-      border: 1px solid rgba(72, 62, 46, 0.22);
-      box-shadow: 0 6px 20px rgba(42, 34, 22, 0.09);
+      background: rgba(249, 244, 232, 0.92);
+      border: 1px solid rgba(82, 68, 48, 0.24);
+      box-shadow: 0 6px 20px rgba(42, 32, 18, 0.10);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      color: #26221c;
+      color: #262018;
     }
     .timeline-bar.has-timeline { display: block; }
     .tl-top { display: flex; align-items: center; gap: 8px; }
     .tl-play {
-      border: 1px solid rgba(72, 62, 46, 0.26);
-      background: #fdfaf2;
-      color: #26221c;
+      border: 1px solid rgba(82, 68, 48, 0.28);
+      background: #fdf9ef;
+      color: #262018;
       width: 24px;
       height: 24px;
       border-radius: 999px;
@@ -189,10 +189,10 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .tl-play:hover { background: #2d2821; color: #f7f3e8; }
+    .tl-play:hover { background: #2c241b; color: #f8f2e4; }
     .tl-range {
       flex: 1;
-      accent-color: #b8402e;
+      accent-color: #b23828;
       height: 4px;
       cursor: pointer;
     }
@@ -202,22 +202,22 @@
       font-family: ui-monospace, Menlo, monospace;
       padding: 2px 7px;
       border-radius: 999px;
-      border: 1px solid rgba(45, 106, 91, 0.35);
-      background: rgba(45, 106, 91, 0.10);
-      color: #215a4c;
+      border: 1px solid rgba(39, 98, 85, 0.38);
+      background: rgba(39, 98, 85, 0.10);
+      color: #1e5649;
       white-space: nowrap;
       cursor: pointer;
     }
     .tl-live.is-past {
-      border-color: rgba(184, 64, 46, 0.38);
-      background: rgba(184, 64, 46, 0.10);
-      color: #9e2f20;
+      border-color: rgba(178, 56, 40, 0.40);
+      background: rgba(178, 56, 40, 0.10);
+      color: #9b2a1c;
     }
     .tl-meta {
       margin-top: 4px;
       font-size: 11px;
       font-family: ui-monospace, Menlo, monospace;
-      color: #5c5141;
+      color: #5c4f3d;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -230,32 +230,32 @@
       width: 248px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(249, 245, 236, 0.95);
-      border: 1px solid rgba(72, 62, 46, 0.25);
-      box-shadow: 0 8px 24px rgba(42, 34, 22, 0.12);
-      color: #26221c;
+      background: rgba(249, 244, 232, 0.96);
+      border: 1px solid rgba(82, 68, 48, 0.28);
+      box-shadow: 0 8px 24px rgba(42, 32, 18, 0.14);
+      color: #262018;
       font-size: 12px;
     }
     .dims-panel.open { display: block; }
     .dim-row { margin-top: 6px; }
     .dim-row:first-child { margin-top: 0; }
     .dim-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 2px; }
-    .dim-bar-bg { height: 4px; border-radius: 999px; background: rgba(72, 62, 46, 0.14); overflow: hidden; }
-    .dim-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3a6b7e, #2d6a5b); }
+    .dim-bar-bg { height: 4px; border-radius: 999px; background: rgba(82, 68, 48, 0.14); overflow: hidden; }
+    .dim-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #356778, #276255); }
     .hint-pill {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       font-size: 11.5px;
-      color: #5a4f3f;
+      color: #5a4c39;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(248, 244, 234, 0.86);
-      border: 1px solid rgba(72, 62, 46, 0.20);
+      background: rgba(248, 243, 230, 0.86);
+      border: 1px solid rgba(82, 68, 48, 0.22);
     }
-    .tool-link { border: none; background: transparent; color: #2d6a5b; font-size: 11.5px; font-weight: 600; cursor: pointer; padding: 0 2px; }
-    .tool-link:hover { color: #9e2f20; }
+    .tool-link { border: none; background: transparent; color: #276255; font-size: 11.5px; font-weight: 600; cursor: pointer; padding: 0 2px; }
+    .tool-link:hover { color: #9b2a1c; }
     .standalone-only { display: none; }
     body.is-standalone .standalone-only { display: inline-flex; }
     @media (max-width: 680px) {
@@ -272,7 +272,7 @@
       <button id="btn-real" class="tb-btn active" type="button">实况营造</button>
       <button id="btn-ideal" class="tb-btn" type="button">理想修缮</button>
       <span class="tb-sep"></span>
-      <button id="btn-export" class="tb-btn tb-export" type="button" title="导出高清 A1 建筑图纸 PNG">↓ 导出 A1</button>
+      <button id="btn-export" class="tb-btn tb-export" type="button" title="导出高清 A1 古建营造舆图 PNG">↓ 导出 A1</button>
     </div>
 
     <div class="hud-bottom">
@@ -280,7 +280,7 @@
         <div class="sc-main">
           <div id="sc-ring" class="sc-ring">
             <span id="sc-num" class="sc-num"></span>
-            <span id="sc-tag" class="sc-tag">形制</span>
+            <span id="sc-tag" class="sc-tag">AAI</span>
           </div>
           <div class="sc-body">
             <div class="sc-head">
@@ -289,11 +289,11 @@
             </div>
             <div class="ax-row">
               <div class="ax-line"><span>独立性 Independence</span><strong id="ax-ind"></strong></div>
-              <div class="ax-bar"><div id="ax-ind-bar" class="ax-fill" style="background:#3a6b7e"></div></div>
+              <div class="ax-bar"><div id="ax-ind-bar" class="ax-fill" style="background:#356778"></div></div>
             </div>
             <div class="ax-row">
               <div class="ax-line"><span>信息纯度 Information</span><strong id="ax-inf"></strong></div>
-              <div class="ax-bar"><div id="ax-inf-bar" class="ax-fill" style="background:#2d6a5b"></div></div>
+              <div class="ax-bar"><div id="ax-inf-bar" class="ax-fill" style="background:#276255"></div></div>
             </div>
           </div>
         </div>
@@ -358,49 +358,115 @@
 
     const REPO_NAME = REPORT.summary.repo_name || 'forma';
     const DWG_CODE = 'FM-' + hashString(REPO_NAME).toString(16).toUpperCase().slice(0, 6);
-    const rng = mulberry32(hashString(REPO_NAME + ':yingzao'));
+    const rng = mulberry32(hashString(REPO_NAME + ':songhua'));
 
     // -----------------------------------------------------------------------
-    // 1. Pre-baked Archival Xuan-Paper Mulberry Grain Texture (Warm Ivory)
+    // 1. Pre-baked Aged Song-Silk Xuan Paper Tile (古绢洒金宣纸纹理)
     // -----------------------------------------------------------------------
-    function makeXuanPaperTile(size = 256) {
+    function makeSongSilkTile(size = 256) {
       const c = document.createElement('canvas');
       c.width = c.height = size;
       const g = c.getContext('2d');
-      const r2 = mulberry32(8086);
-      g.fillStyle = '#f4efe2';
+      const r2 = mulberry32(9021);
+      g.fillStyle = '#f3ebd8';
       g.fillRect(0, 0, size, size);
-      // Subtle paper speckle
-      for (let i = 0; i < 1600; i++) {
+
+      // Delicate woven silk warp & weft threads (绢本织纹)
+      g.strokeStyle = 'rgba(148, 124, 86, 0.042)';
+      g.lineWidth = 0.6;
+      for (let y = 0; y < size; y += 4) {
+        g.beginPath(); g.moveTo(0, y); g.lineTo(size, y); g.stroke();
+      }
+      g.strokeStyle = 'rgba(138, 114, 78, 0.032)';
+      for (let x = 0; x < size; x += 6) {
+        g.beginPath(); g.moveTo(x, 0); g.lineTo(x, size); g.stroke();
+      }
+      // Subtle paper grain & warm mineral speckle
+      for (let i = 0; i < 1500; i++) {
         const x = r2() * size, y = r2() * size;
-        g.fillStyle = r2() > 0.5 ? 'rgba(138, 118, 86, 0.045)' : 'rgba(255, 252, 244, 0.09)';
+        g.fillStyle = r2() > 0.45 ? 'rgba(144, 118, 80, 0.048)' : 'rgba(255, 251, 240, 0.11)';
         g.fillRect(x, y, 1.4, 1.4);
       }
-      // Delicate mulberry fibers
-      g.lineWidth = 0.6;
-      for (let f = 0; f < 55; f++) {
-        const x = r2() * size, y = r2() * size, a = r2() * Math.PI * 2, len = 6 + r2() * 14;
-        g.strokeStyle = 'rgba(128, 108, 78, 0.055)';
+      // Rare tiny gold-leaf flecks (洒金宣)
+      for (let k = 0; k < 14; k++) {
+        g.fillStyle = 'rgba(212, 168, 72, 0.16)';
+        g.fillRect(r2() * size, r2() * size, 1.8, 1.2);
+      }
+      // Mulberry fibers
+      g.lineWidth = 0.55;
+      for (let f = 0; f < 48; f++) {
+        const x = r2() * size, y = r2() * size, a = r2() * Math.PI * 2, len = 7 + r2() * 14;
+        g.strokeStyle = 'rgba(128, 104, 72, 0.05)';
         g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); g.stroke();
       }
       return c;
     }
-    const PAPER_TILE = makeXuanPaperTile(256);
+    const PAPER_TILE = makeSongSilkTile(256);
 
     // -----------------------------------------------------------------------
-    // 2. Mineral-Pigment Traditional Chinese Painting Palettes (宋画矿物设色)
+    // 2. Song-Dynasty Mineral-Pigment Architectural Palettes (《千里江山》×《营造法式》)
     // -----------------------------------------------------------------------
     const ARCH_PAL = {
-      imperial: { roofA: 'rgba(206,158,62,0.52)', roofB: 'rgba(168,120,38,0.62)', wallA: 'rgba(182,66,48,0.28)', wallB: 'rgba(136,46,34,0.38)', plinth: 'rgba(238,233,220,0.88)', ink: '#26211a', accent: '#b8402e', name: '太和正殿' },
-      pagoda:   { roofA: 'rgba(58,107,126,0.44)', roofB: 'rgba(42,82,98,0.56)',   wallA: 'rgba(235,229,214,0.72)', wallB: 'rgba(212,204,186,0.78)', plinth: 'rgba(222,216,200,0.84)', ink: '#25292d', accent: '#3a6b7e', name: '飞檐重阁' },
-      pavilion: { roofA: 'rgba(72,128,112,0.46)', roofB: 'rgba(50,98,85,0.56)',   wallA: 'rgba(238,234,220,0.68)', wallB: 'rgba(214,209,192,0.74)', plinth: 'rgba(224,219,204,0.82)', ink: '#232b26', accent: '#2d6a5b', name: '青绿水榭' },
-      archive:  { roofA: 'rgba(176,122,66,0.46)', roofB: 'rgba(140,92,46,0.56)',  wallA: 'rgba(232,222,202,0.76)', wallB: 'rgba(208,194,170,0.82)', plinth: 'rgba(218,210,192,0.84)', ink: '#2d241b', accent: '#9e682f', name: '赭石藏经阁' },
-      gate:     { roofA: 'rgba(76,94,112,0.48)',  roofB: 'rgba(54,68,84,0.58)',   wallA: 'rgba(182,178,166,0.66)', wallB: 'rgba(154,150,138,0.74)', plinth: 'rgba(172,168,156,0.82)', ink: '#23262a', accent: '#4c5e70', name: '城门箭楼' },
-      courtyard:{ roofA: 'rgba(98,112,118,0.40)', roofB: 'rgba(74,88,94,0.50)',   wallA: 'rgba(242,238,226,0.76)', wallB: 'rgba(222,216,202,0.82)', plinth: 'rgba(228,224,210,0.80)', ink: '#2f2d28', accent: '#566970', name: '青瓦里坊' },
-      warn:     { roofA: 'rgba(196,136,48,0.50)', roofB: 'rgba(158,102,32,0.60)', wallA: 'rgba(242,230,204,0.74)', wallB: 'rgba(224,206,174,0.80)', plinth: 'rgba(228,216,192,0.82)', ink: '#3a2b18', accent: '#b4741e', name: '偏重偏阁' },
-      giant:    { roofA: 'rgba(188,72,44,0.56)',  roofB: 'rgba(148,46,28,0.68)',  wallA: 'rgba(218,166,132,0.66)', wallB: 'rgba(188,132,98,0.76)',  plinth: 'rgba(186,118,88,0.78)',  ink: '#4d1912', accent: '#b8402e', name: '违建叠架巨阁' },
-      anomaly:  { roofA: 'rgba(176,42,56,0.54)',  roofB: 'rgba(128,24,38,0.66)',  wallA: 'rgba(196,154,158,0.54)', wallB: 'rgba(158,112,118,0.66)', plinth: 'rgba(148,96,102,0.64)',  ink: '#4c111b', accent: '#b82538', name: '朱批断梁险楼' },
-      debris:   { roofA: 'rgba(142,134,118,0.22)',roofB: 'rgba(118,110,96,0.28)', wallA: 'rgba(232,226,214,0.34)', wallB: 'rgba(212,206,192,0.40)', plinth: 'rgba(214,208,196,0.40)', ink: 'rgba(92,84,72,0.52)', accent: '#8c8270', name: '城外散亭' },
+      imperial: {
+        roofA: '#d9a438', roofB: '#b57e1f', roofHi: '#efd078',
+        wallA: '#a63829', wallB: '#7f261b', pillar: '#8d2418',
+        bracket: '#1f5357', plinth: '#f3eee2', plinthS: '#dcd3c0',
+        ink: '#241c14', accent: '#b83c26', name: '太和金殿'
+      },
+      pagoda: {
+        roofA: '#3d7484', roofB: '#285261', roofHi: '#6ba0ad',
+        wallA: '#f2ead9', wallB: '#ddd2bc', pillar: '#923628',
+        bracket: '#245952', plinth: '#ece4d2', plinthS: '#d2c6b0',
+        ink: '#20262b', accent: '#2f6575', name: '八角飞檐塔'
+      },
+      pavilion: {
+        roofA: '#3e806f', roofB: '#295e50', roofHi: '#6ba897',
+        wallA: '#f5efe0', wallB: '#dfd6c1', pillar: '#9b3828',
+        bracket: '#1f5357', plinth: '#ede6d6', plinthS: '#d5cbb5',
+        ink: '#1e2824', accent: '#2b6c5c', name: '青绿水榭'
+      },
+      archive: {
+        roofA: '#b57838', roofB: '#895623', roofHi: '#d49d5e',
+        wallA: '#efe3cb', wallB: '#d6c3a1', pillar: '#7d2f22',
+        bracket: '#2d5752', plinth: '#e7dac2', plinthS: '#cbbba0',
+        ink: '#2b2116', accent: '#9a6024', name: '赭石藏经阁'
+      },
+      gate: {
+        roofA: '#455e73', roofB: '#2f4354', roofHi: '#728ea3',
+        wallA: '#c9c0ad', wallB: '#aca28e', pillar: '#8d2f22',
+        bracket: '#234c54', plinth: '#d6cebd', plinthS: '#b8af9c',
+        ink: '#212529', accent: '#42596d', name: '城门箭楼'
+      },
+      courtyard: {
+        roofA: '#5c6e75', roofB: '#415158', roofHi: '#85989e',
+        wallA: '#f6f1e4', wallB: '#e3dbc8', pillar: '#8e3c2e',
+        bracket: '#385858', plinth: '#eae3d2', plinthS: '#d2c9b4',
+        ink: '#2a2824', accent: '#52656c', name: '粉墙黛瓦坊'
+      },
+      warn: {
+        roofA: '#c8872c', roofB: '#996018', roofHi: '#e2ad58',
+        wallA: '#f3e5c8', wallB: '#dcc69e', pillar: '#8f3a20',
+        bracket: '#5c4b22', plinth: '#eadbc0', plinthS: '#d1be9c',
+        ink: '#342412', accent: '#b47218', name: '重檐偏阁'
+      },
+      giant: {
+        roofA: '#b9442b', roofB: '#892917', roofHi: '#d87052',
+        wallA: '#dfbe9f', wallB: '#be9574', pillar: '#7b1e14',
+        bracket: '#5c2018', plinth: '#cfa78a', plinthS: '#b08365',
+        ink: '#3d150e', accent: '#b53924', name: '叠架违建巨阁'
+      },
+      anomaly: {
+        roofA: '#aa2e3d', roofB: '#7a1926', roofHi: '#cc5c68',
+        wallA: '#e4c7c4', wallB: '#c59d9a', pillar: '#7d1c27',
+        bracket: '#571923', plinth: '#d6b4b2', plinthS: '#b58d8c',
+        ink: '#3f1018', accent: '#b02436', name: '朱批险楼'
+      },
+      debris: {
+        roofA: 'rgba(136,126,108,0.45)', roofB: 'rgba(104,96,82,0.52)', roofHi: 'rgba(166,156,138,0.42)',
+        wallA: 'rgba(238,232,218,0.55)', wallB: 'rgba(214,206,190,0.60)', pillar: 'rgba(124,104,88,0.55)',
+        bracket: 'rgba(92,84,72,0.45)', plinth: 'rgba(220,214,198,0.50)', plinthS: 'rgba(196,188,172,0.55)',
+        ink: 'rgba(84,74,62,0.58)', accent: '#857a68', name: '城外古亭'
+      }
     };
 
     function pickArchType(n, st, isCore) {
@@ -418,7 +484,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 3. Dynamic Scene State (Supports Real <-> Ideal AND Git Timeline Scrubbing!)
+    // 3. Dynamic Scene State (Real <-> Ideal + Git Evolution Timeline)
     // -----------------------------------------------------------------------
     const GRID = 44;
     let isIdeal = false;
@@ -436,39 +502,37 @@
       const st = (ideal && n.ideal_status) ? n.ideal_status : n.status;
       const isCore = n.id === coreId;
 
-      // Orthogonal Chang'an ward snapping
       const snapX = isCore ? 0 : Math.round(p.x / GRID) * GRID + ((idx % 3) - 1) * 9;
       const snapZ = isCore ? 0 : Math.round(p.z / GRID) * GRID + (((idx * 2) % 3) - 1) * 9;
       const x = isCore ? 0 : (p.x * 0.42 + snapX * 0.58);
       const z = isCore ? 0 : (p.z * 0.42 + snapZ * 0.58);
 
       const arch = pickArchType(n, st, isCore);
-      const baseH = Math.min(84, 18 + Math.sqrt(Math.max(40, n.loc)) * 0.88);
+      const baseH = Math.min(88, 20 + Math.sqrt(Math.max(40, n.loc)) * 0.90);
       let h = baseH;
-      let w = Math.min(26, 13 + Math.sqrt(Math.max(1, n.files)) * 1.9);
-      let d = w * 0.82;
+      let w = Math.min(28, 14 + Math.sqrt(Math.max(1, n.files)) * 1.9);
+      let d = w * 0.80;
       let tiers = 1;
 
-      if (arch === 'imperial') { h = 62; w = 38; d = 28; tiers = 2; }
-      else if (arch === 'pagoda') { h = Math.max(66, Math.min(104, baseH * 1.25)); w = 22; d = 22; tiers = h > 82 ? 4 : 3; }
-      else if (arch === 'giant') { h = 112; w = 38; d = 34; tiers = 4; }
+      if (arch === 'imperial') { h = 68; w = 42; d = 30; tiers = 2; }
+      else if (arch === 'pagoda') { h = Math.max(70, Math.min(108, baseH * 1.28)); w = 23; d = 23; tiers = h > 84 ? 4 : 3; }
+      else if (arch === 'giant') { h = 116; w = 40; d = 34; tiers = 4; }
       else if (arch === 'anomaly') { h = 76; w = 26; d = 24; tiers = 2; }
-      else if (arch === 'pavilion') { h = Math.min(54, Math.max(24, baseH * 0.78)); w = Math.max(18, w * 1.12); d = w * 0.76; tiers = h > 42 ? 2 : 1; }
-      else if (arch === 'archive') { h = Math.min(46, Math.max(24, baseH * 0.72)); w = Math.max(20, w * 1.18); d = w * 0.78; tiers = 1; }
-      else if (arch === 'gate') { h = Math.min(48, Math.max(28, baseH * 0.85)); w = 22; d = 16; tiers = 2; }
-      else if (arch === 'debris') { h = 12; w = 11; d = 11; tiers = 1; }
-      else { h = Math.min(30, Math.max(15, baseH * 0.52)); w = Math.max(16, Math.min(24, w)); d = w * 0.86; tiers = 1; }
+      else if (arch === 'pavilion') { h = Math.min(56, Math.max(26, baseH * 0.80)); w = Math.max(20, w * 1.12); d = w * 0.76; tiers = h > 42 ? 2 : 1; }
+      else if (arch === 'archive') { h = Math.min(48, Math.max(24, baseH * 0.74)); w = Math.max(21, w * 1.16); d = w * 0.78; tiers = 1; }
+      else if (arch === 'gate') { h = Math.min(50, Math.max(30, baseH * 0.88)); w = 24; d = 17; tiers = 2; }
+      else if (arch === 'debris') { h = 14; w = 12; d = 12; tiers = 1; }
+      else { h = Math.min(32, Math.max(16, baseH * 0.54)); w = Math.max(17, Math.min(24, w)); d = w * 0.84; tiers = 1; }
 
       if (ideal && !isCore && arch !== 'debris') {
-        h = Math.min(72, h * 0.88);
-        w = Math.min(24, w * 0.90);
+        h = Math.min(76, h * 0.88);
+        w = Math.min(25, w * 0.90);
         d = w * 0.82;
       }
 
       return { id: n.id, x, z, h, w, d, tiers, arch, status: st, alpha: p.alpha !== undefined ? p.alpha : 1.0, seed: (idx * 37) % 97 };
     }
 
-    // Active dataset pointers (updated seamlessly when scrubbing Git Timeline!)
     let activeNodes = BASE_NODES;
     let activeCoreId = REPORT.core_id;
     let activeCoreIdx = 0;
@@ -510,7 +574,7 @@
 
       activeSplits = (splitCompanions || [])
         .filter(sc => byId[sc.parent_id] !== undefined)
-        .map(sc => ({ p: byId[sc.parent_id], ox: sc.ox * 0.9, oz: sc.oz * 0.9, h: 22 + sc.r * 2.2, w: 18 }));
+        .map(sc => ({ p: byId[sc.parent_id], ox: sc.ox * 0.9, oz: sc.oz * 0.9, h: 24 + sc.r * 2.2, w: 18 }));
 
       hoveredIdx = -1;
       pinnedIdx = -1;
@@ -518,22 +582,49 @@
 
     rebuildSceneFromData(BASE_NODES, REPORT.edges || [], REPORT.core_id, REPORT.split_companions || [], false);
 
-    // Pre-generate 26 ink courtyard pines/cypress trees along ward avenues
-    const PINES = Array.from({ length: 26 }, (_, k) => {
+    // Pre-generate Song-dynasty courtyard pines (苍松) & waterside willows (垂柳)
+    const TREES = Array.from({ length: 28 }, (_, k) => {
+      const isWillow = k >= 18;
       const side = k % 4;
-      const dist = 115 + (k % 5) * 26;
-      const off = ((k * 43) % 180) - 90;
+      const dist = isWillow ? 218 : (92 + (k % 4) * 32);
+      const off = (((k * 57 + 29) % 320) - 160);
       const x = side === 0 ? -dist : (side === 1 ? dist : off);
       const z = side === 2 ? -dist : (side === 3 ? dist : off);
-      return { x, z, h: 8 + (k % 4) * 3.5, r: 4.5 + (k % 3) * 1.8 };
+      return {
+        x, z,
+        h: isWillow ? (12 + (k % 3) * 2.5) : (10.5 + (k % 4) * 3.5),
+        r: isWillow ? 6.8 : (6.8 + (k % 3) * 2.0),
+        kind: isWillow ? 'willow' : 'pine',
+        lean: ((k % 5) - 2) * 1.4,
+        seed: k * 17 + 3
+      };
     });
+
+    // Distant ink cranes / wild geese soaring across the misty Song mountain valleys (远山飞鸿)
+    const BIRDS = [
+      { bx: 0.24, by: 0.20, s: 1.0, ph: 0.0 },
+      { bx: 0.265, by: 0.215, s: 0.82, ph: 0.9 },
+      { bx: 0.285, by: 0.195, s: 0.72, ph: 1.7 },
+      { bx: 0.73, by: 0.185, s: 0.90, ph: 2.4 },
+      { bx: 0.755, by: 0.205, s: 0.76, ph: 3.1 },
+    ];
+
+    // Pre-generate serene drifting cloud ribbons for the Song landscape backdrop
+    const CLOUDS = [
+      { bx: 0.14, by: 0.25, rw: 118, rh: 14, spd: 4.5, a: 0.56 },
+      { bx: 0.46, by: 0.21, rw: 150, rh: 16, spd: 3.2, a: 0.48 },
+      { bx: 0.78, by: 0.26, rw: 128, rh: 15, spd: 3.9, a: 0.54 },
+      { bx: 0.28, by: 0.31, rw: 105, rh: 11, spd: 2.6, a: 0.42 },
+      { bx: 0.68, by: 0.32, rw: 112, rh: 12, spd: 3.0, a: 0.44 },
+    ];
 
     // -----------------------------------------------------------------------
     // 4. HUD, MIT Axiomatic Design Gauge, Timeline Scrubber & Camera Controls
     // -----------------------------------------------------------------------
-    let camYaw = 0.72, camPitch = 0.48, targetYaw = 0.72, targetPitch = 0.48;
+    // Lower Song-dynasty "高远/平远" hero pitch (0.37) to showcase soaring curved eaves & mountains!
+    let camYaw = 0.74, camPitch = 0.37, targetYaw = 0.74, targetPitch = 0.37;
     let zoom = 1.0, targetZoom = 1.0;
-    const autoSpin = 0.022;
+    const autoSpin = 0.018;
     let dragging = false, draggedMoved = false, lastX = 0, lastY = 0, pointerX = 0, pointerY = 0;
 
     function currentDisplayStats() {
@@ -541,16 +632,9 @@
       if (isPast) {
         const f = TIMELINE[tlIdx];
         return {
-          score: f.score,
-          cycles: f.cycles,
-          ind: f.independence,
-          inf: f.information_quality,
-          modules: f.displayed_modules,
-          edges: f.edge_count,
-          loc: f.prod_loc,
-          shield: f.shield_ratio,
-          isPast: true,
-          frame: f
+          score: f.score, cycles: f.cycles, ind: f.independence, inf: f.information_quality,
+          modules: f.displayed_modules, edges: f.edge_count, loc: f.prod_loc, shield: f.shield_ratio,
+          isPast: true, frame: f
         };
       }
       const sc = REPORT.score, sum = REPORT.summary;
@@ -586,12 +670,12 @@
 
       const st = currentDisplayStats();
       const ring = document.getElementById('sc-ring');
-      ring.style.borderColor = st.score >= 90 ? '#2d6a5b' : (st.score >= 75 ? '#b4741e' : '#b8402e');
+      ring.style.borderColor = st.score >= 90 ? '#276255' : (st.score >= 75 ? '#b47218' : '#b23828');
       document.getElementById('sc-num').textContent = String(st.score);
       document.getElementById('sc-tag').textContent = 'AAI';
       document.getElementById('sc-title').textContent = isIdeal ? `${REPO_NAME.toUpperCase()} 理想修缮` : `${REPO_NAME.toUpperCase()} 营造评估`;
       document.getElementById('sc-cycles').textContent = st.cycles > 0 ? `${st.cycles} 处死结` : '零循环死结';
-      document.getElementById('sc-cycles').style.color = st.cycles > 0 ? '#b8402e' : '#2d6a5b';
+      document.getElementById('sc-cycles').style.color = st.cycles > 0 ? '#b23828' : '#276255';
 
       document.getElementById('ax-ind').textContent = `${st.ind}`;
       document.getElementById('ax-ind-bar').style.width = `${st.ind}%`;
@@ -639,14 +723,14 @@
       if (!dims.length) return;
       const ax = REPORT.score.axiomatic;
       let html = ax
-        ? `<div style="padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid rgba(72,62,46,0.16);font-size:11px;color:#5c5141">
+        ? `<div style="padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid rgba(82,68,48,0.16);font-size:11px;color:#5c4f3d">
              <strong>MIT 公理双轴</strong> · 独立性 <b>${ax.independence}</b> / 信息纯度 <b>${ax.information_quality}</b>
            </div>`
         : '';
       html += dims.map(d => {
         const pct = Math.max(4, Math.min(100, Math.round((d.score / d.max_score) * 100)));
         return `<div class="dim-row">
-          <div class="dim-head"><span>${d.label}</span><span style="font-family:monospace;color:#2d6a5b">${d.score}/${d.max_score}</span></div>
+          <div class="dim-head"><span>${d.label}</span><span style="font-family:monospace;color:#276255">${d.score}/${d.max_score}</span></div>
           <div class="dim-bar-bg"><div class="dim-bar-fill" style="width:${pct}%"></div></div>
         </div>`;
       }).join('');
@@ -680,7 +764,7 @@
     const btnDims = document.getElementById('btn-dims');
     if (btnDims) btnDims.onclick = () => document.getElementById('dims-panel').classList.toggle('open');
     const btnReset = document.getElementById('btn-reset');
-    if (btnReset) btnReset.onclick = () => { targetYaw = 0.72; targetPitch = 0.48; targetZoom = 1.0; pinnedIdx = -1; updateHoverCard(); };
+    if (btnReset) btnReset.onclick = () => { targetYaw = 0.74; targetPitch = 0.37; targetZoom = 1.0; pinnedIdx = -1; updateHoverCard(); };
 
     if (HAS_TIMELINE) {
       const rangeEl = document.getElementById('tl-range');
@@ -695,11 +779,11 @@
     }
 
     // -----------------------------------------------------------------------
-    // 5. Classical Chinese Architectural 3D Axonometric Ink & Watercolor Engine
+    // 5. Song-Dynasty Blue-Green Landscape & Classical Architecture 3D Engine
     // -----------------------------------------------------------------------
     const canvas = document.getElementById('scroll');
     const ctx = canvas.getContext('2d');
-    let W = 720, H = 404, hitBounds = [];
+    let W = 720, H = 410, hitBounds = [];
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
@@ -709,18 +793,17 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    // Long-focal architectural axonometric projection (minimal perspective distortion!)
     function makeProjector(w, h, yaw, pitch, sf) {
       const cy = Math.cos(yaw), sy = Math.sin(yaw);
       const cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const fov = 2100;
-      const oy = h * (IS_EMBED ? 0.56 : 0.55);
+      const fov = 2250;
+      const oy = h * (IS_EMBED ? 0.625 : 0.61);
       return (x, y, z) => {
         const x1 = x * cy - z * sy;
         const z1 = x * sy + z * cy;
         const y2 = y * cp - z1 * sp;
         const z2 = y * sp + z1 * cp;
-        const depth = fov / (fov + z2 + 340);
+        const depth = fov / (fov + z2 + 360);
         return { sx: w * 0.5 + x1 * depth * sf, sy: oy + y2 * depth * sf, z: z2, scale: depth * sf };
       };
     }
@@ -739,300 +822,855 @@
       }
     }
 
-    // Draw a crisp translucent ink-and-watercolor architectural box (plinth, timber storey, or bastion)
-    function drawInkBox(c, proj, cx, yBot, cz, hw, hd, h, fillA, fillB, topFill, ink, lw, dashed, columns, topShrink = 1.0) {
+    // -----------------------------------------------------------------------
+    // 5A. Song-Dynasty Blue-Green Mountains & Floating Mist Backdrop (青绿远山 · 云岚)
+    // -----------------------------------------------------------------------
+    function drawSongMountainsAndMist(c, w, h, t, forPoster) {
+      const topLimit = forPoster ? 132 : (IS_EMBED ? 50 : 64);
+      const horizonY = h * (IS_EMBED ? 0.45 : 0.44);
+      const par = camYaw * 34;
+
+      // Soft golden sunrise/morning-mist glow rising behind the Imperial Palace center
+      const sun = c.createRadialGradient(w * 0.52, horizonY * 0.92, 12, w * 0.52, horizonY * 0.92, w * 0.36);
+      sun.addColorStop(0, 'rgba(244, 212, 134, 0.28)');
+      sun.addColorStop(0.5, 'rgba(236, 208, 146, 0.10)');
+      sun.addColorStop(1, 'rgba(243, 235, 216, 0)');
+      c.fillStyle = sun;
+      c.fillRect(0, topLimit, w, horizonY * 1.4);
+
+      const drawRange = (baseY, amp, peaks, colTop, colMid, colBot, ridgeStroke, shadeCol, shiftMul) => {
+        c.save();
+        const steps = 96;
+        const pts = [];
+        const shift = (par * shiftMul) % w;
+        // Craggy Song-dynasty ridged peaks (峻峰叠嶂 — sharper triangular crests + concave saddle valleys!)
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const x = u * w;
+          let hVal = 0;
+          for (let p = 0; p < peaks.length; p++) {
+            const pk = peaks[p];
+            let du = (u + shift / (w * 3.2) - pk.c);
+            du = du - Math.round(du);
+            // Sharp ridged mountain profile (1 / (1 + |d/w|^1.55)) -> unmistakable Chinese shanshui peak!
+            const ridge = pk.h / (1 + Math.pow(Math.abs(du) / pk.w, 1.55));
+            const crag = Math.sin(u * 38 + p * 2.7) * pk.h * 0.045;
+            hVal = Math.max(hVal, ridge + crag);
+          }
+          const y = Math.max(topLimit + 6, baseY - hVal * amp);
+          pts.push([x, y]);
+        }
+
+        c.beginPath();
+        c.moveTo(0, baseY + 52);
+        for (let i = 0; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+        c.lineTo(w, baseY + 52);
+        c.closePath();
+
+        const grad = c.createLinearGradient(0, baseY - amp * 1.05, 0, baseY + 32);
+        grad.addColorStop(0, colTop);
+        grad.addColorStop(0.46, colMid);
+        grad.addColorStop(0.80, colBot);
+        grad.addColorStop(1, 'rgba(243, 235, 216, 0)');
+        c.fillStyle = grad;
+        c.fill();
+
+        // Subtle shaded right-hand mountain slope texture strokes (披麻皴 / 斧劈皴淡染)
+        c.strokeStyle = shadeCol;
+        c.lineWidth = forPoster ? 1.1 : 0.65;
+        for (let i = 3; i < pts.length - 3; i += 3) {
+          if (pts[i][1] < pts[i - 2][1] && pts[i][1] < pts[i + 2][1]) {
+            const [px, py] = pts[i];
+            c.beginPath();
+            c.moveTo(px, py + 2);
+            c.quadraticCurveTo(px + 10, py + (baseY - py) * 0.45, px + 22, py + (baseY - py) * 0.85);
+            c.stroke();
+          }
+        }
+
+        // Crisp ink ridge outline (淡墨勾峰)
+        c.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          if (i === 0) c.moveTo(pts[i][0], pts[i][1]); else c.lineTo(pts[i][0], pts[i][1]);
+        }
+        c.strokeStyle = ridgeStroke;
+        c.lineWidth = forPoster ? 1.5 : 0.82;
+        c.stroke();
+        c.restore();
+      };
+
+      // Far misty azurite peaks (远山黛青)
+      drawRange(
+        horizonY - 4, h * 0.21,
+        [{ c: 0.14, w: 0.085, h: 0.86 }, { c: 0.34, w: 0.075, h: 0.62 }, { c: 0.56, w: 0.095, h: 0.94 }, { c: 0.78, w: 0.08, h: 0.78 }, { c: 0.93, w: 0.07, h: 0.55 }],
+        'rgba(78, 120, 128, 0.26)', 'rgba(116, 152, 148, 0.17)', 'rgba(218, 206, 178, 0.05)',
+        'rgba(66, 102, 110, 0.28)', 'rgba(66, 102, 110, 0.14)', 0.35
+      );
+      // Mid Wang Ximeng malachite-azurite peaks (千里江山石青石绿重峦!)
+      drawRange(
+        horizonY + 12, h * 0.19,
+        [{ c: 0.08, w: 0.07, h: 0.78 }, { c: 0.22, w: 0.068, h: 0.96 }, { c: 0.45, w: 0.082, h: 0.74 }, { c: 0.66, w: 0.072, h: 1.02 }, { c: 0.86, w: 0.075, h: 0.72 }],
+        'rgba(44, 98, 98, 0.38)', 'rgba(84, 142, 118, 0.27)', 'rgba(204, 168, 112, 0.14)',
+        'rgba(38, 78, 78, 0.40)', 'rgba(38, 78, 78, 0.20)', 0.75
+      );
+      // Near warm ochre-malachite foothills (近坡赭石青绿淡染)
+      drawRange(
+        horizonY + 30, h * 0.10,
+        [{ c: 0.16, w: 0.09, h: 0.72 }, { c: 0.52, w: 0.10, h: 0.58 }, { c: 0.84, w: 0.095, h: 0.76 }],
+        'rgba(96, 134, 106, 0.24)', 'rgba(176, 142, 90, 0.16)', 'rgba(243, 235, 216, 0)',
+        'rgba(92, 82, 62, 0.22)', 'rgba(92, 82, 62, 0.10)', 1.15
+      );
+
+      // Soft ivory drifting mountain mist & cloud scrolls (云岚留白)
+      for (let i = 0; i < CLOUDS.length; i++) {
+        const cl = CLOUDS[i];
+        const drift = forPoster ? 0 : Math.sin(t * 0.14 + i * 1.7) * 18;
+        const cx = ((cl.bx * w + drift + w) % w);
+        const cy = cl.by * h;
+        const rw = cl.rw * (forPoster ? 1.9 : 1.0);
+        const rh = cl.rh * (forPoster ? 1.9 : 1.0);
+        const cg = c.createRadialGradient(cx, cy, rw * 0.08, cx, cy, rw);
+        cg.addColorStop(0, `rgba(250, 245, 234, ${cl.a})`);
+        cg.addColorStop(0.65, `rgba(246, 239, 224, ${cl.a * 0.55})`);
+        cg.addColorStop(1, 'rgba(243, 235, 216, 0)');
+        c.fillStyle = cg;
+        c.beginPath();
+        c.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      // Tiny poetic distant ink birds soaring in the valley sky (远山飞鸿)
+      c.save();
+      c.strokeStyle = 'rgba(58, 52, 42, 0.45)';
+      c.lineWidth = forPoster ? 1.4 : 0.85;
+      for (let i = 0; i < BIRDS.length; i++) {
+        const b = BIRDS[i];
+        const bx = b.bx * w + (forPoster ? 0 : Math.sin(t * 0.22 + b.ph) * 8);
+        const by = Math.max(topLimit + 18, b.by * h + (forPoster ? 0 : Math.cos(t * 0.45 + b.ph) * 2.5));
+        const flap = forPoster ? 0.3 : Math.sin(t * 3.8 + b.ph) * 0.65;
+        const sz = b.s * (forPoster ? 6.5 : 3.6);
+        c.beginPath();
+        c.moveTo(bx - sz, by + flap * sz * 0.45);
+        c.quadraticCurveTo(bx - sz * 0.45, by - sz * 0.55, bx, by);
+        c.quadraticCurveTo(bx + sz * 0.45, by - sz * 0.55, bx + sz, by + flap * sz * 0.45);
+        c.stroke();
+      }
+      c.restore();
+    }
+
+    // -----------------------------------------------------------------------
+    // 5B. Authentic Chinese Architectural Primitives:
+    //     Timber Hall, Dougong Bracket Band, Concave JUZHE Flying-Eave Roof,
+    //     Octagonal Multi-Tier Pagoda, Marble Terrace Balustrade, Stone Arch Bridge, Paifang!
+    // -----------------------------------------------------------------------
+
+    // Architectural Timber Hall Box with Vermilion Pillars, Lattice Bays & Under-Eave Dougong Frieze!
+    function drawTimberHall(c, proj, cx, yBot, cz, hw, hd, h, pal, ink, lw, bays, opts = {}) {
       const yTop = yBot - h;
-      const tw = hw * topShrink, td = hd * topShrink;
+      const shrink = opts.topShrink || 1.0;
+      const tw = hw * shrink, td = hd * shrink;
       const b = [proj(cx - hw, yBot, cz - hd), proj(cx + hw, yBot, cz - hd), proj(cx + hw, yBot, cz + hd), proj(cx - hw, yBot, cz + hd)];
       const t = [proj(cx - tw, yTop, cz - td), proj(cx + tw, yTop, cz - td), proj(cx + tw, yTop, cz + td), proj(cx - tw, yTop, cz + td)];
       const faces = [
-        { pts: [b[0], b[1], t[1], t[0]], fill: fillA },
-        { pts: [b[1], b[2], t[2], t[1]], fill: fillB },
-        { pts: [b[2], b[3], t[3], t[2]], fill: fillA },
-        { pts: [b[3], b[0], t[0], t[3]], fill: fillB },
+        { pts: [b[0], b[1], t[1], t[0]], fill: opts.wallA || pal.wallA, dark: false },
+        { pts: [b[1], b[2], t[2], t[1]], fill: opts.wallB || pal.wallB, dark: true },
+        { pts: [b[2], b[3], t[3], t[2]], fill: opts.wallA || pal.wallA, dark: false },
+        { pts: [b[3], b[0], t[0], t[3]], fill: opts.wallB || pal.wallB, dark: true },
       ].map(f => ({ ...f, z: (f.pts[0].z + f.pts[1].z + f.pts[2].z + f.pts[3].z) * 0.25 })).sort((a, bb) => bb.z - a.z);
-
-      // Subtle back wireframe edges for architectural x-ray drafting beauty
-      c.save(); c.globalAlpha *= 0.26;
-      for (let i = 0; i < 2; i++) poly(c, faces[i].pts, null, ink, lw * 0.7, dashed ? [3, 3] : null);
-      c.restore();
 
       for (let i = 2; i < 4; i++) {
         const f = faces[i];
-        poly(c, f.pts, f.fill, ink, lw, dashed ? [3, 3] : null);
-        // Vertical timber colonnade strokes (朱柱 / 廊柱)
-        if (columns > 0 && !dashed) {
-          const pA = f.pts[0], pB = f.pts[1], pC = f.pts[2], pD = f.pts[3];
-          c.strokeStyle = ink; c.lineWidth = lw * 0.65; c.globalAlpha *= 0.65;
+        const [p0, p1, p2, p3] = f.pts;
+        poly(c, f.pts, f.fill, ink, lw, opts.dashed ? [3, 3] : null);
+
+        // Warm recessed lattice windows / doors (格扇花窗) on front-facing bays
+        if (!opts.dashed && opts.lattice && bays >= 2) {
+          const lerpPt = (a, bb, u) => ({ sx: a.sx + (bb.sx - a.sx) * u, sy: a.sy + (bb.sy - a.sy) * u });
+          const winBot = 0.20, winTop = 0.72;
+          for (let col = 0; col < bays; col++) {
+            const u0 = (col + 0.16) / bays, u1 = (col + 0.84) / bays;
+            const wb0 = lerpPt(lerpPt(p0, p1, u0), lerpPt(p3, p2, u0), winBot);
+            const wb1 = lerpPt(lerpPt(p0, p1, u1), lerpPt(p3, p2, u1), winBot);
+            const wt1 = lerpPt(lerpPt(p0, p1, u1), lerpPt(p3, p2, u1), winTop);
+            const wt0 = lerpPt(lerpPt(p0, p1, u0), lerpPt(p3, p2, u0), winTop);
+            poly(c, [wb0, wb1, wt1, wt0], f.dark ? 'rgba(62,38,24,0.30)' : 'rgba(214,162,74,0.28)', 'rgba(84,42,26,0.45)', lw * 0.55);
+          }
+        }
+
+        // Vermilion lacquered columns (朱红立柱)
+        if (!opts.dashed && bays > 0) {
+          c.strokeStyle = opts.pillarColor || pal.pillar;
+          c.lineWidth = lw * 1.15;
           c.beginPath();
-          for (let col = 1; col < columns; col++) {
-            const u = col / columns;
-            c.moveTo(pA.sx + (pB.sx - pA.sx) * u, pA.sy + (pB.sy - pA.sy) * u);
-            c.lineTo(pD.sx + (pC.sx - pD.sx) * u, pD.sy + (pC.sy - pD.sy) * u);
+          for (let col = 0; col <= bays; col++) {
+            const u = col / bays;
+            c.moveTo(p0.sx + (p1.sx - p0.sx) * u, p0.sy + (p1.sy - p0.sy) * u);
+            c.lineTo(p3.sx + (p2.sx - p3.sx) * u, p3.sy + (p2.sy - p3.sy) * u);
           }
           c.stroke();
-          c.globalAlpha /= 0.65;
+        }
+
+        // Rich Blue-Green Painted Dougong Bracket Frieze + Deep Eave Shadow (檐下斗拱彩画带!)
+        if (!opts.dashed && opts.dougong) {
+          const band = 0.24;
+          const d0 = { sx: p3.sx + (p0.sx - p3.sx) * band, sy: p3.sy + (p0.sy - p3.sy) * band };
+          const d1 = { sx: p2.sx + (p1.sx - p2.sx) * band, sy: p2.sy + (p1.sy - p2.sy) * band };
+          poly(c, [d0, d1, p2, p3], pal.bracket, ink, lw * 0.65);
+          // Delicate gold-ochre dougong bracket tooth highlights along the frieze
+          c.strokeStyle = 'rgba(236, 198, 114, 0.65)';
+          c.lineWidth = lw * 0.75;
+          const teeth = Math.max(3, bays * 2);
+          c.beginPath();
+          for (let k = 1; k < teeth; k++) {
+            const u = k / teeth;
+            const mx = d0.sx + (d1.sx - d0.sx) * u, my = d0.sy + (d1.sy - d0.sy) * u;
+            const tx = p3.sx + (p2.sx - p3.sx) * u, ty = p3.sy + (p2.sy - p3.sy) * u;
+            c.moveTo(mx, my); c.lineTo(mx + (tx - mx) * 0.55, my + (ty - my) * 0.55);
+          }
+          c.stroke();
+        }
+
+        // White-marble balustrade posts (汉白玉望柱栏板) on terrace plinths!
+        if (!opts.dashed && opts.balustrade) {
+          const posts = Math.max(4, Math.round(hw / 5.5));
+          c.strokeStyle = 'rgba(92, 82, 66, 0.55)';
+          c.lineWidth = lw * 0.7;
+          c.beginPath();
+          for (let k = 0; k <= posts; k++) {
+            const u = k / posts;
+            const topX = p3.sx + (p2.sx - p3.sx) * u, topY = p3.sy + (p2.sy - p3.sy) * u;
+            c.moveTo(topX, topY);
+            c.lineTo(topX, topY - 2.6 * p3.scale);
+          }
+          c.stroke();
+          // Connecting marble rail bar
+          c.beginPath();
+          c.moveTo(p3.sx, p3.sy - 2.0 * p3.scale);
+          c.lineTo(p2.sx, p2.sy - 2.0 * p2.scale);
+          c.stroke();
+        }
+
+        // Arched stone city-gate portal (城门券洞) on gatehouses
+        if (!opts.dashed && opts.archPortal && i === 2) {
+          const mx = (p0.sx + p1.sx) * 0.5, my = (p0.sy + p1.sy) * 0.5;
+          const gw = Math.hypot(p1.sx - p0.sx, p1.sy - p0.sy) * 0.24;
+          const gh = Math.hypot(p3.sx - p0.sx, p3.sy - p0.sy) * 0.56;
+          c.fillStyle = '#2a221b';
+          c.beginPath();
+          c.moveTo(mx - gw, my);
+          c.lineTo(mx - gw, my - gh * 0.55);
+          c.quadraticCurveTo(mx, my - gh * 1.15, mx + gw, my - gh * 0.55);
+          c.lineTo(mx + gw, my);
+          c.closePath();
+          c.fill();
         }
       }
-      if (topFill) poly(c, t, topFill, ink, lw * 0.85, dashed ? [3, 3] : null);
+      if (opts.topFill) poly(c, t, opts.topFill, ink, lw * 0.8, opts.dashed ? [3, 3] : null);
     }
 
-    // Draw authentic Song-dynasty Curved Flying-Eave Chinese Roof (庑殿顶 / 歇山顶 / 攒尖顶!)
-    function drawChineseRoof(c, proj, cx, yEave, cz, hw, hd, roofH, overhang, upLift, ridgeRatio, roofFillA, roofFillB, ink, lw, isTent, isBroken, hasFinials) {
+    // TRUE Song-Dynasty JUZHE Concave Curved Roof with Soaring Flying-Eave Wings (举折飞檐 · 反宇向阳!)
+    function drawChineseRoof(c, proj, cx, yEave, cz, hw, hd, roofH, overhang, upLift, ridgeRatio, pal, ink, lw, opts = {}) {
+      const isTent = !!opts.isTent;
+      const isBroken = !!opts.isBroken;
+      const hasFinials = !!opts.hasFinials;
       const ew = hw + overhang, ed = hd + overhang;
       const bk = isBroken ? 4.5 : 0;
-      // Four sweeping upturned flying-eave corners (飞檐翘角!)
+
+      // 4 soaring upturned flying-eave corners (翼角起翘!)
       const e = [
-        proj(cx - ew, yEave - upLift,      cz - ed),
-        proj(cx + ew, yEave - upLift + bk, cz - ed),
-        proj(cx + ew, yEave - upLift,      cz + ed),
-        proj(cx - ew, yEave - upLift - bk * 0.5, cz + ed),
+        proj(cx - ew, yEave - upLift,             cz - ed),
+        proj(cx + ew, yEave - upLift + bk,        cz - ed),
+        proj(cx + ew, yEave - upLift,             cz + ed),
+        proj(cx - ew, yEave - upLift - bk * 0.45, cz + ed),
       ];
-      // Mid-eave points sag slightly lower than corners so every eave line curves gracefully upward!
+      // Mid-eave dips gracefully below the upturned corners so the eave smiles upward!
       const em = [
-        proj(cx,      yEave + 1.2, cz - ed),
-        proj(cx + ew, yEave + 1.2, cz),
-        proj(cx,      yEave + 1.2, cz + ed),
-        proj(cx - ew, yEave + 1.2, cz),
+        proj(cx,      yEave + 1.8, cz - ed),
+        proj(cx + ew, yEave + 1.8, cz),
+        proj(cx,      yEave + 1.8, cz + ed),
+        proj(cx - ew, yEave + 1.8, cz),
       ];
 
       const yTop = yEave - roofH;
       const rHalf = isTent ? 0 : hw * ridgeRatio;
       const rL = proj(cx - rHalf, yTop, cz);
-      const rR = proj(cx + rHalf, yTop + bk * 0.6, cz);
-      const rMid = proj(cx, yTop + (isTent ? 0 : 1.0), cz);
+      const rR = proj(cx + rHalf, yTop + bk * 0.55, cz);
+      const rMid = proj(cx, yTop + (isTent ? 0 : 1.4), cz);
 
-      // 4 curved roof slopes sorted back-to-front by centroid depth
+      // Concave JUZHE control points along all 4 hip ridges (举折曲线: 屋面下凹、翼角昂起!)
+      const hipCtrl = (cornerX, cornerZ, ridgeX) => {
+        const mx = cornerX * 0.56 + ridgeX * 0.44;
+        const mz = cornerZ * 0.56 + cz * 0.44;
+        const my = (yEave - upLift) * 0.56 + yTop * 0.44 + roofH * 0.24;
+        return proj(mx, my, mz);
+      };
+      const hc = [
+        hipCtrl(cx - ew, cz - ed, cx - rHalf),
+        hipCtrl(cx + ew, cz - ed, cx + rHalf),
+        hipCtrl(cx + ew, cz + ed, cx + rHalf),
+        hipCtrl(cx - ew, cz + ed, cx - rHalf),
+      ];
+
       const slopes = isTent
         ? [
-            { pts: [e[0], em[0], e[1], rL], fill: roofFillA },
-            { pts: [e[1], em[1], e[2], rL], fill: roofFillB },
-            { pts: [e[2], em[2], e[3], rL], fill: roofFillA },
-            { pts: [e[3], em[3], e[0], rL], fill: roofFillB },
+            { eA: e[0], em: em[0], eB: e[1], cB: hc[1], rB: rL, rA: rL, cA: hc[0], fill: pal.roofA, hi: true },
+            { eA: e[1], em: em[1], eB: e[2], cB: hc[2], rB: rL, rA: rL, cA: hc[1], fill: pal.roofB, hi: false },
+            { eA: e[2], em: em[2], eB: e[3], cB: hc[3], rB: rL, rA: rL, cA: hc[2], fill: pal.roofA, hi: true },
+            { eA: e[3], em: em[3], eB: e[0], cB: hc[0], rB: rL, rA: rL, cA: hc[3], fill: pal.roofB, hi: false },
           ]
         : [
-            { pts: [e[0], em[0], e[1], rR, rL], fill: roofFillA },
-            { pts: [e[1], em[1], e[2], rR],     fill: roofFillB },
-            { pts: [e[2], em[2], e[3], rL, rR], fill: roofFillA },
-            { pts: [e[3], em[3], e[0], rL],     fill: roofFillB },
+            { eA: e[0], em: em[0], eB: e[1], cB: hc[1], rB: rR, rA: rL, cA: hc[0], fill: pal.roofA, hi: true },
+            { eA: e[1], em: em[1], eB: e[2], cB: hc[2], rB: rR, rA: rR, cA: hc[1], fill: pal.roofB, hi: false },
+            { eA: e[2], em: em[2], eB: e[3], cB: hc[3], rB: rL, rA: rR, cA: hc[2], fill: pal.roofA, hi: true },
+            { eA: e[3], em: em[3], eB: e[0], cB: hc[0], rB: rL, rA: rL, cA: hc[3], fill: pal.roofB, hi: false },
           ];
 
-      slopes.forEach(s => {
-        s.z = s.pts.reduce((acc, p) => acc + p.z, 0) / s.pts.length;
+      slopes.forEach(sl => {
+        sl.z = (sl.eA.z + sl.eB.z + sl.rA.z + sl.rB.z) * 0.25;
       });
       slopes.sort((a, b) => b.z - a.z);
 
       for (let i = 0; i < slopes.length; i++) {
-        const s = slopes[i];
+        const sl = slopes[i];
         c.beginPath();
-        c.moveTo(s.pts[0].sx, s.pts[0].sy);
-        // Smooth concave eave curve from corner -> mid-eave -> corner
-        c.quadraticCurveTo(s.pts[1].sx, s.pts[1].sy, s.pts[2].sx, s.pts[2].sy);
-        for (let k = 3; k < s.pts.length; k++) c.lineTo(s.pts[k].sx, s.pts[k].sy);
+        c.moveTo(sl.eA.sx, sl.eA.sy);
+        // Sweeping upturned eave edge
+        c.quadraticCurveTo(sl.em.sx, sl.em.sy, sl.eB.sx, sl.eB.sy);
+        // Concave right hip ridge sweeping up to ridge peak
+        c.quadraticCurveTo(sl.cB.sx, sl.cB.sy, sl.rB.sx, sl.rB.sy);
+        if (sl.rA !== sl.rB) c.quadraticCurveTo(rMid.sx, rMid.sy, sl.rA.sx, sl.rA.sy);
+        // Concave left hip ridge sweeping back down to upturned wing tip
+        c.quadraticCurveTo(sl.cA.sx, sl.cA.sy, sl.eA.sx, sl.eA.sy);
         c.closePath();
-        c.fillStyle = s.fill;
+
+        // Mineral-pigment vertical gradient wash across the glazed tile slope
+        const minY = Math.min(sl.rA.sy, sl.rB.sy, sl.eA.sy, sl.eB.sy);
+        const maxY = Math.max(sl.eA.sy, sl.eB.sy, sl.em.sy);
+        if (maxY - minY > 2 && pal.roofHi && !sl.fill.startsWith('rgba')) {
+          const rg = c.createLinearGradient(0, minY, 0, maxY);
+          rg.addColorStop(0, sl.hi ? pal.roofHi : sl.fill);
+          rg.addColorStop(0.55, sl.fill);
+          rg.addColorStop(1, pal.roofB);
+          c.fillStyle = rg;
+        } else {
+          c.fillStyle = sl.fill;
+        }
         c.fill();
         c.strokeStyle = ink;
         c.lineWidth = lw;
         c.stroke();
 
-        // Delicate parallel glazed-tile rib lines (瓦垄墨线) on the front slopes
-        if (i >= 2 && overhang > 2.5) {
+        // Curved glazed-tile ribs (瓦垄弧线) on visible front slopes
+        if (i >= 2 && overhang > 2.2) {
           c.save();
           c.strokeStyle = ink;
-          c.globalAlpha *= 0.28;
-          c.lineWidth = lw * 0.6;
+          c.globalAlpha *= 0.25;
+          c.lineWidth = lw * 0.58;
+          const ribs = sl.rA !== sl.rB ? 5 : 3;
           c.beginPath();
-          const pLeft = s.pts[0], pRight = s.pts[2];
-          const topA = s.pts[s.pts.length - 1], topB = s.pts[3];
-          for (let rib = 1; rib <= 3; rib++) {
-            const u = rib / 4;
-            c.moveTo(pLeft.sx + (pRight.sx - pLeft.sx) * u, pLeft.sy + (pRight.sy - pLeft.sy) * u);
-            c.lineTo(topA.sx + (topB.sx - topA.sx) * u, topA.sy + (topB.sy - topA.sy) * u);
+          for (let rb = 1; rb <= ribs; rb++) {
+            const u = rb / (ribs + 1);
+            const bx = (1 - u) * (1 - u) * sl.eA.sx + 2 * (1 - u) * u * sl.em.sx + u * u * sl.eB.sx;
+            const by = (1 - u) * (1 - u) * sl.eA.sy + 2 * (1 - u) * u * sl.em.sy + u * u * sl.eB.sy;
+            const tx = sl.rA.sx + (sl.rB.sx - sl.rA.sx) * u;
+            const ty = sl.rA.sy + (sl.rB.sy - sl.rA.sy) * u;
+            const cxm = (bx + tx) * 0.5;
+            const cym = (by + ty) * 0.5 + (maxY - minY) * 0.14;
+            c.moveTo(bx, by);
+            c.quadraticCurveTo(cxm, cym, tx, ty);
           }
           c.stroke();
           c.restore();
         }
       }
 
-      // Prominent ink Main Ridge (正脊) + Upturned Chiwen Finials (鸱吻) or Spire (宝顶)
+      // Crisp Main Ridge (正脊) + Curled Chiwen Dragon Finials (鸱吻) or Golden Spire (金顶宝刹)
       c.strokeStyle = ink;
-      c.lineWidth = lw * 1.45;
+      c.lineWidth = lw * 1.5;
       c.beginPath();
       if (isTent) {
-        const finial = proj(cx, yTop - 9, cz);
+        const finial = proj(cx, yTop - 11, cz);
         c.moveTo(rL.sx, rL.sy); c.lineTo(finial.sx, finial.sy);
         c.stroke();
-        c.fillStyle = ink;
-        c.beginPath(); c.arc(finial.sx, finial.sy, Math.max(1.2, 1.8 * finial.scale), 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#d49a2a';
+        c.strokeStyle = ink;
+        c.lineWidth = lw * 0.8;
+        c.beginPath(); c.arc(finial.sx, finial.sy, Math.max(1.4, 2.3 * finial.scale), 0, Math.PI * 2); c.fill(); c.stroke();
       } else {
         c.moveTo(rL.sx, rL.sy);
         c.quadraticCurveTo(rMid.sx, rMid.sy, rR.sx, rR.sy);
         c.stroke();
         if (hasFinials) {
-          const fL = proj(cx - rHalf - 1.5, yTop - 4.5, cz);
-          const fR = proj(cx + rHalf + 1.5, yTop - 4.5 + bk * 0.6, cz);
-          c.lineWidth = lw * 1.6;
+          const fL = proj(cx - rHalf - 2.2, yTop - 5.2, cz);
+          const fR = proj(cx + rHalf + 2.2, yTop - 5.2 + bk * 0.55, cz);
+          c.lineWidth = lw * 1.65;
           c.beginPath();
-          c.moveTo(rL.sx, rL.sy); c.lineTo(fL.sx, fL.sy);
-          c.moveTo(rR.sx, rR.sy); c.lineTo(fR.sx, fR.sy);
+          c.moveTo(rL.sx, rL.sy); c.quadraticCurveTo(rL.sx - 2, rL.sy - 3, fL.sx, fL.sy);
+          c.moveTo(rR.sx, rR.sy); c.quadraticCurveTo(rR.sx + 2, rR.sy - 3, fR.sx, fR.sy);
           c.stroke();
+          // Golden ridge finial bead
+          c.fillStyle = '#e5b84b';
+          c.beginPath();
+          c.arc(fL.sx, fL.sy, Math.max(1.0, 1.4 * fL.scale), 0, Math.PI * 2);
+          c.arc(fR.sx, fR.sy, Math.max(1.0, 1.4 * fR.scale), 0, Math.PI * 2);
+          c.fill();
         }
       }
-      return proj(cx, yTop - (isTent ? 9 : 4), cz);
+      return proj(cx, yTop - (isTent ? 11 : 5), cz);
     }
 
-    // Master Dispatcher: Render Each Chinese Classical Architectural Typology!
+    // Authentic Octagonal Multi-Tier Flying-Eave Chinese Pagoda (八角重檐攒尖宝塔 — 雷峰塔/应县木塔风骨!)
+    function drawOctagonalPagoda(c, proj, s, pal, ink, lw) {
+      const N = 8;
+      const baseR = s.w * 0.56;
+      const drawOctPrism = (yBot, h, r, fillA, fillB, hasDougong, isPlinth) => {
+        const yTop = yBot - h;
+        const bot = [], top = [];
+        for (let k = 0; k < N; k++) {
+          const a = (k / N) * Math.PI * 2 + Math.PI / 8;
+          bot.push(proj(s.x + Math.cos(a) * r, yBot, s.z + Math.sin(a) * r));
+          top.push(proj(s.x + Math.cos(a) * r, yTop, s.z + Math.sin(a) * r));
+        }
+        const faces = [];
+        for (let k = 0; k < N; k++) {
+          const kn = (k + 1) % N;
+          const pts = [bot[k], bot[kn], top[kn], top[k]];
+          faces.push({ pts, z: (pts[0].z + pts[1].z + pts[2].z + pts[3].z) * 0.25, dark: k % 2 === 1 });
+        }
+        faces.sort((a, b) => b.z - a.z);
+        for (let i = Math.floor(N / 2); i < N; i++) {
+          const f = faces[i];
+          const [p0, p1, p2, p3] = f.pts;
+          poly(c, f.pts, f.dark ? fillB : fillA, ink, lw * 0.85);
+          if (hasDougong) {
+            // Vermilion corner pillars + dark-jade bracket band
+            c.strokeStyle = pal.pillar; c.lineWidth = lw * 1.1;
+            c.beginPath(); c.moveTo(p0.sx, p0.sy); c.lineTo(p3.sx, p3.sy); c.stroke();
+            const d0 = { sx: p3.sx + (p0.sx - p3.sx) * 0.26, sy: p3.sy + (p0.sy - p3.sy) * 0.26 };
+            const d1 = { sx: p2.sx + (p1.sx - p2.sx) * 0.26, sy: p2.sy + (p1.sy - p2.sy) * 0.26 };
+            poly(c, [d0, d1, p2, p3], pal.bracket, ink, lw * 0.55);
+          }
+          if (isPlinth) {
+            c.strokeStyle = 'rgba(92,82,66,0.52)'; c.lineWidth = lw * 0.6;
+            c.beginPath(); c.moveTo(p3.sx, p3.sy - 1.8 * p3.scale); c.lineTo(p2.sx, p2.sy - 1.8 * p2.scale); c.stroke();
+          }
+        }
+        if (isPlinth) poly(c, top, '#f4efe2', ink, lw * 0.75);
+      };
+
+      const drawOctEave = (yEave, rIn, rOut, roofH, upLift, isTop) => {
+        const yTop = yEave - roofH;
+        const outer = [], inner = [], ctrl = [];
+        const apex = proj(s.x, yTop, s.z);
+        for (let k = 0; k < N; k++) {
+          const a = (k / N) * Math.PI * 2 + Math.PI / 8;
+          const ox = s.x + Math.cos(a) * rOut, oz = s.z + Math.sin(a) * rOut;
+          const ix = isTop ? s.x : (s.x + Math.cos(a) * rIn);
+          const iz = isTop ? s.z : (s.z + Math.sin(a) * rIn);
+          outer.push(proj(ox, yEave - upLift, oz));
+          inner.push(isTop ? apex : proj(ix, yTop, iz));
+          ctrl.push(proj(ox * 0.55 + ix * 0.45, (yEave - upLift) * 0.55 + yTop * 0.45 + roofH * 0.26, oz * 0.55 + iz * 0.45));
+        }
+        const facets = [];
+        for (let k = 0; k < N; k++) {
+          const kn = (k + 1) % N;
+          const aMid = ((k + 0.5) / N) * Math.PI * 2 + Math.PI / 8;
+          const em = proj(s.x + Math.cos(aMid) * (rOut * 0.94), yEave + 1.4, s.z + Math.sin(aMid) * (rOut * 0.94));
+          const z = (outer[k].z + outer[kn].z + inner[k].z + inner[kn].z) * 0.25;
+          facets.push({ k, kn, em, z, dark: k % 2 === 1 });
+        }
+        facets.sort((a, b) => b.z - a.z);
+        for (let i = 0; i < facets.length; i++) {
+          const f = facets[i];
+          const oA = outer[f.k], oB = outer[f.kn], iA = inner[f.k], iB = inner[f.kn];
+          c.beginPath();
+          c.moveTo(oA.sx, oA.sy);
+          c.quadraticCurveTo(f.em.sx, f.em.sy, oB.sx, oB.sy);
+          c.quadraticCurveTo(ctrl[f.kn].sx, ctrl[f.kn].sy, iB.sx, iB.sy);
+          if (!isTop) c.lineTo(iA.sx, iA.sy);
+          c.quadraticCurveTo(ctrl[f.k].sx, ctrl[f.k].sy, oA.sx, oA.sy);
+          c.closePath();
+          c.fillStyle = f.dark ? pal.roofB : pal.roofA;
+          c.fill();
+          c.strokeStyle = ink; c.lineWidth = lw * 0.9; c.stroke();
+        }
+        return apex;
+      };
+
+      // Octagonal white-marble Xumizuo base
+      drawOctPrism(0, 5.5, baseR + 4, pal.plinth, pal.plinthS, false, true);
+      const tiers = Math.max(3, s.tiers);
+      const stepH = (s.h - 14) / tiers;
+      let yCur = -5.5;
+      let apex = proj(s.x, -s.h, s.z);
+      for (let tr = 0; tr < tiers; tr++) {
+        const shrink = 1 - tr * 0.14;
+        const rBody = baseR * shrink;
+        const isTop = tr === tiers - 1;
+        drawOctPrism(yCur, stepH * 0.72, rBody, pal.wallA, pal.wallB, true, false);
+        yCur -= stepH * 0.72;
+        const rNext = baseR * (1 - (tr + 1) * 0.14);
+        apex = drawOctEave(yCur, rNext * 0.95, rBody + (isTop ? 6.2 : 5.4), isTop ? stepH * 1.15 : stepH * 0.50, isTop ? 5.2 : 4.2, isTop);
+        yCur -= stepH * 0.28;
+      }
+      // Slender Golden Ringed Pagoda Spire (鎏金相轮宝刹!)
+      const spireTop = proj(s.x, yCur - stepH * 0.9 - 14, s.z);
+      c.strokeStyle = '#9c6e18'; c.lineWidth = lw * 1.65;
+      c.beginPath(); c.moveTo(apex.sx, apex.sy); c.lineTo(spireTop.sx, spireTop.sy); c.stroke();
+      c.fillStyle = '#e8ba44'; c.strokeStyle = ink; c.lineWidth = lw * 0.7;
+      c.beginPath(); c.arc(spireTop.sx, spireTop.sy, Math.max(1.5, 2.5 * spireTop.scale), 0, Math.PI * 2); c.fill(); c.stroke();
+      return spireTop;
+    }
+
+    // Master Dispatcher: Render Every Chinese Classical Architectural Typology
     function drawAncientBuilding(c, proj, s, isHov, t) {
       const pal = ARCH_PAL[s.arch] || ARCH_PAL.courtyard;
-      const ink = isHov ? '#b8402e' : pal.ink;
-      const lw = isHov ? 1.45 : 0.82;
+      const ink = isHov ? '#b53924' : pal.ink;
+      const lw = isHov ? 1.4 : 0.80;
       const hw = s.w * 0.5, hd = s.d * 0.5;
       let roofApex;
 
+      // Soft architectural sunlit ground shadow anchoring every hall onto the courtyard flagstones
+      if (s.arch !== 'debris') {
+        const shX = Math.min(24, s.h * 0.26);
+        const shZ = Math.min(18, s.h * 0.18);
+        const shPts = [
+          proj(s.x - hw, -0.2, s.z - hd),
+          proj(s.x + hw + shX, -0.2, s.z - hd + shZ * 0.4),
+          proj(s.x + hw + shX, -0.2, s.z + hd + shZ),
+          proj(s.x - hw + shX * 0.4, -0.2, s.z + hd + shZ),
+        ];
+        poly(c, shPts, 'rgba(66, 52, 34, 0.11)', null);
+      }
+
       if (s.arch === 'imperial') {
-        // 1. Imperial Double-Eave Hip-Roof Hall (太和正殿 · 重檐庑殿顶 + 三重白玉须弥座)
-        drawInkBox(c, proj, s.x, 0,   s.z, hw + 7, hd + 6, 6,  pal.plinth, 'rgba(218,210,194,0.90)', 'rgba(246,242,232,0.92)', ink, lw, false, 0);
-        drawInkBox(c, proj, s.x, -6,  s.z, hw + 3, hd + 2, 5,  pal.plinth, 'rgba(218,210,194,0.90)', 'rgba(246,242,232,0.92)', ink, lw, false, 0);
-        drawInkBox(c, proj, s.x, -11, s.z, hw,     hd,     20, pal.wallA,  pal.wallB,  null, ink, lw, false, 5);
-        drawChineseRoof(c, proj, s.x, -31, s.z, hw, hd, 12, 6.5, 4.2, 0.72, pal.roofA, pal.roofB, ink, lw, false, false, false);
-        drawInkBox(c, proj, s.x, -38, s.z, hw * 0.72, hd * 0.70, 14, pal.wallA, pal.wallB, null, ink, lw, false, 4);
-        roofApex = drawChineseRoof(c, proj, s.x, -52, s.z, hw * 0.72, hd * 0.70, 15, 7.0, 5.2, 0.65, pal.roofA, pal.roofB, ink, lw * 1.08, false, false, true);
+        // 1. 太和金殿 · 三重汉白玉须弥座 + 丹陛御阶 + 重檐琉璃金瓦庑殿顶!
+        const bCenter = proj(s.x, -36, s.z);
+        const aura = c.createRadialGradient(bCenter.sx, bCenter.sy, 6, bCenter.sx, bCenter.sy, 58 * bCenter.scale);
+        aura.addColorStop(0, 'rgba(238, 194, 86, 0.30)');
+        aura.addColorStop(1, 'rgba(238, 194, 86, 0)');
+        c.fillStyle = aura;
+        c.beginPath(); c.arc(bCenter.sx, bCenter.sy, 58 * bCenter.scale, 0, Math.PI * 2); c.fill();
+
+        drawTimberHall(c, proj, s.x, 0,   s.z, hw + 10, hd + 8, 5.5, pal, ink, lw, 0, { wallA: pal.plinth, wallB: pal.plinthS, topFill: '#f7f3e8', balustrade: true });
+        drawTimberHall(c, proj, s.x, -5.5, s.z, hw + 5, hd + 4, 5.0, pal, ink, lw, 0, { wallA: pal.plinth, wallB: pal.plinthS, topFill: '#f7f3e8', balustrade: true });
+        // Imperial Carved Stairway (丹陛御道) on the front (+Z) terrace
+        const stRamp = [proj(s.x - 6, 0, s.z + hd + 10), proj(s.x + 6, 0, s.z + hd + 10), proj(s.x + 5, -10.5, s.z + hd + 2), proj(s.x - 5, -10.5, s.z + hd + 2)];
+        poly(c, stRamp, '#efe7d2', ink, lw * 0.75);
+        // Main Hall Vermilion Colonnade + Golden Lattice Doors + Dougong Frieze
+        drawTimberHall(c, proj, s.x, -10.5, s.z, hw, hd, 21, pal, ink, lw, 5, { lattice: true, dougong: true });
+        // Lower Flying-Eave Hip Roof (下重檐)
+        drawChineseRoof(c, proj, s.x, -31.5, s.z, hw, hd, 12, 8.2, 5.8, 0.72, pal, ink, lw, {});
+        // Upper Clerestory + Grand Golden Double-Eave Roof (上重檐庑殿金顶 + 鸱吻!)
+        drawTimberHall(c, proj, s.x, -39, s.z, hw * 0.70, hd * 0.68, 13.5, pal, ink, lw, 4, { lattice: true, dougong: true });
+        roofApex = drawChineseRoof(c, proj, s.x, -52.5, s.z, hw * 0.70, hd * 0.68, 17, 9.0, 6.8, 0.64, pal, ink, lw * 1.08, { hasFinials: true });
       } else if (s.arch === 'pagoda') {
-        // 2. Multi-Tier Flying-Eave Pagoda / Pavilion Tower (多级飞檐宝塔)
-        drawInkBox(c, proj, s.x, 0, s.z, hw + 3, hd + 3, 5, pal.plinth, 'rgba(205,198,182,0.86)', 'rgba(240,235,222,0.90)', ink, lw, false, 0);
-        const tiers = Math.max(2, s.tiers);
-        const stepH = (s.h - 14) / tiers;
-        let yCur = -5;
-        for (let tr = 0; tr < tiers; tr++) {
-          const shrink = 1 - tr * 0.16;
-          const tw = hw * shrink, td = hd * shrink;
-          drawInkBox(c, proj, s.x, yCur, s.z, tw, td, stepH * 0.72, pal.wallA, pal.wallB, null, ink, lw, false, 3);
-          yCur -= stepH * 0.72;
-          const isTop = tr === tiers - 1;
-          roofApex = drawChineseRoof(c, proj, s.x, yCur, s.z, tw, td, isTop ? stepH * 0.95 : stepH * 0.48, isTop ? 5.2 : 4.6, 3.6, 0.45, pal.roofA, pal.roofB, ink, lw, isTop, false, false);
-          yCur -= stepH * 0.28;
-        }
+        // 2. 八角多级飞檐宝塔 (Octagonal Multi-Tier Flying-Eave Pagoda!)
+        roofApex = drawOctagonalPagoda(c, proj, s, pal, ink, lw);
       } else if (s.arch === 'pavilion') {
-        // 3. Malachite Waterside Pavilion (青绿歇山顶水榭阁楼)
-        drawInkBox(c, proj, s.x, 0, s.z, hw + 2.5, hd + 2.5, 4, pal.plinth, 'rgba(206,202,188,0.84)', 'rgba(240,236,224,0.88)', ink, lw, false, 0);
-        const bodyH = Math.max(12, s.h - 14);
+        // 3. 青绿重檐水榭 (Malachite Waterside Pavilion with Vermilion Columns & Sweeping Eaves)
+        drawTimberHall(c, proj, s.x, 0, s.z, hw + 3.5, hd + 3.5, 4.5, pal, ink, lw, 0, { wallA: pal.plinth, wallB: pal.plinthS, topFill: '#f4eee0', balustrade: true });
+        const bodyH = Math.max(13, s.h - 15);
         if (s.tiers >= 2) {
-          drawInkBox(c, proj, s.x, -4, s.z, hw, hd, bodyH * 0.55, pal.wallA, pal.wallB, null, ink, lw, false, 4);
-          drawChineseRoof(c, proj, s.x, -4 - bodyH * 0.55, s.z, hw, hd, 7, 4.4, 3.0, 0.65, pal.roofA, pal.roofB, ink, lw, false, false, false);
-          drawInkBox(c, proj, s.x, -8 - bodyH * 0.55, s.z, hw * 0.74, hd * 0.74, bodyH * 0.45, pal.wallA, pal.wallB, null, ink, lw, false, 3);
-          roofApex = drawChineseRoof(c, proj, s.x, -8 - bodyH, s.z, hw * 0.74, hd * 0.74, 11, 5.2, 3.8, 0.62, pal.roofA, pal.roofB, ink, lw, false, false, true);
+          drawTimberHall(c, proj, s.x, -4.5, s.z, hw, hd, bodyH * 0.54, pal, ink, lw, 4, { lattice: true, dougong: true });
+          drawChineseRoof(c, proj, s.x, -4.5 - bodyH * 0.54, s.z, hw, hd, 8, 6.0, 4.4, 0.66, pal, ink, lw, {});
+          drawTimberHall(c, proj, s.x, -9 - bodyH * 0.54, s.z, hw * 0.72, hd * 0.72, bodyH * 0.44, pal, ink, lw, 3, { lattice: true, dougong: true });
+          roofApex = drawChineseRoof(c, proj, s.x, -9 - bodyH, s.z, hw * 0.72, hd * 0.72, 12.5, 6.8, 5.2, 0.60, pal, ink, lw, { hasFinials: true });
         } else {
-          drawInkBox(c, proj, s.x, -4, s.z, hw, hd, bodyH, pal.wallA, pal.wallB, null, ink, lw, false, 4);
-          roofApex = drawChineseRoof(c, proj, s.x, -4 - bodyH, s.z, hw, hd, 11, 5.0, 3.8, 0.62, pal.roofA, pal.roofB, ink, lw, false, false, true);
+          drawTimberHall(c, proj, s.x, -4.5, s.z, hw, hd, bodyH, pal, ink, lw, 4, { lattice: true, dougong: true });
+          roofApex = drawChineseRoof(c, proj, s.x, -4.5 - bodyH, s.z, hw, hd, 12.5, 6.6, 5.2, 0.60, pal, ink, lw, { hasFinials: true });
         }
       } else if (s.arch === 'archive') {
-        // 4. Ochre Solid Archive Hall / Granary (赭石藏经阁 / 官仓)
-        drawInkBox(c, proj, s.x, 0, s.z, hw + 2, hd + 2, 4.5, pal.plinth, 'rgba(202,190,168,0.86)', null, ink, lw, false, 0);
-        const bodyH = Math.max(12, s.h - 15);
-        drawInkBox(c, proj, s.x, -4.5, s.z, hw, hd, bodyH, pal.wallA, pal.wallB, null, ink, lw, false, 3);
-        roofApex = drawChineseRoof(c, proj, s.x, -4.5 - bodyH, s.z, hw, hd, 12, 4.2, 2.4, 0.86, pal.roofA, pal.roofB, ink, lw, false, false, true);
+        // 4. 赭石藏经阁 (Solid Ochre Archive Hall)
+        drawTimberHall(c, proj, s.x, 0, s.z, hw + 3, hd + 3, 5, pal, ink, lw, 0, { wallA: pal.plinth, wallB: pal.plinthS, topFill: '#f1e7d2' });
+        const bodyH = Math.max(13, s.h - 15);
+        drawTimberHall(c, proj, s.x, -5, s.z, hw, hd, bodyH, pal, ink, lw, 3, { lattice: true, dougong: true });
+        roofApex = drawChineseRoof(c, proj, s.x, -5 - bodyH, s.z, hw, hd, 13, 5.6, 3.8, 0.84, pal, ink, lw, { hasFinials: true });
       } else if (s.arch === 'gate') {
-        // 5. Walled City Gatehouse Watchtower (城门箭楼)
-        const baseH = Math.max(12, s.h * 0.45);
-        drawInkBox(c, proj, s.x, 0, s.z, hw + 2, hd + 2, baseH, pal.wallA, pal.wallB, pal.plinth, ink, lw, false, 0, 0.84);
-        drawInkBox(c, proj, s.x, -baseH, s.z, hw * 0.78, hd * 0.74, s.h * 0.36, 'rgba(238,232,216,0.78)', 'rgba(214,208,192,0.82)', null, ink, lw, false, 3);
-        roofApex = drawChineseRoof(c, proj, s.x, -baseH - s.h * 0.36, s.z, hw * 0.78, hd * 0.74, 11, 4.8, 3.6, 0.72, pal.roofA, pal.roofB, ink, lw, false, false, true);
+        // 5. 城门箭楼 (City Gatehouse with Arched Stone Portal + Double-Eave Watchtower)
+        const baseH = Math.max(14, s.h * 0.46);
+        drawTimberHall(c, proj, s.x, 0, s.z, hw + 3, hd + 2.5, baseH, pal, ink, lw, 0, { topShrink: 0.88, topFill: '#e6dfd0', archPortal: true });
+        drawTimberHall(c, proj, s.x, -baseH, s.z, hw * 0.78, hd * 0.72, s.h * 0.36, pal, ink, lw, 3, { wallA: '#f2ead9', wallB: '#dcd2bc', lattice: true, dougong: true });
+        roofApex = drawChineseRoof(c, proj, s.x, -baseH - s.h * 0.36, s.z, hw * 0.78, hd * 0.72, 12, 6.0, 4.6, 0.70, pal, ink, lw, { hasFinials: true });
       } else if (s.arch === 'giant') {
-        // 6. Overbuilt Illegal Stacked Timber Monster (违建叠架朱赭巨阁!)
-        drawInkBox(c, proj, s.x, 0, s.z, hw + 4, hd + 4, 6, pal.plinth, 'rgba(156,92,66,0.82)', null, ink, lw * 1.1, false, 0);
-        drawInkBox(c, proj, s.x, -6, s.z, hw, hd, 32, pal.wallA, pal.wallB, null, ink, lw * 1.05, false, 5);
-        drawChineseRoof(c, proj, s.x, -38, s.z, hw, hd, 10, 5.5, 2.5, 0.76, pal.roofA, pal.roofB, ink, lw, false, false, false);
-        // Asymmetric cantilevered illegal annexes protruding sideways!
-        drawInkBox(c, proj, s.x + 8, -42, s.z - 5, hw * 0.86, hd * 0.78, 30, pal.wallA, pal.wallB, null, ink, lw * 1.05, false, 4);
-        drawChineseRoof(c, proj, s.x + 8, -72, s.z - 5, hw * 0.86, hd * 0.78, 10, 5.0, 2.8, 0.75, pal.roofA, pal.roofB, ink, lw, false, false, false);
-        drawInkBox(c, proj, s.x - 7, -74, s.z + 5, hw * 0.72, hd * 0.68, 28, pal.wallA, pal.wallB, null, ink, lw * 1.05, false, 3);
-        roofApex = drawChineseRoof(c, proj, s.x - 7, -102, s.z + 5, hw * 0.72, hd * 0.68, 13, 5.8, 3.6, 0.70, pal.roofA, pal.roofB, ink, lw * 1.1, false, true, true);
-        // Cinnabar architectural red-line warning perimeter box on ground
-        const wp = [proj(s.x - hw - 10, -0.5, s.z - hd - 10), proj(s.x + hw + 10, -0.5, s.z - hd - 10), proj(s.x + hw + 10, -0.5, s.z + hd + 10), proj(s.x - hw - 10, -0.5, s.z + hd + 10)];
-        poly(c, wp, 'rgba(184, 64, 46, 0.08)', '#b8402e', 1.25, [5, 3]);
+        // 6. 叠架违建巨阁 — Monumental Over-Built Chinese Timber Megastructure with Cantilevered Wings & Cinnabar Zoning Redline!
+        const wp = [proj(s.x - hw - 11, -0.5, s.z - hd - 11), proj(s.x + hw + 11, -0.5, s.z - hd - 11), proj(s.x + hw + 11, -0.5, s.z + hd + 11), proj(s.x - hw - 11, -0.5, s.z + hd + 11)];
+        poly(c, wp, 'rgba(181, 57, 36, 0.08)', '#b53924', 1.25, [5, 3]);
+
+        drawTimberHall(c, proj, s.x, 0, s.z, hw + 5, hd + 4, 6, pal, ink, lw * 1.05, 0, { wallA: pal.plinth, wallB: pal.plinthS, topFill: '#e7ccb2', balustrade: true });
+        drawTimberHall(c, proj, s.x, -6, s.z, hw, hd, 29, pal, ink, lw * 1.05, 5, { lattice: true, dougong: true });
+        drawChineseRoof(c, proj, s.x, -35, s.z, hw, hd, 11, 7.2, 4.8, 0.76, pal, ink, lw, {});
+        // Cantilevered upper annex #1
+        drawTimberHall(c, proj, s.x + 6, -40, s.z - 4, hw * 0.84, hd * 0.78, 27, pal, ink, lw * 1.05, 4, { lattice: true, dougong: true });
+        drawChineseRoof(c, proj, s.x + 6, -67, s.z - 4, hw * 0.84, hd * 0.78, 11, 6.8, 4.8, 0.74, pal, ink, lw, {});
+        // Over-extended crown annex #2
+        drawTimberHall(c, proj, s.x - 5, -72, s.z + 4, hw * 0.68, hd * 0.66, 25, pal, ink, lw * 1.05, 3, { lattice: true, dougong: true });
+        roofApex = drawChineseRoof(c, proj, s.x - 5, -97, s.z + 4, hw * 0.68, hd * 0.66, 14, 7.5, 5.4, 0.68, pal, ink, lw * 1.1, { isBroken: true, hasFinials: true });
       } else if (s.arch === 'anomaly') {
-        // 7. Fractured Cinnabar-Marked Hazard Ruin (朱批断梁险楼!)
-        drawInkBox(c, proj, s.x, 0, s.z, hw, hd, s.h * 0.56, pal.wallA, pal.wallB, null, ink, lw * 1.1, false, 3);
-        drawChineseRoof(c, proj, s.x + 2, -s.h * 0.56, s.z, hw, hd, 9, 4.4, 1.5, 0.65, pal.roofA, pal.roofB, ink, lw, false, true, false);
-        drawInkBox(c, proj, s.x - 2, -s.h * 0.62, s.z + 1, hw * 0.68, hd * 0.68, s.h * 0.30, pal.wallA, pal.wallB, null, ink, lw * 1.05, false, 2);
-        roofApex = drawChineseRoof(c, proj, s.x - 2, -s.h * 0.92, s.z + 1, hw * 0.68, hd * 0.68, 11, 4.8, 2.0, 0.60, pal.roofA, pal.roofB, ink, lw * 1.1, false, true, false);
-        // Cinnabar red correction seal ring circling the hazard tower!
-        const pulse = 0.72 + 0.28 * Math.sin(t * 4 + s.seed);
+        // 7. 朱批险楼 (Fractured Timber Tower Circled with Calligraphic Cinnabar Imperial Correction Brush!)
+        const pulse = 0.74 + 0.26 * Math.sin(t * 3.6 + s.seed);
         c.beginPath();
-        for (let k = 0; k <= 32; k++) {
-          const a = (k / 32) * Math.PI * 2;
-          const rp = proj(s.x + Math.cos(a) * (hw + 9), -1, s.z + Math.sin(a) * (hd + 9));
+        for (let k = 0; k <= 36; k++) {
+          const a = (k / 36) * Math.PI * 2;
+          const wob = 1 + Math.sin(a * 3 + s.seed) * 0.06;
+          const rp = proj(s.x + Math.cos(a) * (hw + 10) * wob, -1, s.z + Math.sin(a) * (hd + 10) * wob);
           if (k === 0) c.moveTo(rp.sx, rp.sy); else c.lineTo(rp.sx, rp.sy);
         }
-        c.strokeStyle = `rgba(184, 37, 56, ${0.82 * pulse})`;
-        c.lineWidth = 1.3;
-        c.setLineDash([4, 3]);
+        c.strokeStyle = `rgba(176, 36, 54, ${0.84 * pulse})`;
+        c.lineWidth = 1.5;
+        c.setLineDash([6, 3]);
         c.stroke();
         c.setLineDash([]);
+
+        drawTimberHall(c, proj, s.x, 0, s.z, hw + 2.5, hd + 2.5, 4.5, pal, ink, lw, 0, { wallA: pal.plinth, wallB: pal.plinthS });
+        drawTimberHall(c, proj, s.x, -4.5, s.z, hw, hd, s.h * 0.50, pal, ink, lw * 1.05, 3, { lattice: true, dougong: true });
+        drawChineseRoof(c, proj, s.x + 1.5, -4.5 - s.h * 0.50, s.z, hw, hd, 9.5, 5.6, 3.2, 0.66, pal, ink, lw, { isBroken: true });
+        drawTimberHall(c, proj, s.x - 1.5, -9 - s.h * 0.50, s.z + 1, hw * 0.68, hd * 0.68, s.h * 0.28, pal, ink, lw * 1.05, 2, { lattice: true, dougong: true });
+        roofApex = drawChineseRoof(c, proj, s.x - 1.5, -9 - s.h * 0.78, s.z + 1, hw * 0.68, hd * 0.68, 11.5, 5.8, 3.6, 0.58, pal, ink, lw * 1.1, { isBroken: true });
       } else if (s.arch === 'debris') {
-        // 8. Faint Sepia Outskirts Pavilion / Stone
-        drawInkBox(c, proj, s.x, 0, s.z, hw, hd, s.h, pal.wallA, pal.wallB, null, ink, 0.7, true, 0);
-        roofApex = drawChineseRoof(c, proj, s.x, -s.h, s.z, hw, hd, 6, 2.5, 1.5, 0, pal.roofA, pal.roofB, ink, 0.7, true, false, false);
+        // 8. 城外古亭 (Faint Sepia Outskirts Gazebo)
+        drawTimberHall(c, proj, s.x, 0, s.z, hw * 0.85, hd * 0.85, s.h, pal, ink, 0.7, 2, { dashed: true });
+        roofApex = drawChineseRoof(c, proj, s.x, -s.h, s.z, hw * 0.85, hd * 0.85, 7, 3.5, 2.2, 0, pal, ink, 0.7, { isTent: true });
       } else {
-        // 9. Traditional Grey-Tile Courtyard House / Pyramidal Kiosk (青瓦里坊四合院 / 攒尖亭)
+        // 9. 粉墙黛瓦四合院 / 攒尖赏景亭 (White-Plaster Courtyard House or Sweeping Garden Gazebo!)
         const isKiosk = (s.seed % 3 === 0);
         if (!isKiosk) {
-          // Low enclosing courtyard wall perimeter
-          const cw = [proj(s.x - hw - 3, 0, s.z - hd - 3), proj(s.x + hw + 3, 0, s.z - hd - 3), proj(s.x + hw + 3, 0, s.z + hd + 3), proj(s.x - hw - 3, 0, s.z + hd + 3)];
-          poly(c, cw, 'rgba(232,226,210,0.46)', 'rgba(58,52,44,0.45)', 0.75);
+          const cw = [proj(s.x - hw - 3.5, 0, s.z - hd - 3.5), proj(s.x + hw + 3.5, 0, s.z - hd - 3.5), proj(s.x + hw + 3.5, 0, s.z + hd + 3.5), proj(s.x - hw - 3.5, 0, s.z + hd + 3.5)];
+          poly(c, cw, 'rgba(244, 238, 224, 0.58)', 'rgba(62, 58, 52, 0.55)', 0.9);
         }
-        drawInkBox(c, proj, s.x, 0, s.z, hw * 0.85, hd * 0.78, Math.max(9, s.h * 0.65), pal.wallA, pal.wallB, null, ink, lw, false, 2);
-        roofApex = drawChineseRoof(c, proj, s.x, -Math.max(9, s.h * 0.65), s.z, hw * 0.85, hd * 0.78, isKiosk ? 10 : 8.5, 3.6, 2.6, 0.72, pal.roofA, pal.roofB, ink, lw, isKiosk, false, !isKiosk);
+        const hBody = Math.max(10, s.h * 0.64);
+        drawTimberHall(c, proj, s.x, 0, s.z, hw * 0.84, hd * 0.76, hBody, pal, ink, lw, isKiosk ? 2 : 3, { lattice: !isKiosk, dougong: true });
+        roofApex = drawChineseRoof(c, proj, s.x, -hBody, s.z, hw * 0.84, hd * 0.76, isKiosk ? 11.5 : 9.5, 4.8, 3.6, 0.70, pal, ink, lw, { isTent: isKiosk, hasFinials: !isKiosk });
       }
 
       return { apex: roofApex || proj(s.x, -s.h, s.z), base: proj(s.x, 0, s.z) };
     }
 
-    // Draw the Archival Xuan-Paper Title Block, Compass Rose, Crimson Carved Seal, Elevation Scale & Legend!
+    // White-Marble Arched Stone Bridge (白玉玉带拱桥) spanning the jade moat!
+    function drawMarbleBridge(c, proj, cx, cz, alongX) {
+      const span = 28, bw = 11, archH = 9.5;
+      const steps = 6;
+      const sideA = [], sideB = [];
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const d = (u - 0.5) * span;
+        const y = -Math.sin(u * Math.PI) * archH;
+        const pA = alongX ? proj(cx + d, y, cz - bw * 0.5) : proj(cx - bw * 0.5, y, cz + d);
+        const pB = alongX ? proj(cx + d, y, cz + bw * 0.5) : proj(cx + bw * 0.5, y, cz + d);
+        sideA.push(pA); sideB.push(pB);
+      }
+      // Deck surface
+      poly(c, [...sideA, ...sideB.slice().reverse()], '#f3ede0', 'rgba(66, 56, 42, 0.65)', 0.85);
+      // Graceful curved white-marble parapet rails
+      c.strokeStyle = 'rgba(72, 62, 46, 0.72)';
+      c.lineWidth = 1.05;
+      [sideA, sideB].forEach(side => {
+        c.beginPath();
+        side.forEach((p, idx) => {
+          const py = p.sy - 2.6 * p.scale;
+          if (idx === 0) c.moveTo(p.sx, py); else c.lineTo(p.sx, py);
+        });
+        c.stroke();
+      });
+    }
+
+    // Vermilion Ceremonial Paifang Gate (朱红三间四柱琉璃牌坊) at the South Imperial Entrance!
+    function drawCeremonialPaifang(c, proj, cx, cz) {
+      const ink = '#281c14';
+      const xs = [-17, -6, 6, 17];
+      const hs = [17, 23, 23, 17];
+      c.strokeStyle = '#9c2c1e';
+      c.lineWidth = 2.0;
+      xs.forEach((ox, i) => {
+        const b = proj(cx + ox, 0, cz), tp = proj(cx + ox, -hs[i], cz);
+        c.beginPath(); c.moveTo(b.sx, b.sy); c.lineTo(tp.sx, tp.sy); c.stroke();
+      });
+      // Painted lintel beam (额枋)
+      const l1 = proj(cx - 17, -14, cz), l2 = proj(cx + 17, -14, cz);
+      const l3 = proj(cx + 17, -17, cz), l4 = proj(cx - 17, -17, cz);
+      poly(c, [l1, l2, l3, l4], '#235956', ink, 0.75);
+      // Central & flanking miniature golden flying-eave roofs
+      const drawMiniCap = (ox, y, halfW) => {
+        const eL = proj(cx + ox - halfW, y - 2.2, cz);
+        const eM = proj(cx + ox, y + 0.5, cz);
+        const eR = proj(cx + ox + halfW, y - 2.2, cz);
+        const rL = proj(cx + ox - halfW * 0.55, y - 5.2, cz);
+        const rR = proj(cx + ox + halfW * 0.55, y - 5.2, cz);
+        c.beginPath();
+        c.moveTo(eL.sx, eL.sy);
+        c.quadraticCurveTo(eM.sx, eM.sy, eR.sx, eR.sy);
+        c.lineTo(rR.sx, rR.sy); c.lineTo(rL.sx, rL.sy);
+        c.closePath();
+        c.fillStyle = '#d9a438'; c.fill();
+        c.strokeStyle = ink; c.lineWidth = 0.85; c.stroke();
+      };
+      drawMiniCap(0, -23, 9.5);
+      drawMiniCap(-11.5, -17.5, 7.2);
+      drawMiniCap(11.5, -17.5, 7.2);
+    }
+
+    // 3D Miniature Forbidden City Vermilion Wall with Glazed-Gold Coping + 4 Corner Turrets (紫禁红墙 · 角楼!)
+    function drawImperialEnclosureWall(c, proj, r) {
+      const h = 6.5, gap = 16;
+      const segs = [
+        // 4 wall segments leaving cardinal gate gaps
+        [[-r, -r], [-gap, -r]], [[gap, -r], [r, -r]],
+        [[-r, r], [-gap, r]], [[gap, r], [r, r]],
+        [[-r, -r], [-r, -gap]], [[-r, gap], [-r, r]],
+        [[r, -r], [r, -gap]], [[r, gap], [r, r]],
+      ];
+      segs.forEach(([a, b]) => {
+        const p0 = proj(a[0], 0, a[1]), p1 = proj(b[0], 0, b[1]);
+        const t1 = proj(b[0], -h, b[1]), t0 = proj(a[0], -h, a[1]);
+        poly(c, [p0, p1, t1, t0], 'rgba(166, 56, 42, 0.80)', 'rgba(62, 24, 18, 0.58)', 0.72);
+        // Golden glazed coping tile strip along wall top
+        c.strokeStyle = '#d49d32';
+        c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(t0.sx, t0.sy); c.lineTo(t1.sx, t1.sy); c.stroke();
+      });
+      // 4 Miniature Corner Watch-Turrets (紫禁四角角楼)
+      const corners = [[-r, -r], [r, -r], [r, r], [-r, r]];
+      corners.forEach(([cx, cz]) => {
+        const base = proj(cx, 0, cz), top = proj(cx, -10.5, cz);
+        const w = 4.6;
+        poly(c, [proj(cx - w, -h, cz - w), proj(cx + w, -h, cz - w), proj(cx + w, -h, cz + w), proj(cx - w, -h, cz + w)], '#b03c2a', '#2c1812', 0.65);
+        // Tiny golden pyramidal roof cap on each corner turret
+        const ew = 6.8;
+        const e = [proj(cx - ew, -11.5, cz - ew), proj(cx + ew, -11.5, cz - ew), proj(cx + ew, -11.5, cz + ew), proj(cx - ew, -11.5, cz + ew)];
+        const tip = proj(cx, -16.5, cz);
+        for (let k = 0; k < 4; k++) {
+          poly(c, [e[k], e[(k + 1) % 4], tip], k % 2 === 0 ? '#d9a438' : '#b57e1f', '#2c1812', 0.62);
+        }
+      });
+    }
+
+    // Scenic Classical Chinese Jade Lotus Pond (皇家园林曲水荷塘 · 点染粉荷)
+    function drawLotusPond(c, proj, cx, cz, rx, rz, t) {
+      const pts = [];
+      const N = 22;
+      for (let k = 0; k < N; k++) {
+        const a = (k / N) * Math.PI * 2;
+        const rad = 1 + 0.14 * Math.sin(a * 3 + cx) + 0.08 * Math.cos(a * 2 - cz);
+        pts.push(proj(cx + Math.cos(a) * rx * rad, -0.3, cz + Math.sin(a) * rz * rad));
+      }
+      poly(c, pts, 'rgba(72, 134, 126, 0.34)', 'rgba(66, 98, 92, 0.45)', 0.85);
+      // Soft inner water highlight + miniature lotus leaves & pink blossoms (翠荷红莲)
+      const inner = pts.map(p => ({ sx: p.sx * 0.72 + proj(cx, -0.3, cz).sx * 0.28, sy: p.sy * 0.72 + proj(cx, -0.3, cz).sy * 0.28 }));
+      poly(c, inner, 'rgba(114, 166, 152, 0.24)', null);
+      for (let k = 0; k < 5; k++) {
+        const a = k * 1.25 + cx * 0.1;
+        const lp = proj(cx + Math.cos(a) * rx * 0.46, -0.5, cz + Math.sin(a) * rz * 0.44);
+        c.fillStyle = 'rgba(54, 112, 78, 0.62)';
+        c.beginPath(); c.ellipse(lp.sx, lp.sy, 3.4 * lp.scale, 1.9 * lp.scale, 0, 0, Math.PI * 2); c.fill();
+        if (k % 2 === 0) {
+          c.fillStyle = 'rgba(218, 102, 114, 0.85)';
+          c.beginPath(); c.arc(lp.sx + 1.2 * lp.scale, lp.sy - 1.0 * lp.scale, Math.max(1.0, 1.4 * lp.scale), 0, Math.PI * 2); c.fill();
+        }
+      }
+    }
+
+    // Song-Dynasty Layered Ink Pine (平台古松) & Waterside Weeping Willow (临水垂柳)
+    function drawSongTree(c, proj, tr, t) {
+      const p0 = proj(tr.x, 0, tr.z);
+      const pMid = proj(tr.x + tr.lean, -tr.h * 0.56, tr.z);
+      const p1 = proj(tr.x + tr.lean * 0.65, -tr.h, tr.z);
+
+      // Soft ground shadow under tree
+      c.fillStyle = 'rgba(58, 48, 34, 0.10)';
+      c.beginPath(); c.ellipse(p0.sx + 3 * p0.scale, p0.sy + 1 * p0.scale, tr.r * 0.85 * p0.scale, tr.r * 0.36 * p0.scale, 0, 0, Math.PI * 2); c.fill();
+
+      c.strokeStyle = '#473626';
+      c.lineWidth = Math.max(0.85, 1.45 * p0.scale);
+      c.beginPath();
+      c.moveTo(p0.sx, p0.sy);
+      c.quadraticCurveTo(pMid.sx, pMid.sy, p1.sx, p1.sy);
+      c.stroke();
+
+      if (tr.kind === 'willow') {
+        const sway = Math.sin(t * 1.2 + tr.seed) * 1.3;
+        // Soft watercolor willow crown wash
+        c.fillStyle = 'rgba(116, 162, 116, 0.34)';
+        c.beginPath(); c.ellipse(p1.sx, p1.sy + 1.2 * p1.scale, tr.r * 0.92 * p1.scale, tr.r * 0.52 * p1.scale, 0, 0, Math.PI * 2); c.fill();
+        // Delicate weeping tendrils (袅袅柳丝)
+        c.strokeStyle = 'rgba(78, 130, 88, 0.46)';
+        c.lineWidth = Math.max(0.55, 0.75 * p1.scale);
+        for (let k = -2; k <= 2; k++) {
+          const ox = k * 2.1 * p1.scale;
+          c.beginPath();
+          c.moveTo(p1.sx + ox * 0.45, p1.sy);
+          c.quadraticCurveTo(p1.sx + ox + sway * 0.5, p1.sy + 4.5 * p1.scale, p1.sx + ox * 1.08 + sway, p1.sy + 9.2 * p1.scale);
+          c.stroke();
+        }
+      } else {
+        // Painterly Song pine ink-wash clusters (宋画古松层叠针云 — soft watercolor, no harsh outlines!)
+        const pads = [
+          { dx: -tr.r * 0.52, dy: 2.8, rx: tr.r * 0.78, ry: tr.r * 0.30, col: 'rgba(46, 94, 74, 0.56)' },
+          { dx: tr.r * 0.50,  dy: 2.2, rx: tr.r * 0.74, ry: tr.r * 0.28, col: 'rgba(36, 78, 62, 0.58)' },
+          { dx: 0,            dy: -0.4, rx: tr.r * 1.02, ry: tr.r * 0.36, col: 'rgba(54, 108, 82, 0.62)' },
+          { dx: tr.r * 0.14,  dy: -2.2, rx: tr.r * 0.58, ry: tr.r * 0.24, col: 'rgba(76, 128, 96, 0.48)' },
+        ];
+        // Branch forks
+        c.strokeStyle = '#473626'; c.lineWidth = Math.max(0.6, 0.9 * p1.scale);
+        c.beginPath();
+        c.moveTo(pMid.sx, pMid.sy); c.lineTo(p1.sx - tr.r * 0.45 * p1.scale, p1.sy + 2.5 * p1.scale);
+        c.moveTo(pMid.sx, pMid.sy); c.lineTo(p1.sx + tr.r * 0.45 * p1.scale, p1.sy + 2.0 * p1.scale);
+        c.stroke();
+        pads.forEach(pd => {
+          c.fillStyle = pd.col;
+          c.beginPath();
+          c.ellipse(p1.sx + pd.dx * p1.scale, p1.sy + pd.dy * p1.scale, pd.rx * p1.scale, pd.ry * p1.scale, 0, 0, Math.PI * 2);
+          c.fill();
+        });
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 5C. Archival Xuan-Silk Drafting Border, Title Block, Seal & Vertical Colophon
+    // -----------------------------------------------------------------------
     function drawDraftingSheetChrome(c, w, h, st, forPoster) {
       const m = forPoster ? 40 : (IS_EMBED ? 8 : 16);
       const topBarH = forPoster ? 92 : (IS_EMBED ? 42 : 48);
       const botBarH = forPoster ? 86 : (IS_EMBED ? 0 : 42);
       const sc = forPoster ? 1.85 : 1.0;
 
-      // Double archival drafting frame + corner ticks
-      c.strokeStyle = 'rgba(56, 48, 36, 0.48)';
+      // Double archival Song-scroll frame
+      c.strokeStyle = 'rgba(62, 50, 34, 0.52)';
       c.lineWidth = forPoster ? 2.2 : 1.1;
       c.strokeRect(m, m, w - m * 2, h - m * 2);
-      c.strokeStyle = 'rgba(112, 98, 76, 0.28)';
+      c.strokeStyle = 'rgba(120, 100, 72, 0.30)';
       c.lineWidth = forPoster ? 1.0 : 0.65;
       c.strokeRect(m + 4 * sc, m + 4 * sc, w - (m + 4 * sc) * 2, h - (m + 4 * sc) * 2);
 
-      // Top title block divider rule
+      // Subtle translucent rice-paper strip behind top header so text stays ultra crisp over mountains
+      c.fillStyle = 'rgba(246, 239, 224, 0.80)';
+      c.fillRect(m + 1, m + 1, w - m * 2 - 2, topBarH - 1);
+
       const yRule = m + topBarH;
-      c.strokeStyle = 'rgba(56, 48, 36, 0.30)';
+      c.strokeStyle = 'rgba(62, 50, 34, 0.30)';
       c.lineWidth = forPoster ? 1.4 : 0.8;
       c.beginPath(); c.moveTo(m, yRule); c.lineTo(w - m, yRule); c.stroke();
 
-      // Left title text: 《REPO · 营造舆图》
       const padX = m + 12 * sc;
-      c.fillStyle = '#211c16';
+      c.fillStyle = '#221a12';
       c.textAlign = 'left';
-      c.font = `700 ${Math.round((forPoster ? 28 : 14) )}px "Songti SC", "STSong", "Noto Serif SC", Georgia, serif`;
+      c.font = `700 ${Math.round(forPoster ? 28 : 14)}px "Songti SC", "STSong", "Noto Serif SC", Georgia, serif`;
       c.fillText(`${REPO_NAME.toUpperCase()} · 营造舆图`, padX, m + (forPoster ? 42 : 20));
 
-      c.fillStyle = '#6b5f4d';
+      c.fillStyle = '#6c5d47';
       c.font = `500 ${Math.round(forPoster ? 14 : 10.5)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
       c.fillText(
-        `ARCHITECTURAL PLAN · ${st.modules} 坊阁 · ${st.edges} 廊桥 · ${(st.loc / 1000).toFixed(1)}k 行`,
-        padX,
-        m + (forPoster ? 68 : 34)
+        `SONG ARCHITECTURAL SCROLL · ${st.modules} 坊阁 · ${st.edges} 廊桥 · ${(st.loc / 1000).toFixed(1)}k 行`,
+        padX, m + (forPoster ? 68 : 34)
       );
 
       // Mid-right drafting code & mineral-pigment legend
       if (w >= 620 || forPoster) {
         const lx = forPoster ? w * 0.48 : Math.min(w * 0.48, w - 310);
-        c.fillStyle = '#756854';
+        c.fillStyle = '#74634b';
         c.font = `500 ${Math.round(forPoster ? 13 : 10)}px ui-monospace, Menlo, monospace`;
-        c.fillText(`图号 ${DWG_CODE} · 等轴测宣纸界画`, lx, m + (forPoster ? 34 : 17));
+        c.fillText(`图号 ${DWG_CODE} · 宋式青绿界画`, lx, m + (forPoster ? 34 : 17));
         const swatches = [
-          ['正殿', '#c89b3c'], ['阁楼', '#3a6b7e'], ['水榭', '#4b7a6b'], ['藏经', '#b07b42'], ['险阁', '#b8402e']
+          ['金殿', '#d9a438'], ['宝塔', '#3d7484'], ['水榭', '#3e806f'], ['藏经', '#b57838'], ['险阁', '#b9442b']
         ];
         let sx = lx;
         const sy = m + (forPoster ? 56 : 31);
@@ -1041,24 +1679,24 @@
         swatches.forEach(([label, col]) => {
           c.fillStyle = col;
           c.fillRect(sx, sy - box + 1, box, box);
-          c.fillStyle = '#4a4134';
+          c.fillStyle = '#4a3f30';
           c.fillText(label, sx + box + 4 * sc, sy);
           sx += (forPoster ? 72 : 41);
         });
       }
 
-      // Traditional Crimson Carved Seal Stamp (朱砂方印!) — cleanly visible top-right in ALL modes
+      // Traditional Crimson Carved Seal Stamp (朱砂方印!)
       const sealSize = forPoster ? 54 : (IS_EMBED ? 28 : 32);
       const sealX = forPoster ? (w - m - sealSize - 18) : (w - m - sealSize - (IS_EMBED ? 44 : 56));
       const sealY = m + (topBarH - sealSize) * 0.5;
       if (sealX > padX + 180 || forPoster) {
         c.save();
-        c.strokeStyle = '#b83226';
-        c.fillStyle = 'rgba(184, 50, 38, 0.08)';
+        c.strokeStyle = '#b42d22';
+        c.fillStyle = 'rgba(180, 45, 34, 0.09)';
         c.lineWidth = forPoster ? 2.6 : 1.5;
         c.fillRect(sealX, sealY, sealSize, sealSize);
         c.strokeRect(sealX, sealY, sealSize, sealSize);
-        c.fillStyle = '#b83226';
+        c.fillStyle = '#b42d22';
         c.textAlign = 'center';
         c.font = `700 ${Math.round(sealSize * 0.44)}px "Songti SC", "STSong", serif`;
         c.fillText(gradeSealChar(st.score), sealX + sealSize * 0.5, sealY + sealSize * 0.46);
@@ -1073,29 +1711,52 @@
         const cx = forPoster ? (w - m - sealSize - 62) : (w - m - (IS_EMBED ? 22 : 26));
         const cy = m + topBarH * 0.5 + (IS_EMBED ? 2 : 0);
         c.save();
-        c.strokeStyle = 'rgba(56, 48, 36, 0.52)';
+        c.strokeStyle = 'rgba(62, 50, 34, 0.52)';
         c.lineWidth = forPoster ? 1.4 : 0.9;
         c.beginPath(); c.arc(cx, cy, cr, 0, Math.PI * 2); c.stroke();
         const a = -camYaw - Math.PI * 0.5;
         c.beginPath();
         c.moveTo(cx - Math.cos(a) * cr * 0.55, cy - Math.sin(a) * cr * 0.55);
         c.lineTo(cx + Math.cos(a) * cr * 0.72, cy + Math.sin(a) * cr * 0.72);
-        c.strokeStyle = '#b83226'; c.lineWidth = forPoster ? 2.2 : 1.3; c.stroke();
-        c.fillStyle = '#3a342a';
+        c.strokeStyle = '#b42d22'; c.lineWidth = forPoster ? 2.2 : 1.3; c.stroke();
+        c.fillStyle = '#3a3024';
         c.font = `600 ${Math.round(forPoster ? 13 : 8.5)}px "Songti SC", serif`;
         c.textAlign = 'center';
         c.fillText('北', cx, cy - cr - (forPoster ? 4 : 1.5));
         c.restore();
       }
 
-      // Left Margin Elevation Ruler (一重 F1 - 六重 F6)
+      // Classical Vertical Scroll Colophon (右缘竖排题跋 + 引首朱印) — positioned cleanly below standalone toolbar!
+      if (w >= 780 || forPoster) {
+        const vx = w - m - (forPoster ? 38 : 22);
+        let vy = m + topBarH + (forPoster ? 46 : (IS_EMBED ? 28 : 78));
+        const chars = '青绿营造图卷'.split('');
+        c.save();
+        c.fillStyle = 'rgba(64, 52, 36, 0.62)';
+        c.textAlign = 'center';
+        const vfs = forPoster ? 20 : 11;
+        c.font = `600 ${vfs}px "Songti SC", "STSong", serif`;
+        chars.forEach(ch => {
+          c.fillText(ch, vx, vy);
+          vy += vfs + (forPoster ? 6 : 3.5);
+        });
+        // Tiny oval crimson leading seal (引首章)
+        c.strokeStyle = '#b42d22';
+        c.fillStyle = 'rgba(180, 45, 34, 0.12)';
+        c.lineWidth = forPoster ? 1.8 : 1.0;
+        const sr = forPoster ? 10 : 5.5;
+        c.beginPath(); c.ellipse(vx, vy + sr * 0.3, sr * 0.72, sr * 1.15, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.restore();
+      }
+
+      // Left Margin Elevation Ruler (F1 - F6)
       const rx = m + (forPoster ? 28 : 16);
-      const rTop = h * 0.34, rBot = h * 0.62;
+      const rTop = h * 0.34, rBot = h * 0.64;
       c.save();
-      c.strokeStyle = 'rgba(72, 62, 46, 0.36)';
+      c.strokeStyle = 'rgba(76, 62, 44, 0.36)';
       c.lineWidth = forPoster ? 1.2 : 0.8;
       c.beginPath(); c.moveTo(rx, rTop); c.lineTo(rx, rBot); c.stroke();
-      c.fillStyle = '#6b5f4d';
+      c.fillStyle = '#6c5d47';
       c.font = `500 ${Math.round(forPoster ? 13 : 9)}px ui-monospace, Menlo, monospace`;
       c.textAlign = 'left';
       for (let lv = 1; lv <= 6; lv++) {
@@ -1108,111 +1769,149 @@
       // Bottom Archival Legend Bar (Standalone & A1 Poster Export)
       if (botBarH > 0) {
         const yb = h - m - botBarH;
-        c.strokeStyle = 'rgba(56, 48, 36, 0.30)';
+        c.fillStyle = 'rgba(246, 239, 224, 0.84)';
+        c.fillRect(m + 1, yb, w - m * 2 - 2, botBarH - 1);
+        c.strokeStyle = 'rgba(62, 50, 34, 0.30)';
         c.lineWidth = forPoster ? 1.4 : 0.8;
         c.beginPath(); c.moveTo(m, yb); c.lineTo(w - m, yb); c.stroke();
 
         const langs = Object.entries(REPORT.summary.languages || {}).slice(0, 4).map(([k, v]) => `${k.toUpperCase()} ${v.toLocaleString()}`).join('  ·  ');
-        c.fillStyle = '#4a4134';
+        c.fillStyle = '#4a3f30';
         c.textAlign = 'left';
         c.font = `500 ${Math.round(forPoster ? 15 : 10.5)}px ui-monospace, Menlo, monospace`;
-        c.fillText(
-          `坊阁 ${st.modules}   廊桥 ${st.edges}   死结 ${st.cycles}   护盾 ${Math.round((st.shield || 0) * 100)}%`,
-          padX, yb + (forPoster ? 34 : 18)
-        );
-        c.fillStyle = '#756854';
+        c.fillText(`坊阁 ${st.modules}   廊桥 ${st.edges}   死结 ${st.cycles}   护盾 ${Math.round((st.shield || 0) * 100)}%`, padX, yb + (forPoster ? 34 : 18));
+        c.fillStyle = '#74634b';
         c.fillText(langs || 'MULTI-LANGUAGE', padX, yb + (forPoster ? 62 : 33));
 
-        // Center Scale Bar
         c.textAlign = 'center';
-        c.fillStyle = '#26221c';
+        c.fillStyle = '#221a12';
         c.font = `700 ${Math.round(forPoster ? 18 : 11.5)}px "Songti SC", serif`;
-        c.fillText(`营造图卷 · ${REPO_NAME.toUpperCase()}`, w * 0.5, yb + (forPoster ? 36 : 18));
-        c.fillStyle = '#6b5f4d';
+        c.fillText(`青绿营造图卷 · ${REPO_NAME.toUpperCase()}`, w * 0.5, yb + (forPoster ? 36 : 18));
+        c.fillStyle = '#6c5d47';
         c.font = `500 ${Math.round(forPoster ? 13 : 9.5)}px ui-monospace, Menlo, monospace`;
-        c.fillText('1:100 · ARCHIVAL XUAN PAPER · FORMA', w * 0.5, yb + (forPoster ? 62 : 33));
+        c.fillText('1:100 · SONG DYNASTY MINERAL SCROLL · FORMA', w * 0.5, yb + (forPoster ? 62 : 33));
 
-        // Right MIT Axiomatic Design Stamp
         c.textAlign = 'right';
-        c.fillStyle = '#2d6a5b';
+        c.fillStyle = '#276255';
         c.font = `600 ${Math.round(forPoster ? 16 : 10.5)}px ui-monospace, Menlo, monospace`;
         c.fillText(`AAI ${st.score}/100  ·  IND ${st.ind}  ·  INF ${st.inf}`, w - padX, yb + (forPoster ? 36 : 18));
-        c.fillStyle = '#756854';
+        c.fillStyle = '#74634b';
         c.font = `500 ${Math.round(forPoster ? 13 : 9.5)}px ui-monospace, Menlo, monospace`;
         c.fillText(`SLOC ${st.loc.toLocaleString()}  ·  ${(REPORT.generated_at || '').slice(0, 10)}`, w - padX, yb + (forPoster ? 62 : 33));
       }
     }
 
-    // Core Reusable Scene Painter (powers BOTH 60fps Live Canvas AND 2400x1520 A1 Poster Export!)
+    // -----------------------------------------------------------------------
+    // 5D. Master Scene Painter (60fps Live Scroll + 2400x1520 A1 Poster!)
+    // -----------------------------------------------------------------------
     function paintArchitecturalScene(c, w, h, t, forPoster) {
       const st = currentDisplayStats();
-      const sf = Math.min(w / 705, h / 435) * (forPoster ? 1.04 : 1.03) * zoom;
+      const sf = Math.min(w / 720, h / 430) * (forPoster ? 1.03 : 1.02) * zoom;
       const proj = makeProjector(w, h, camYaw, camPitch, sf);
       const focus = forPoster ? -1 : activeIdx();
 
-      // 1. Warm Archival Xuan-Paper Surface + Soft Edge Vignette
+      // 1. Aged Song Silk-Paper Surface + Warm Atmospheric Edge Vignette
       const pat = c.createPattern(PAPER_TILE, 'repeat');
-      c.fillStyle = pat || '#f4efe2';
+      c.fillStyle = pat || '#f3ebd8';
       c.fillRect(0, 0, w, h);
-      const vig = c.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.25, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
-      vig.addColorStop(0, 'rgba(255,253,247,0.22)');
-      vig.addColorStop(1, 'rgba(136,118,86,0.14)');
+      const vig = c.createRadialGradient(w * 0.5, h * 0.52, Math.min(w, h) * 0.24, w * 0.5, h * 0.52, Math.max(w, h) * 0.74);
+      vig.addColorStop(0, 'rgba(255, 252, 242, 0.24)');
+      vig.addColorStop(0.7, 'rgba(232, 218, 190, 0.08)');
+      vig.addColorStop(1, 'rgba(138, 112, 74, 0.20)');
       c.fillStyle = vig;
       c.fillRect(0, 0, w, h);
 
-      // 2. Tang/Song Chang'an Walled City Plan + Azurite Moat (玉带护城河) + Ward Grid (里坊网格)
-      const cityR = 235;
-      const moatOuter = 256;
+      // 2. Song-Dynasty Blue-Green Distant Mountains & Drifting Clouds (青绿远山 · 烟岚!)
+      drawSongMountainsAndMist(c, w, h, t, forPoster);
+
+      // 3. Jade-Teal Imperial Lake, Ripples, Carved Stone Island & Chang'an Courtyard
+      const cityR = 234;
+      const lakeR = 278;
+      const moatR = 258;
       const shieldStrength = Math.max(idealMix, st.shield || 0, REPORT.summary.has_arch_guard ? 0.85 : 0);
 
-      // Outer Jade-Azure Moat (width & clarity directly reflect Test Shield + Arch Guard!)
-      const mOut = [proj(-moatOuter, 0, -moatOuter), proj(moatOuter, 0, -moatOuter), proj(moatOuter, 0, moatOuter), proj(-moatOuter, 0, moatOuter)];
-      poly(c, mOut, `rgba(68, 126, 134, ${0.08 + shieldStrength * 0.14})`, `rgba(58, 107, 126, ${0.28 + shieldStrength * 0.34})`, forPoster ? 1.8 : 1.0, shieldStrength < 0.4 ? [6, 5] : null);
+      // Outer watercolor lake mist halo (柔边碧水晕染)
+      const waterOut = [proj(-lakeR, 2, -lakeR), proj(lakeR, 2, -lakeR), proj(lakeR, 2, lakeR), proj(-lakeR, 2, lakeR)];
+      poly(c, waterOut, `rgba(74, 134, 132, ${0.09 + shieldStrength * 0.11})`, null);
 
-      // Inner Walled City Platform (warm rammed-earth & flagstone base)
+      // Shimmering Jade Moat (玉带碧波护城河)
+      const mOut = [proj(-moatR, 1, -moatR), proj(moatR, 1, -moatR), proj(moatR, 1, moatR), proj(-moatR, 1, moatR)];
+      poly(
+        c, mOut,
+        `rgba(62, 122, 124, ${0.18 + shieldStrength * 0.18})`,
+        `rgba(46, 98, 102, ${0.38 + shieldStrength * 0.34})`,
+        forPoster ? 1.8 : 1.0,
+        shieldStrength < 0.4 ? [6, 5] : null
+      );
+
+      // Delicate animated ink water-ripples along the jade moat (水波微纹)
+      c.strokeStyle = 'rgba(246, 242, 232, 0.42)';
+      c.lineWidth = forPoster ? 1.2 : 0.7;
+      for (let k = 0; k < 14; k++) {
+        const side = k % 4;
+        const pos = ((k * 73) % 440) - 220;
+        const drift = forPoster ? 0 : Math.sin(t * 0.9 + k) * 5;
+        const rx = side < 2 ? (side === 0 ? -246 : 246) : pos + drift;
+        const rz = side >= 2 ? (side === 2 ? -246 : 246) : pos + drift;
+        const rp1 = proj(rx - 8, 0.8, rz), rp2 = proj(rx + 8, 0.8, rz);
+        c.beginPath(); c.moveTo(rp1.sx, rp1.sy); c.lineTo(rp2.sx, rp2.sy); c.stroke();
+      }
+
+      // 3D Carved Stone Island Embankment (青石台基厚边)
+      const embFaces = [
+        [proj(-cityR, 0, cityR), proj(cityR, 0, cityR), proj(cityR, 8, cityR), proj(-cityR, 8, cityR)],
+        [proj(cityR, 0, -cityR), proj(cityR, 0, cityR), proj(cityR, 8, cityR), proj(cityR, 8, -cityR)],
+        [proj(-cityR, 0, -cityR), proj(cityR, 0, -cityR), proj(cityR, 8, -cityR), proj(-cityR, 8, -cityR)],
+        [proj(-cityR, 0, -cityR), proj(-cityR, 0, cityR), proj(-cityR, 8, cityR), proj(-cityR, 8, -cityR)],
+      ].map(pts => ({ pts, z: (pts[0].z + pts[1].z) * 0.5 })).sort((a, b) => b.z - a.z);
+      for (let i = 2; i < 4; i++) {
+        poly(c, embFaces[i].pts, i === 2 ? '#cfc4ae' : '#bcb097', 'rgba(62, 50, 36, 0.52)', 0.8);
+      }
+
+      // Warm Imperial Courtyard Flagstone Platform (皇城暖玉石地坪)
       const slab = [proj(-cityR, 0, -cityR), proj(cityR, 0, -cityR), proj(cityR, 0, cityR), proj(-cityR, 0, cityR)];
-      poly(c, slab, 'rgba(246, 241, 228, 0.88)', 'rgba(62, 54, 42, 0.58)', forPoster ? 2.2 : 1.25);
+      poly(c, slab, 'rgba(246, 239, 224, 0.92)', 'rgba(72, 56, 38, 0.62)', forPoster ? 2.2 : 1.25);
 
-      // Subtle stone thickness drop under the architectural base plate
-      const slabDrop = [proj(-cityR, 6, cityR), proj(cityR, 6, cityR), proj(cityR, 0, cityR), proj(-cityR, 0, cityR)];
-      poly(c, slabDrop, 'rgba(176, 164, 142, 0.38)', 'rgba(62, 54, 42, 0.32)', 0.7);
+      // Subtle Chang'an Ward Grid + Imperial Sandstone Axial Avenue (朱雀御道!)
+      const axisW = 14;
+      const nsAxis = [proj(-axisW, -0.3, -cityR), proj(axisW, -0.3, -cityR), proj(axisW, -0.3, cityR), proj(-axisW, -0.3, cityR)];
+      const ewAxis = [proj(-cityR, -0.3, -axisW), proj(cityR, -0.3, -axisW), proj(cityR, -0.3, axisW), proj(-cityR, -0.3, axisW)];
+      poly(c, nsAxis, 'rgba(216, 196, 160, 0.34)', 'rgba(156, 122, 74, 0.24)', 0.65);
+      poly(c, ewAxis, 'rgba(216, 196, 160, 0.28)', 'rgba(156, 122, 74, 0.20)', 0.65);
 
-      // Orthogonal Chang'an Ward Streets (朱雀大街 & 里坊棋盘格)
       for (let g = -198; g <= 198; g += GRID) {
-        const isAxis = Math.abs(g) < 24;
         const a1 = proj(g, 0, -cityR), a2 = proj(g, 0, cityR);
-        c.strokeStyle = isAxis ? 'rgba(168, 120, 48, 0.32)' : 'rgba(92, 82, 66, 0.16)';
-        c.lineWidth = isAxis ? (forPoster ? 2.0 : 1.1) : (forPoster ? 1.0 : 0.65);
+        c.strokeStyle = 'rgba(104, 88, 66, 0.14)';
+        c.lineWidth = forPoster ? 1.0 : 0.6;
         c.beginPath(); c.moveTo(a1.sx, a1.sy); c.lineTo(a2.sx, a2.sy); c.stroke();
-
         const b1 = proj(-cityR, 0, g), b2 = proj(cityR, 0, g);
         c.beginPath(); c.moveTo(b1.sx, b1.sy); c.lineTo(b2.sx, b2.sy); c.stroke();
       }
 
-      // Inner Imperial Palace Enclosure (皇城红墙)
-      const palR = 62;
-      const palWall = [proj(-palR, 0, -palR), proj(palR, 0, -palR), proj(palR, 0, palR), proj(-palR, 0, palR)];
-      poly(c, palWall, 'rgba(206, 158, 62, 0.08)', 'rgba(184, 64, 46, 0.42)', forPoster ? 1.6 : 0.95);
+      // Twin Scenic Imperial Lotus Ponds (曲水荷塘) nestled in quiet outer garden corners
+      drawLotusPond(c, proj, -148, -144, 34, 24, t);
+      drawLotusPond(c, proj, 152, 138, 32, 22, t);
 
-      // Ink-wash purification ripple when switching Real <-> Ideal or Timeline frames
+      // Inner Forbidden City 3D Vermilion Palace Wall + 4 Corner Turrets (紫禁宫墙 + 角楼!)
+      const palR = 66;
+      const palFloor = [proj(-palR, -0.4, -palR), proj(palR, -0.4, -palR), proj(palR, -0.4, palR), proj(-palR, -0.4, palR)];
+      poly(c, palFloor, 'rgba(224, 188, 108, 0.12)', null);
+      drawImperialEnclosureWall(c, proj, palR);
+
+      // 4 White-Marble Arched Bridges (四方白玉拱桥) + Foreground Ceremonial Paifang Gate!
+      drawMarbleBridge(c, proj, 0, cityR + 13, false);
+      drawMarbleBridge(c, proj, 0, -cityR - 13, false);
+      drawMarbleBridge(c, proj, cityR + 13, 0, true);
+      drawMarbleBridge(c, proj, -cityR - 13, 0, true);
+
+      // Ink-wash purification ripple when transitioning modes/timeline
       if (inkWave > 0.01 && !forPoster) {
         const wr = (1 - inkWave) * 320 + 20;
         const wp = [proj(-wr, -1, -wr), proj(wr, -1, -wr), proj(wr, -1, wr), proj(-wr, -1, wr)];
-        poly(c, wp, null, `rgba(45, 106, 91, ${inkWave * 0.72})`, 2.6 * inkWave + 0.5);
+        poly(c, wp, null, `rgba(39, 98, 85, ${inkWave * 0.72})`, 2.6 * inkWave + 0.5);
       }
 
-      // Song-dynasty Ink Pine / Cypress Courtyard Trees (点景松柏)
-      for (let i = 0; i < PINES.length; i++) {
-        const tr = PINES[i], p0 = proj(tr.x, 0, tr.z), p1 = proj(tr.x, -tr.h, tr.z);
-        c.strokeStyle = 'rgba(62, 54, 42, 0.55)'; c.lineWidth = Math.max(0.8, 1.1 * p0.scale);
-        c.beginPath(); c.moveTo(p0.sx, p0.sy); c.lineTo(p1.sx, p1.sy); c.stroke();
-        c.fillStyle = 'rgba(66, 112, 92, 0.45)';
-        c.strokeStyle = 'rgba(42, 74, 58, 0.52)';
-        c.lineWidth = 0.65;
-        c.beginPath(); c.ellipse(p1.sx, p1.sy, tr.r * p1.scale, tr.r * 0.62 * p1.scale, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-      }
-
-      // 3. Clean Ink Conduits (石青暗渠连廊 — drawn gently on ground plane under pavilions!)
+      // 4. Clean Courtyard Corridors (青绿暗渠游廊 — under buildings!)
       for (let idx = 0; idx < activeEdges.length; idx++) {
         const e = activeEdges[idx], s1 = curStructs[e.a], s2 = curStructs[e.b];
         if (!s1 || !s2) continue;
@@ -1220,15 +1919,23 @@
         if (isTense) continue;
         const focused = focus === e.a || focus === e.b;
         const p1 = proj(s1.x, -2, s1.z), pc = proj(s2.x, -2, s1.z), p2 = proj(s2.x, -2, s2.z);
-        c.strokeStyle = focused ? 'rgba(45, 106, 91, 0.92)' : `rgba(58, 107, 126, ${focus >= 0 ? 0.08 : 0.26})`;
-        c.lineWidth = focused ? (forPoster ? 2.4 : 1.6) : (forPoster ? 1.1 : 0.75);
+        c.strokeStyle = focused ? 'rgba(39, 98, 85, 0.94)' : `rgba(54, 102, 114, ${focus >= 0 ? 0.08 : 0.28})`;
+        c.lineWidth = focused ? (forPoster ? 2.5 : 1.7) : (forPoster ? 1.15 : 0.8);
         c.setLineDash(focused ? [] : [4, 3]);
         c.beginPath(); c.moveTo(p1.sx, p1.sy); c.lineTo(pc.sx, pc.sy); c.lineTo(p2.sx, p2.sy); c.stroke();
         c.setLineDash([]);
       }
 
-      // 4. Depth-Sorted Classical Chinese Architectural Pavilions, Pagodas & Imperial Hall!
-      const drawList = curStructs.map((s, i) => ({ kind: 'main', i, s, z: proj(s.x, -s.h * 0.35, s.z).z }));
+      // 5. Depth-Sorted Classical Chinese Buildings, Courtyard Pines/Willows & Ceremonial Paifang!
+      const drawList = curStructs.map((s, i) => ({ kind: 'main', i, s, z: proj(s.x, -s.h * 0.32, s.z).z }));
+      for (let i = 0; i < TREES.length; i++) {
+        const tr = TREES[i];
+        drawList.push({ kind: 'tree', tr, z: proj(tr.x, -tr.h * 0.3, tr.z).z });
+      }
+      // Place Ceremonial Paifang proudly at the foreground South-West Imperial Entrance (-Z)!
+      const pfZ = -cityR + 10;
+      drawList.push({ kind: 'paifang', px: 0, pz: pfZ, z: proj(0, -10, pfZ).z });
+
       if (idealMix > 0.05) {
         for (let k = 0; k < activeSplits.length; k++) {
           const sp = activeSplits[k], par = curStructs[sp.p];
@@ -1248,6 +1955,14 @@
 
       for (let k = 0; k < drawList.length; k++) {
         const item = drawList[k];
+        if (item.kind === 'tree') {
+          drawSongTree(c, proj, item.tr, t);
+          continue;
+        }
+        if (item.kind === 'paifang') {
+          drawCeremonialPaifang(c, proj, item.px, item.pz);
+          continue;
+        }
         if (item.s.alpha < 0.04) continue;
         c.save();
         c.globalAlpha = item.s.alpha;
@@ -1268,52 +1983,49 @@
       }
       if (!forPoster) hitBounds = localBounds;
 
-      // 5. High-Arching Cinnabar Viaducts (朱砂飞虹高架 — highlighting heavy/cyclic entanglement!)
+      // 6. High-Arching Cinnabar Silk-Arc Viaducts (朱砂飞虹 — highlighting cycles & giants)
       for (let idx = 0; idx < activeEdges.length; idx++) {
         const e = activeEdges[idx], s1 = curStructs[e.a], s2 = curStructs[e.b], p1 = roofTips[e.a], p2 = roofTips[e.b];
         if (!s1 || !s2 || !p1 || !p2) continue;
         const isTense = (e.kind === 'cycle' || e.kind === 'giant' || e.kind === 'anomaly') && idealMix < 0.5;
         if (!isTense) continue;
         const focused = focus === e.a || focus === e.b;
-        const pm = proj((s1.x + s2.x) * 0.5, -Math.max(s1.h, s2.h) - 24, (s1.z + s2.z) * 0.5);
-        const a = focus >= 0 ? (focused ? 0.92 : 0.10) : (e.kind === 'cycle' ? 0.78 : 0.42);
-        c.strokeStyle = e.kind === 'giant' ? `rgba(184, 78, 42, ${a})` : `rgba(184, 37, 56, ${a})`;
-        c.lineWidth = focused ? (forPoster ? 2.6 : 1.7) : (e.kind === 'cycle' ? 1.5 : 0.9);
+        const pm = proj((s1.x + s2.x) * 0.5, -Math.max(s1.h, s2.h) - 26, (s1.z + s2.z) * 0.5);
+        const a = focus >= 0 ? (focused ? 0.94 : 0.10) : (e.kind === 'cycle' ? 0.82 : 0.44);
+        c.strokeStyle = e.kind === 'giant' ? `rgba(182, 72, 38, ${a})` : `rgba(176, 36, 54, ${a})`;
+        c.lineWidth = focused ? (forPoster ? 2.8 : 1.8) : (e.kind === 'cycle' ? 1.6 : 0.95);
         c.beginPath(); c.moveTo(p1.sx, p1.sy); c.quadraticCurveTo(pm.sx, pm.sy, p2.sx, p2.sy); c.stroke();
 
-        // Subtle flowing cinnabar ink-dot pulse along viaduct
         if (!forPoster && (idx % 2 === 0 || focused)) {
           const u = (t * e.speed + e.phase) % 1, inv = 1 - u;
           const px = inv * inv * p1.sx + 2 * inv * u * pm.sx + u * u * p2.sx;
           const py = inv * inv * p1.sy + 2 * inv * u * pm.sy + u * u * p2.sy;
-          c.fillStyle = '#b82538';
-          c.beginPath(); c.arc(px, py, focused ? 2.6 : 1.7, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#b02436';
+          c.beginPath(); c.arc(px, py, focused ? 2.6 : 1.8, 0, Math.PI * 2); c.fill();
         }
       }
 
-      // 6. Clean Architectural Drafting Leader-Line Callouts (细引线题跋 — ZERO bulky boxes!)
+      // 7. Delicate Hairline Leader-Line Callouts (细引线宋楷题跋)
       const drawLeader = (idx, title, color, lift) => {
         const b = localBounds[idx];
         if (!b || b.alpha < 0.2) return;
         const fs = forPoster ? 18 : 11.5;
         c.font = `600 ${fs}px "Songti SC", "STSong", "PingFang SC", serif`;
         const tw = c.measureText(title).width;
-        const lx = Math.max(tw * 0.5 + 36, Math.min(w - tw * 0.5 - 36, b.roofX));
-        const ly = Math.max(forPoster ? 168 : 74, b.roofY - lift * (forPoster ? 1.6 : 1.0));
+        const lx = Math.max(tw * 0.5 + 36, Math.min(w - tw * 0.5 - 42, b.roofX));
+        const ly = Math.max(forPoster ? 166 : 74, b.roofY - lift * (forPoster ? 1.6 : 1.0));
 
-        // Vertical hairline ink leader stem + tiny anchor dot on roof ridge
-        c.strokeStyle = 'rgba(42, 36, 28, 0.56)';
+        c.strokeStyle = 'rgba(46, 36, 24, 0.56)';
         c.lineWidth = forPoster ? 1.4 : 0.8;
         c.beginPath(); c.moveTo(b.roofX, b.roofY - 3); c.lineTo(b.roofX, ly + 4); c.stroke();
         c.fillStyle = color;
         c.beginPath(); c.arc(b.roofX, b.roofY - 3, forPoster ? 3.5 : 2.1, 0, Math.PI * 2); c.fill();
 
-        // Crisp horizontal underline rule + Serif caption sitting cleanly above it
         c.strokeStyle = color;
         c.lineWidth = forPoster ? 1.8 : 1.0;
         c.beginPath(); c.moveTo(lx - tw * 0.5 - 4, ly + 4); c.lineTo(lx + tw * 0.5 + 4, ly + 4); c.stroke();
 
-        c.fillStyle = 'rgba(244, 239, 226, 0.86)';
+        c.fillStyle = 'rgba(246, 239, 224, 0.88)';
         c.fillRect(lx - tw * 0.5 - 4, ly - fs, tw + 8, fs + 3);
         c.fillStyle = color;
         c.textAlign = 'center';
@@ -1321,22 +2033,22 @@
       };
 
       if (localBounds[activeCoreIdx] && activeNodes[activeCoreIdx]) {
-        drawLeader(activeCoreIdx, `${activeNodes[activeCoreIdx].label} · 太和正殿`, '#8f5d14', 32);
+        drawLeader(activeCoreIdx, `${activeNodes[activeCoreIdx].label} · 太和金殿`, '#8e5710', 30);
       }
       if (!isIdeal) {
         activeHotspots.forEach((hi, k) => {
           const n = activeNodes[hi];
           if (!n) return;
-          const suffix = n.status === 'giant' ? '违建巨阁' : (n.status === 'cycle' ? '朱批死结' : '断梁险楼');
-          drawLeader(hi, `${n.label} · ${suffix}`, '#a82920', 26 + k * 8);
+          const suffix = n.status === 'giant' ? '叠架巨阁' : (n.status === 'cycle' ? '朱批死结' : '断梁险楼');
+          drawLeader(hi, `${n.label} · ${suffix}`, '#a5251c', 24 + k * 8);
         });
       }
 
-      // 7. Archival Drafting Border, Title Block, Seal Stamp, Compass & Footer Legend
+      // 8. Archival Song Scroll Frame, Title Block, Seal Stamp & Vertical Colophon
       drawDraftingSheetChrome(c, w, h, st, forPoster);
     }
 
-    // One-Click Export A1 Museum-Grade Architectural Poster (2400 x 1520 PNG!)
+    // One-Click Export A1 Museum-Grade Song Scroll Poster (2400 x 1520 PNG!)
     function exportA1Poster() {
       const off = document.createElement('canvas');
       off.width = 2400;
@@ -1344,7 +2056,7 @@
       const octx = off.getContext('2d');
       paintArchitecturalScene(octx, off.width, off.height, performance.now() * 0.001, true);
       const link = document.createElement('a');
-      link.download = `${REPO_NAME}-forma-plan-A1.png`;
+      link.download = `${REPO_NAME.replace(/\//g, '-')}-forma-plan-A1.png`;
       link.href = off.toDataURL('image/png');
       link.click();
     }
@@ -1361,7 +2073,6 @@
       camPitch += (targetPitch + (dragging ? 0 : pointerY * 0.06) - camPitch) * 0.07;
       zoom += (targetZoom - zoom) * 0.1;
 
-      // Auto-advance Git Timeline when Playing
       if (tlPlaying && HAS_TIMELINE) {
         tlTimer += dt;
         if (tlTimer >= 1.35) {
@@ -1414,7 +2125,7 @@
         if (Math.hypot(dx, dy) > 2) draggedMoved = true;
         lastX = e.clientX; lastY = e.clientY;
         targetYaw += dx * 0.008;
-        targetPitch = Math.max(0.16, Math.min(1.12, targetPitch + dy * 0.006));
+        targetPitch = Math.max(0.16, Math.min(1.08, targetPitch + dy * 0.006));
         return;
       }
       const hit = pickBuilding(e.clientX, e.clientY);
@@ -1442,7 +2153,7 @@
       }, { passive: false });
       window.addEventListener('keydown', (e) => {
         if (e.code === 'Space') { e.preventDefault(); setMode(!isIdeal); }
-        if (e.key === 'r' || e.key === 'R') { targetYaw = 0.72; targetPitch = 0.48; targetZoom = 1.0; }
+        if (e.key === 'r' || e.key === 'R') { targetYaw = 0.74; targetPitch = 0.37; targetZoom = 1.0; }
       });
     }
 

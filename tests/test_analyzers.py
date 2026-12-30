@@ -72,6 +72,66 @@ class TestAnalyzers(unittest.TestCase):
             self.assertGreater(by_rel["src/ui/view.tsx"].escape_hatches, 0)
             self.assertGreater(by_rel["src/ui/view.tsx"].silent_errors, 0)
 
+    def test_typescript_monorepo_workspaces_type_only_and_class_methods(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "tsconfig.json").write_text(
+                '{"compilerOptions": {"paths": {"@demo/*": ["./packages/*/src"]}}}',
+                encoding="utf-8",
+            )
+            for pkg, name in (("shared", "@demo/shared"), ("core", "@demo/core"), ("app", "@demo/app")):
+                (root / f"packages/{pkg}/src").mkdir(parents=True)
+                (root / f"packages/{pkg}/__tests__").mkdir(parents=True)
+                (root / f"packages/{pkg}/package.json").write_text(f'{{"name": "{name}"}}', encoding="utf-8")
+                (root / f"packages/{pkg}/index.js").write_text("module.exports = {}\n", encoding="utf-8")
+
+            # Type-only reverse import + comment/template-string fake import must NOT create edges
+            (root / "packages/shared/src/index.ts").write_text(
+                "import type { CoreThing } from '@demo/core'\n"
+                "// import { ghost } from '@demo/app'\n"
+                "export const tpl = `\\nimport { fake } from '@demo/app'\\n`\n"
+                "export const util = (x: CoreThing) => x\n",
+                encoding="utf-8",
+            )
+            # Class with 2 real methods plus if/for blocks must report 2 methods, not control flow
+            (root / "packages/core/src/engine.ts").write_text(
+                "import { util } from '@demo/shared'\n"
+                "export class Engine {\n"
+                "  run(xs: number[]) {\n"
+                "    for (const x of xs) {\n"
+                "      if (x > 0) {\n"
+                "        util(x)\n"
+                "      }\n"
+                "    }\n"
+                "  }\n"
+                "  stop() {}\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            (root / "packages/app/src/main.ts").write_text(
+                "import { Engine } from '@demo/core'\nexport const e = new Engine()\n",
+                encoding="utf-8",
+            )
+            (root / "packages/core/__tests__/engine.spec.ts").write_text(
+                "import { Engine } from '@demo/core'\ntest('ok', () => { new Engine() })\n",
+                encoding="utf-8",
+            )
+            (root / "packages-private/dts-test").mkdir(parents=True)
+            (root / "packages-private/dts-test/types.test-d.ts").write_text(
+                "import { Engine } from '@demo/core'\nexpectType<Engine>(new Engine())\n",
+                encoding="utf-8",
+            )
+
+            files, _ = scan_files(root)
+            by_rel = {f.rel_path: f for f in files}
+            self.assertEqual(by_rel["packages/shared/src/index.ts"].module_id, "packages/shared")
+            self.assertEqual(by_rel["packages/shared/index.js"].module_id, "packages/shared")
+            self.assertEqual(by_rel["packages/shared/src/index.ts"].imports, [])
+            self.assertEqual(by_rel["packages/core/src/engine.ts"].imports, ["packages/shared"])
+            self.assertEqual(by_rel["packages/core/src/engine.ts"].type_method_counts.get("Engine"), 2)
+            self.assertTrue(by_rel["packages-private/dts-test/types.test-d.ts"].is_test)
+            self.assertTrue(by_rel["packages/core/__tests__/engine.spec.ts"].is_test)
+
     def test_swift_and_rust_analyzers(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

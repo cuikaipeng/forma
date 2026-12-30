@@ -121,6 +121,37 @@ class TestEngine(unittest.TestCase):
             rehydrated = FormaReport.from_dict(report.to_dict())
             self.assertEqual(len(rehydrated.timeline), 2)
 
+    def test_ts_monorepo_has_zero_fake_cycles_and_high_shield_ratio(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for pkg, name in (("shared", "@mono/shared"), ("core", "@mono/core"), ("web", "@mono/web")):
+                (root / f"packages/{pkg}/src").mkdir(parents=True)
+                (root / f"packages/{pkg}/__tests__").mkdir(parents=True)
+                (root / f"packages/{pkg}/package.json").write_text(f'{{"name": "{name}"}}', encoding="utf-8")
+                (root / f"packages/{pkg}/index.js").write_text("module.exports = {}\n", encoding="utf-8")
+                (root / f"packages/{pkg}/__tests__/basic.spec.ts").write_text(
+                    f"import * as mod from '{name}'\ntest('works', () => {{ expect(mod).toBeDefined() }})\n",
+                    encoding="utf-8",
+                )
+            (root / "packages/shared/src/index.ts").write_text(
+                "import type { Core } from '@mono/core'\nexport const ok = (x: Core) => x\n" * 15,
+                encoding="utf-8",
+            )
+            (root / "packages/core/src/index.ts").write_text(
+                "import { ok } from '@mono/shared'\nexport interface Core { id: number }\nexport const run = () => ok({ id: 1 })\n" * 15,
+                encoding="utf-8",
+            )
+            (root / "packages/web/src/index.ts").write_text(
+                "import { run } from '@mono/core'\nimport { ok } from '@mono/shared'\nexport const boot = () => ok(run())\n" * 15,
+                encoding="utf-8",
+            )
+
+            rep = scan_repository(root)
+            self.assertEqual(rep.summary.cycle_count, 0)
+            self.assertEqual(rep.core_id, "packages/shared")
+            self.assertGreaterEqual(rep.summary.shield_ratio, 0.99)
+            self.assertGreaterEqual(rep.score.total, 88)
+
 
 if __name__ == "__main__":
     unittest.main()

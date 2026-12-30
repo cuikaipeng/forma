@@ -9,7 +9,7 @@ from typing import Dict, List, Set, Tuple
 from forma.model import CycleGroup, DepEdge, FileMetrics, ModuleNode
 
 MAX_DISPLAY_MODULES = 48
-CORE_NAME_HINTS = ("model", "models", "core", "domain", "types", "schema", "kernel", "primitives", "base")
+CORE_NAME_HINTS = ("model", "models", "core", "domain", "types", "schema", "kernel", "primitives", "base", "shared")
 
 
 @dataclass
@@ -301,10 +301,21 @@ def build_graph(files: List[FileMetrics]) -> GraphResult:
                     if dst and dst != mod_id and dst in grouped and not all(x.is_debris for x in grouped[dst]):
                         edge_weights[(mod_id, dst)] += 1
 
-    # Attribute test shields: both colocated tests and dedicated tests/ files
+    # Attribute test shields: colocated tests, sibling pkg/__tests__ -> pkg/src, and dedicated tests/
     for tf in test_files_list:
         tfuncs = max(1, tf.test_funcs)
         colocated = resolve_mod(tf.module_id)
+        if not colocated:
+            parts = tf.module_id.split("/")
+            for cut in range(len(parts) - 1, 0, -1):
+                anc = "/".join(parts[:cut])
+                for suffix in ("src", "lib"):
+                    cand = f"{anc}/{suffix}"
+                    if cand in remap:
+                        colocated = remap[cand]
+                        break
+                if colocated:
+                    break
         if colocated and colocated in nodes_by_id:
             node = nodes_by_id[colocated]
             node.test_files += 1

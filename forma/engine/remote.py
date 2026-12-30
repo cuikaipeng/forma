@@ -34,6 +34,7 @@ class RemoteSpec:
     repo_name: str
     ref: Optional[str] = None
     display_url: str = ""
+    display_name: str = ""
 
 
 def _clean_repo_name(segment: str) -> str:
@@ -65,9 +66,20 @@ def parse_remote_target(target: str) -> Optional[RemoteSpec]:
             ref = "/".join(path_parts[3:])
             clone_url = f"{scheme}://{parsed.netloc}/{owner}/{repo}.git"
             display_url = f"{scheme}://{parsed.netloc}/{owner}/{repo}"
-            return RemoteSpec(clone_url=clone_url, repo_name=repo, ref=ref, display_url=display_url)
+            return RemoteSpec(
+                clone_url=clone_url,
+                repo_name=repo,
+                ref=ref,
+                display_url=display_url,
+                display_name=f"{owner}/{repo}",
+            )
 
         repo_name = _clean_repo_name(path_parts[-1]) if path_parts else "repo"
+        display_name = (
+            f"{path_parts[-2]}/{repo_name}"
+            if scheme in {"http", "https"} and len(path_parts) >= 2
+            else repo_name
+        )
         clean_raw = raw.rstrip("/")
         if scheme in {"http", "https"} and not clean_raw.endswith(".git"):
             clone_url = f"{clean_raw}.git"
@@ -75,14 +87,26 @@ def parse_remote_target(target: str) -> Optional[RemoteSpec]:
         else:
             clone_url = clean_raw
             display_url = clean_raw[:-4] if clean_raw.endswith(".git") else clean_raw
-        return RemoteSpec(clone_url=clone_url, repo_name=repo_name, ref=ref, display_url=display_url)
+        return RemoteSpec(
+            clone_url=clone_url,
+            repo_name=repo_name,
+            ref=ref,
+            display_url=display_url,
+            display_name=display_name,
+        )
 
     # 2. SCP-style SSH URL: git@github.com:owner/repo.git
     m_ssh = _SSH_SCP_RE.match(raw)
     if m_ssh:
         parts = [p for p in m_ssh.group("path").split("/") if p]
         repo_name = _clean_repo_name(parts[-1]) if parts else "repo"
-        return RemoteSpec(clone_url=raw, repo_name=repo_name, display_url=raw)
+        display_name = f"{parts[-2]}/{repo_name}" if len(parts) >= 2 else repo_name
+        return RemoteSpec(
+            clone_url=raw,
+            repo_name=repo_name,
+            display_url=raw,
+            display_name=display_name,
+        )
 
     # 3. GitHub shorthand: owner/repo or owner/repo@ref
     m_short = _SHORTHAND_RE.match(raw)
@@ -95,6 +119,7 @@ def parse_remote_target(target: str) -> Optional[RemoteSpec]:
             repo_name=repo,
             ref=ref,
             display_url=f"https://github.com/{owner}/{repo}",
+            display_name=f"{owner}/{repo}",
         )
 
     return None
