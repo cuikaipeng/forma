@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forma"
+version = "0.1.0"
+description = "Judge AI-written code by its beauty — turn any repository into living 3D art."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+  {name = "cuikaipeng"}
+]
+keywords = ["code-visualization", "architecture", "ai-code", "static-analysis", "3d"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+forma = "forma.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["forma*"]
+
+[tool.setuptools.package-data]
+"forma.themes.galaxy" = ["template.html"]
+"forma.themes.tower" = ["template.html"]
+"forma.themes.bonsai" = ["template.html"]
+"forma.themes.city" = ["template.html"]
+"forma.themes.plan" = ["template.html"]

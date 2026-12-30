@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__FORMA_PAGE_TITLE__</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    body.is-embed {
+      background: transparent;
+      color: var(--foreground);
+      padding: 4px 0;
+    }
+    body.is-standalone {
+      background: #071614;
+      color: #ecfdf5;
+      overflow: hidden;
+    }
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #071614;
+    }
+    body.is-embed .stage-wrap {
+      height: 404px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 12px 36px rgba(4, 22, 18, 0.44);
+    }
+    body.is-standalone .stage-wrap {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+    }
+    canvas#tree {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    canvas#tree:active { cursor: grabbing; }
+
+    .hud-top {
+      pointer-events: none;
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 10;
+    }
+    .hud-brand { min-width: 0; }
+    .hud-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hud-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #fefce8;
+      text-shadow: 0 1px 12px rgba(6, 24, 20, 0.92);
+    }
+    .hud-score {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hud-desc {
+      margin-top: 3px;
+      font-size: 12px;
+      color: rgba(236, 253, 245, 0.86);
+      line-height: 1.35;
+      max-width: 460px;
+      text-shadow: 0 1px 10px rgba(6, 24, 20, 0.95);
+    }
+    .mode-switch {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(6, 24, 20, 0.66);
+      border: 1px solid rgba(253, 230, 138, 0.24);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      flex-shrink: 0;
+    }
+    .pill-btn {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: rgba(236, 253, 245, 0.80);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+    .pill-btn:active { transform: scale(0.96); }
+
+    .hud-bottom {
+      pointer-events: none;
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 10;
+    }
+    .hover-card {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(6, 24, 20, 0.74);
+      border: 1px solid rgba(167, 243, 208, 0.20);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: min(74%, 440px);
+      min-width: 0;
+    }
+    .hover-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .hover-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .hover-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fefce8;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .hover-meta {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #a7f3d0;
+      flex-shrink: 0;
+    }
+    .hover-note {
+      margin-top: 3px;
+      font-size: 12px;
+      color: rgba(236, 253, 245, 0.88);
+      line-height: 1.4;
+    }
+    .hud-right-tools {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .dims-panel {
+      pointer-events: auto;
+      display: none;
+      width: 248px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(6, 24, 20, 0.86);
+      border: 1px solid rgba(253, 230, 138, 0.26);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #ecfdf5;
+      font-size: 12px;
+    }
+    .dims-panel.open { display: block; }
+    .dim-row { margin-top: 7px; }
+    .dim-row:first-child { margin-top: 0; }
+    .dim-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    .dim-bar-bg {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(167, 243, 208, 0.20);
+      overflow: hidden;
+    }
+    .dim-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399, #fde047);
+    }
+    .hint-bar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(209, 250, 229, 0.86);
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(6, 24, 20, 0.58);
+      border: 1px solid rgba(167, 243, 208, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .tool-link {
+      border: none;
+      background: transparent;
+      color: #fde68a;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0 2px;
+      font-weight: 500;
+    }
+    .tool-link:hover { color: #ffffff; }
+    .standalone-only { display: none; }
+    body.is-standalone .standalone-only { display: inline-flex; }
+    @media (max-width: 600px) {
+      .hide-sm { display: none !important; }
+      .hover-card { max-width: 100%; }
+      .hud-desc { display: none; }
+    }
+  </style>
+</head>
+<body class="__FORMA_BODY_CLASS__">
+  <div id="stage-wrap" class="stage-wrap">
+    <canvas id="tree"></canvas>
+
+    <div class="hud-top">
+      <div class="hud-brand">
+        <div class="hud-title-row">
+          <span id="hud-name" class="hud-name"></span>
+          <span id="hud-score" class="hud-score"></span>
+        </div>
+        <div id="hud-desc" class="hud-desc"></div>
+      </div>
+
+      <div class="mode-switch">
+        <button id="btn-real" class="pill-btn" type="button">真实树态</button>
+        <button id="btn-ideal" class="pill-btn" type="button">净愈繁茂</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div id="hover-card" class="hover-card">
+        <div class="hover-head">
+          <span id="hover-dot" class="hover-dot"></span>
+          <span id="hover-title" class="hover-title"></span>
+          <span id="hover-meta" class="hover-meta"></span>
+        </div>
+        <div id="hover-note" class="hover-note"></div>
+      </div>
+
+      <div class="hud-right-tools">
+        <div id="dims-panel" class="dims-panel"></div>
+        <div class="hint-bar hide-sm">
+          <span>拖拽 360° 环视</span>
+          <span style="opacity:.4">·</span>
+          <span>悬停/点击叶冠</span>
+          <button id="btn-dims" class="tool-link standalone-only" type="button">五维拆解</button>
+          <button id="btn-reset" class="tool-link standalone-only" type="button">重置视角</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REPORT = __FORMA_REPORT_JSON__;
+    const IS_EMBED = __FORMA_EMBED_FLAG__;
+
+    const NODES = REPORT.nodes || [];
+    const byId = Object.fromEntries(NODES.map((n, i) => [n.id, i]));
+    const CORE_IDX = byId[REPORT.core_id] !== undefined ? byId[REPORT.core_id] : 0;
+
+    const EDGES = (REPORT.edges || [])
+      .filter(e => byId[e.source] !== undefined && byId[e.target] !== undefined)
+      .map((e, idx) => ({
+        a: byId[e.source],
+        b: byId[e.target],
+        kind: e.kind || 'clean',
+        phase: (idx * 0.149) % 1,
+        speed: 0.16 + (idx % 5) * 0.035
+      }));
+
+    const HOTSPOT_INDICES = NODES
+      .map((n, i) => ({ n, i }))
+      .filter(x => x.i !== CORE_IDX && (x.n.status === 'giant' || x.n.status === 'anomaly' || x.n.status === 'cycle'))
+      .sort((a, b) => b.n.loc - a.n.loc)
+      .slice(0, 2)
+      .map(x => x.i);
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) || 2026;
+    }
+
+    function mulberry32(seed) {
+      let s = seed >>> 0;
+      return () => {
+        s += 0x6D2B79F5;
+        let t = Math.imul(s ^ (s >>> 15), s | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const rng = mulberry32(hashString((REPORT.summary.repo_name || 'forma') + ':worldtree-v2'));
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. Pre-baked Painterly Botanical Foliage Clouds & Sculpted Resin Burl
+    //    (110 delicate layered brush-leaves + sunlit bokeh — ZERO orbs/planets!)
+    // -----------------------------------------------------------------------
+    function makeFoliageCloud(shadowCol, midCol, lightCol, tipCol, seedShift, size = 184) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const g = c.getContext('2d');
+      const r2 = mulberry32(9917 + seedShift * 313);
+      const cx = size * 0.5, cy = size * 0.54;
+
+      // Deep lush canopy under-shadow + soft sunlit inner glow
+      const bg = g.createRadialGradient(cx, cy - 8, 6, cx, cy, size * 0.45);
+      bg.addColorStop(0, midCol);
+      bg.addColorStop(0.58, shadowCol);
+      bg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, size, size);
+
+      // Paint 95 delicate, soft organic botanical leaf-dabs (back-to-front, deep-to-sunlit)
+      for (let i = 0; i < 95; i++) {
+        const layer = i / 95;
+        const ang = r2() * Math.PI * 2;
+        const rad = Math.pow(r2(), 0.70) * size * 0.32;
+        const lx = cx + Math.cos(ang) * rad * 1.18;
+        const ly = cy + Math.sin(ang) * rad * 0.74 - layer * 13;
+        const rx = (5.5 + r2() * 9.0) * (1.18 - layer * 0.36);
+        const ry = rx * (0.58 + r2() * 0.28);
+        const rot = ang + (r2() - 0.5) * 1.1;
+
+        g.save();
+        g.translate(lx, ly);
+        g.rotate(rot);
+        g.beginPath();
+        g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        if (layer < 0.34) g.fillStyle = shadowCol;
+        else if (layer < 0.70) g.fillStyle = midCol;
+        else if (layer < 0.90) g.fillStyle = lightCol;
+        else g.fillStyle = tipCol;
+        g.globalAlpha = 0.58 + layer * 0.34;
+        g.fill();
+        g.restore();
+      }
+      // Subtle sunlit luminous blossom specks on upper crown edge
+      g.globalCompositeOperation = 'lighter';
+      for (let b = 0; b < 14; b++) {
+        const bx = cx + (r2() - 0.5) * size * 0.48;
+        const by = cy - 6 + (r2() - 0.6) * size * 0.32;
+        g.fillStyle = tipCol;
+        g.globalAlpha = 0.25 + r2() * 0.35;
+        g.beginPath(); g.arc(bx, by, 1.4 + r2() * 2.2, 0, Math.PI * 2); g.fill();
+      }
+      return c;
+    }
+
+    function makeBurlSprite(size = 184) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const g = c.getContext('2d');
+      const r2 = mulberry32(4411);
+      const cx = size * 0.5, cy = size * 0.5;
+
+      const glow = g.createRadialGradient(cx, cy, 8, cx, cy, size * 0.49);
+      glow.addColorStop(0, 'rgba(249, 115, 22, 0.78)');
+      glow.addColorStop(0.50, 'rgba(154, 52, 18, 0.36)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = glow;
+      g.fillRect(0, 0, size, size);
+
+      // Sculpted charred gnarled wood tumor lobes with warm molten fissures underneath
+      for (let i = 0; i < 22; i++) {
+        const a = r2() * Math.PI * 2;
+        const d = (i < 6 ? r2() * 10 : 12 + r2() * 18);
+        const x = cx + Math.cos(a) * d * 1.12, y = cy + Math.sin(a) * d * 0.88;
+        const rr = 11 + r2() * 14;
+        const lg = g.createRadialGradient(x - 3, y - 4, 2, x, y, rr);
+        lg.addColorStop(0, '#3b1506');
+        lg.addColorStop(0.68, '#1c0a04');
+        lg.addColorStop(0.90, '#c2410c');
+        lg.addColorStop(1, 'rgba(234,88,12,0)');
+        g.fillStyle = lg;
+        g.beginPath();
+        g.arc(x, y, rr, 0, Math.PI * 2);
+        g.fill();
+      }
+      // Subtle glowing amber magma pores & fissure flecks (organic, not cartoonish!)
+      g.globalCompositeOperation = 'lighter';
+      for (let k = 0; k < 18; k++) {
+        const a = r2() * Math.PI * 2, d = 4 + r2() * 26;
+        const ex = cx + Math.cos(a) * d, ey = cy + Math.sin(a) * d * 0.82;
+        const sg = g.createRadialGradient(ex, ey, 0, ex, ey, 6 + r2() * 5);
+        sg.addColorStop(0, 'rgba(254, 215, 170, 0.92)');
+        sg.addColorStop(0.45, 'rgba(249, 115, 22, 0.55)');
+        sg.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = sg;
+        g.beginPath(); g.arc(ex, ey, 11, 0, Math.PI * 2); g.fill();
+      }
+      return c;
+    }
+
+    // Cohesive Sacred World-Tree Bioluminescent Jade-Emerald & Erdtree-Gold Palette!
+    const FOLIAGE = {
+      star:    makeFoliageCloud('rgba(146,64,14,0.68)',  'rgba(234,179,8,0.88)',   'rgba(254,240,138,0.96)', '#ffffff', 1, 200),
+      goldLeaf:makeFoliageCloud('rgba(6,95,70,0.74)',    'rgba(52,211,153,0.86)',  'rgba(253,224,71,0.92)',  '#fef9c3', 7, 184),
+      clean:   makeFoliageCloud('rgba(6,78,59,0.82)',    'rgba(16,185,129,0.88)',  'rgba(110,231,183,0.94)', '#fef08a', 2, 184),
+      jade:    makeFoliageCloud('rgba(13,92,82,0.80)',   'rgba(20,184,166,0.86)',  'rgba(94,234,212,0.92)',  '#ecfdf5', 3, 184),
+      sat:     makeFoliageCloud('rgba(15,100,90,0.78)',  'rgba(45,212,191,0.84)',  'rgba(167,243,208,0.92)', '#fefce8', 4, 176),
+      sakura:  makeFoliageCloud('rgba(6,95,70,0.72)',    'rgba(52,211,153,0.84)',  'rgba(251,207,232,0.88)', '#fff1f2', 5, 184),
+      warn:    makeFoliageCloud('rgba(63,98,18,0.78)',   'rgba(163,230,53,0.82)',  'rgba(253,224,71,0.90)',  '#fef9c3', 6, 176),
+      burl:    makeBurlSprite(184),
+    };
+
+    const COLOR_MAP = {
+      star: '#fde047', clean: '#34d399', sat: '#5eead4', warn: '#fbbf24',
+      giant: '#fb923c', anomaly: '#f43f5e', cycle: '#e11d48', debris: '#d97706'
+    };
+
+    // -----------------------------------------------------------------------
+    // 2. Sculpted Floating Mossy Rock Island + Hierarchical 3D Tree Topology
+    //    y = 0 is the grassy island top; y < 0 climbs up into the canopy;
+    //    y > 0 descends down the cliff body and hanging luminous roots!
+    // -----------------------------------------------------------------------
+    const ISLAND_SEGMENTS = 14;
+    const ISLAND_TOP = Array.from({ length: ISLAND_SEGMENTS }, (_, k) => {
+      const a = (k / ISLAND_SEGMENTS) * Math.PI * 2;
+      const rad = 86 + Math.sin(k * 2.7) * 14 + rng() * 12;
+      return { x: Math.cos(a) * rad, y: -3 + Math.sin(k * 1.9) * 3.5, z: Math.sin(a) * rad };
+    });
+    const ISLAND_MID = ISLAND_TOP.map((p, k) => ({
+      x: p.x * (0.72 + Math.sin(k * 3.1) * 0.08),
+      y: 26 + (k % 3) * 8,
+      z: p.z * (0.72 + Math.cos(k * 2.3) * 0.08)
+    }));
+    const ISLAND_TIP = { x: 4, y: 74, z: -2 };
+
+    // 4 small floating mossy cliff rocks levitating around the main island
+    const FLOAT_ROCKS = Array.from({ length: 4 }, (_, k) => {
+      const a = k * 1.62 + 0.5;
+      const dist = 132 + (k % 2) * 36;
+      return {
+        x: Math.cos(a) * dist,
+        y: 12 + (k % 3) * 16,
+        z: Math.sin(a) * dist,
+        r: 9 + (k % 2) * 5,
+        phase: k * 1.7
+      };
+    });
+
+    // 6 Primary Sculpted Woody Boughs radiating out from the Trunk Crown Fork (0, -96, 0)
+    const BOUGH_COUNT = 6;
+    const PRIMARY_BOUGHS = Array.from({ length: BOUGH_COUNT }, (_, k) => {
+      const a = (k / BOUGH_COUNT) * Math.PI * 2 + 0.25;
+      const reach = 74 + (k % 2) * 18;
+      const liftY = -148 - (k % 3) * 12;
+      return {
+        ang: a,
+        midX: Math.cos(a) * (reach * 0.48),
+        midY: -116,
+        midZ: Math.sin(a) * (reach * 0.48),
+        tipX: Math.cos(a) * reach,
+        tipY: liftY,
+        tipZ: Math.sin(a) * reach
+      };
+    });
+
+    function nearestBoughIdx(x, z) {
+      const a = Math.atan2(z, x);
+      let best = 0, bestDiff = 99;
+      for (let i = 0; i < PRIMARY_BOUGHS.length; i++) {
+        let d = Math.abs(Math.atan2(Math.sin(a - PRIMARY_BOUGHS[i].ang), Math.cos(a - PRIMARY_BOUGHS[i].ang)));
+        if (d < bestDiff) { bestDiff = d; best = i; }
+      }
+      return best;
+    }
+
+    function buildTreeNode(n, ideal, idx) {
+      const p = ideal ? n.ideal_pos : n.real_pos;
+      const st = ideal ? n.ideal_status : n.status;
+      const dist = Math.hypot(p.x, p.z);
+      const ang = Math.atan2(p.z, p.x);
+
+      // Compress horizontal sprawl slightly into a sculptural monumental tree crown
+      const horizScale = dist > 10 ? Math.min(198, 52 + dist * 0.72) / dist : 1;
+      let x = p.x * horizScale;
+      let z = p.z * horizScale;
+      let y = -165;
+      let size = Math.min(34, 15 + Math.sqrt(Math.max(40, n.loc)) * 0.28);
+
+      if (idx === CORE_IDX) {
+        // Erdtree Golden Heart Blossom crowning the very summit of the World-Tree!
+        x = 0; z = 0; y = -208; size = 42;
+      } else if (st === 'debris') {
+        // Detached dry autumn leaves slowly drifting off the lower edge
+        x = p.x * 0.92; z = p.z * 0.92; y = ideal ? -245 : (-24 - (idx % 4) * 18); size = 9;
+      } else if (st === 'giant') {
+        // Heavy overburdened woody limb drooping dramatically under a molten amber burl!
+        x = p.x * horizScale * 1.05;
+        z = p.z * horizScale * 1.05;
+        y = -88;
+        size = 38;
+      } else if (st === 'anomaly') {
+        // Dead leafless gnarled crimson-thorny blight bough jutting outward
+        x = p.x * horizScale * 1.04;
+        z = p.z * horizScale * 1.04;
+        y = -114;
+        size = 30;
+      } else if (st === 'cycle') {
+        // Choked tangled crimson knot in mid-crown
+        x = p.x * horizScale * 0.88;
+        z = p.z * horizScale * 0.88;
+        y = -132;
+        size = 24;
+      } else {
+        // Sweeping monumental domed umbrella crown (highest near golden summit, gracefully cascading edges)
+        const dNorm = Math.min(1.15, Math.hypot(x, z) / 192);
+        y = -204 + dNorm * dNorm * 78 + Math.sin(ang * 3 + idx * 1.7) * 13;
+        if (ideal) size = Math.min(34, Math.max(19, size * 1.08));
+      }
+
+      const boughIdx = nearestBoughIdx(x, z);
+      const foliageKind = idx === CORE_IDX ? 'star'
+        : (st === 'star' ? 'goldLeaf'
+        : (st === 'warn' ? 'warn'
+        : (st === 'sat' ? 'sat'
+        : (idx % 6 === 0 ? 'sakura' : (idx % 2 === 0 ? 'clean' : 'jade')))));
+
+      // Multi-puff leaf cloud offsets so every module looks like a lush 3D botanical crown
+      const puffs = [
+        { ox: 0, oy: 0, oz: 0, sc: 1.0 },
+        { ox: -size * 0.42, oy: 5, oz: size * 0.18, sc: 0.74 },
+        { ox: size * 0.44, oy: 4, oz: -size * 0.18, sc: 0.76 },
+        { ox: 0, oy: -size * 0.30, oz: -size * 0.24, sc: 0.72 }
+      ];
+
+      // Long cascading willow / wisteria blossom curtains hanging from underside of healthy canopies
+      const vineCount = (st === 'clean' || st === 'sat' || st === 'star') ? (st === 'star' ? 6 : 3) : 0;
+      const vines = Array.from({ length: vineCount }, (_, vk) => ({
+        ox: (vk - (vineCount - 1) * 0.5) * 11,
+        oz: ((vk % 2) * 2 - 1) * 6,
+        len: 38 + ((idx * 19 + vk * 13) % 44),
+        phase: idx * 0.7 + vk * 1.25
+      }));
+
+      // Jagged dead twigs for blight/anomaly nodes
+      const thorns = Array.from({ length: 7 }, (_, tk) => {
+        const a1 = (tk / 7) * Math.PI * 2 + idx * 0.5;
+        return {
+          dx: Math.cos(a1) * (24 + (tk % 3) * 11),
+          dy: -16 - (tk % 4) * 10 + (tk % 2) * 24,
+          dz: Math.sin(a1) * (24 + (tk % 3) * 11)
+        };
+      });
+
+      return { x, y, z, size, status: st, alpha: p.alpha, boughIdx, foliageKind, puffs, vines, thorns };
+    }
+
+    const TARGET_REAL = NODES.map((n, i) => buildTreeNode(n, false, i));
+    const TARGET_IDEAL = NODES.map((n, i) => buildTreeNode(n, true, i));
+    const curNodes = TARGET_REAL.map(p => ({ ...p }));
+
+    const SPLIT_CROWNS = (REPORT.split_companions || [])
+      .filter(s => byId[s.parent_id] !== undefined)
+      .map((s, k) => ({
+        p: byId[s.parent_id],
+        ox: s.ox * 0.85,
+        oy: -42 - (k % 3) * 18,
+        oz: s.oz * 0.85,
+        size: 20 + s.r * 1.4,
+        kind: k % 3 === 0 ? 'sakura' : (k % 2 === 0 ? 'clean' : 'jade')
+      }));
+
+    // 18 Thick Sculpted Hanging Spirit Roots wrapping down the cliffside & dangling in air!
+    const HANGING_ROOTS = Array.from({ length: 18 }, (_, k) => {
+      const a = (k / 18) * Math.PI * 2 + (rng() - 0.5) * 0.22;
+      const rTop = 18 + (k % 3) * 14;
+      const rMid = 48 + rng() * 34;
+      const hangLen = 68 + rng() * 78;
+      return {
+        a, rTop, rMid, hangLen,
+        thick: 3.4 + rng() * 3.8,
+        swayPhase: rng() * Math.PI * 2,
+        gold: k % 3 === 0
+      };
+    });
+
+    // 120 Drifting Enchanted Forest Petals & Golden Pollen Fireflies (warm organic motion)
+    const PETALS = Array.from({ length: 120 }, (_, k) => ({
+      x: (rng() - 0.5) * 440,
+      y: -240 + rng() * 340,
+      z: (rng() - 0.5) * 440,
+      vx: 6 + rng() * 14,
+      vy: (k % 3 === 0 ? -12 : 10) + (rng() - 0.5) * 8,
+      size: 1.6 + rng() * 2.6,
+      rot: rng() * Math.PI * 2,
+      col: k % 4 === 0 ? '#fde047' : (k % 4 === 1 ? '#fbcfe8' : (k % 4 === 2 ? '#6ee7b7' : '#fef9c3')),
+      phase: rng() * Math.PI * 2
+    }));
+
+    // -----------------------------------------------------------------------
+    // 3. Interactive State & Spring-Bloom Petal Gust
+    // -----------------------------------------------------------------------
+    let isIdeal = false, idealMix = 0, bloomWave = 0, hoveredIdx = -1, pinnedIdx = -1;
+    let burstPetals = [];
+
+    // Low-angle majestic hero camera looking straight across at the World-Tree!
+    let camYaw = 0.34, camPitch = 0.09, targetYaw = 0.34, targetPitch = 0.09;
+    let zoom = 1.0, targetZoom = 1.0;
+    const autoSpin = 0.055;
+    let dragging = false, draggedMoved = false, lastX = 0, lastY = 0, pointerX = 0, pointerY = 0;
+
+    function spawnPetalGust() {
+      burstPetals = [];
+      const origins = HOTSPOT_INDICES.length
+        ? HOTSPOT_INDICES.map(i => curNodes[i])
+        : (curNodes[CORE_IDX] ? [curNodes[CORE_IDX]] : []);
+      origins.forEach((o, oi) => {
+        for (let k = 0; k < 48; k++) {
+          const theta = rng() * Math.PI * 2;
+          const spd = 45 + rng() * 145;
+          burstPetals.push({
+            x: o.x, y: o.y, z: o.z,
+            vx: Math.cos(theta) * spd + 24,
+            vy: -30 - rng() * 85,
+            vz: Math.sin(theta) * spd,
+            life: 1.0,
+            decay: 0.52 + rng() * 0.48,
+            size: 2.2 + rng() * 3.0,
+            rot: rng() * Math.PI * 2,
+            color: isIdeal ? (k % 3 === 0 ? '#fde047' : (k % 3 === 1 ? '#fbcfe8' : '#6ee7b7')) : (oi % 2 === 0 ? '#fb923c' : '#f43f5e')
+          });
+        }
+      });
+    }
+
+    function scorePalette(val) {
+      if (val >= 90) return { fg: '#6ee7b7', bg: 'rgba(16,185,129,0.24)', bd: 'rgba(52,211,153,0.52)', btn: 'rgba(16,185,129,0.92)' };
+      if (val >= 75) return { fg: '#fde68a', bg: 'rgba(217,119,6,0.26)', bd: 'rgba(251,191,36,0.52)', btn: 'rgba(217,119,6,0.90)' };
+      return { fg: '#fda4af', bg: 'rgba(244,63,94,0.24)', bd: 'rgba(251,113,133,0.52)', btn: 'rgba(225,29,72,0.88)' };
+    }
+
+    function updateHUD() {
+      const bReal = document.getElementById('btn-real'), bIdeal = document.getElementById('btn-ideal');
+      const sc = REPORT.score, sum = REPORT.summary;
+      const realPal = scorePalette(sc.total), idealPal = scorePalette(sc.ideal_total);
+      bReal.style.background = !isIdeal ? realPal.btn : 'transparent'; bReal.style.color = !isIdeal ? '#ffffff' : 'rgba(236,253,245,0.78)';
+      bIdeal.style.background = isIdeal ? idealPal.btn : 'transparent'; bIdeal.style.color = isIdeal ? '#ffffff' : 'rgba(236,253,245,0.78)';
+      const nameEl = document.getElementById('hud-name'), scoreEl = document.getElementById('hud-score'), descEl = document.getElementById('hud-desc');
+      const repoUpper = (sum.repo_name || 'REPO').toUpperCase();
+      if (!isIdeal) {
+        nameEl.textContent = `${repoUpper} · 圣树灵岛`;
+        scoreEl.textContent = `${sc.total} 分 · ${sc.grade_label}`;
+        scoreEl.style.color = realPal.fg; scoreEl.style.background = realPal.bg; scoreEl.style.border = `1px solid ${realPal.bd}`;
+        descEl.textContent = sc.headline;
+      } else {
+        nameEl.textContent = `${repoUpper} · 净愈繁茂预览`;
+        scoreEl.textContent = `${sc.ideal_total} 分 · ${sc.ideal_grade_label}`;
+        scoreEl.style.color = idealPal.fg; scoreEl.style.background = idealPal.bg; scoreEl.style.border = `1px solid ${idealPal.bd}`;
+        descEl.textContent = sc.ideal_headline;
+      }
+      updateHoverCard();
+    }
+
+    function activeIdx() { return hoveredIdx >= 0 ? hoveredIdx : pinnedIdx; }
+
+    function updateHoverCard() {
+      const dot = document.getElementById('hover-dot'), title = document.getElementById('hover-title'), meta = document.getElementById('hover-meta'), note = document.getElementById('hover-note');
+      const idx = activeIdx();
+      if (idx >= 0 && NODES[idx]) {
+        const n = NODES[idx], st = isIdeal ? n.ideal_status : n.status;
+        title.textContent = n.label;
+        const rootTxt = n.test_funcs > 0 ? ` · 灵根×${n.test_funcs}` : ' · 浅根';
+        meta.textContent = `${n.id} · ${n.loc.toLocaleString()}行${rootTxt}`;
+        note.textContent = isIdeal ? (n.ideal_note || n.note) : n.note;
+        dot.style.background = COLOR_MAP[st] || '#34d399';
+      } else if (!isIdeal) {
+        const s = REPORT.summary;
+        title.textContent = `${s.displayed_modules} 簇冠叶 · ${s.edge_count} 条灵脉`;
+        meta.textContent = `${(s.prod_loc / 1000).toFixed(1)}k 行`;
+        note.textContent = REPORT.score.verdict;
+        dot.style.background = REPORT.score.total >= 90 ? '#34d399' : (REPORT.score.total >= 75 ? '#fb923c' : '#f43f5e');
+      } else {
+        title.textContent = `净愈目标 · ${REPORT.score.ideal_total} 分黄金盛放`;
+        meta.textContent = '根系垂瀑 · 枝繁叶茂';
+        note.textContent = REPORT.score.ideal_verdict;
+        dot.style.background = '#34d399';
+      }
+    }
+
+    (function populateDims() {
+      const panel = document.getElementById('dims-panel');
+      const dims = REPORT.score.dimensions || [];
+      if (!dims.length) return;
+      panel.innerHTML = dims.map(d => {
+        const pct = Math.max(4, Math.min(100, Math.round((d.score / d.max_score) * 100)));
+        return `<div class="dim-row">
+          <div class="dim-head"><span>${d.label}</span><span style="font-family:monospace;color:#fde68a">${d.score}/${d.max_score}</span></div>
+          <div class="dim-bar-bg"><div class="dim-bar-fill" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('');
+    })();
+
+    function setMode(ideal) {
+      if (isIdeal !== ideal) { isIdeal = ideal; bloomWave = 1.0; spawnPetalGust(); updateHUD(); }
+    }
+    document.getElementById('btn-real').onclick = () => setMode(false);
+    document.getElementById('btn-ideal').onclick = () => setMode(true);
+    const btnDims = document.getElementById('btn-dims');
+    if (btnDims) btnDims.onclick = () => document.getElementById('dims-panel').classList.toggle('open');
+    const btnReset = document.getElementById('btn-reset');
+    if (btnReset) btnReset.onclick = () => { targetYaw = 0.34; targetPitch = 0.09; targetZoom = 1.0; pinnedIdx = -1; updateHoverCard(); };
+
+    // -----------------------------------------------------------------------
+    // 4. Sculpted 3D Organic Botanical Renderer (Floating Rock Island,
+    //    Tapered Shaded Wooden Trunk & Boughs, Layered Foliage Clouds & Sunbeams)
+    // -----------------------------------------------------------------------
+    const canvas = document.getElementById('tree');
+    const ctx = canvas.getContext('2d');
+    let W = 720, H = 404, projected = [];
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      W = Math.max(1, rect.width); H = Math.max(1, rect.height);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function project3D(x, y, z, yaw, pitch, sf) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y2 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+      const fov = 820;
+      const depth = fov / (fov + z2 + 305);
+      return {
+        sx: W * 0.5 + x1 * depth * sf,
+        sy: H * 0.67 + y2 * depth * sf,
+        z: z2,
+        scale: depth * sf
+      };
+    }
+
+    // Draw a real solid tapered 3D woody branch polygon along a quadratic Bezier curve!
+    function drawTaperedBranch(p0, pm, p1, w0, w1, barkDark, barkLight, sapCol, steps = 10) {
+      const left = [], right = [], spine = [];
+      for (let s = 0; s <= steps; s++) {
+        const u = s / steps, inv = 1 - u;
+        const x = inv * inv * p0.sx + 2 * inv * u * pm.sx + u * u * p1.sx;
+        const y = inv * inv * p0.sy + 2 * inv * u * pm.sy + u * u * p1.sy;
+        const dx = 2 * inv * (pm.sx - p0.sx) + 2 * u * (p1.sx - pm.sx);
+        const dy = 2 * inv * (pm.sy - p0.sy) + 2 * u * (p1.sy - pm.sy);
+        const len = Math.max(0.001, Math.hypot(dx, dy));
+        const nx = -dy / len, ny = dx / len;
+        const halfW = (w0 * (1 - u) + w1 * u) * 0.5;
+        spine.push({ x, y });
+        left.push({ x: x + nx * halfW, y: y + ny * halfW });
+        right.push({ x: x - nx * halfW, y: y - ny * halfW });
+      }
+      ctx.beginPath();
+      ctx.moveTo(left[0].x, left[0].y);
+      for (let i = 1; i <= steps; i++) ctx.lineTo(left[i].x, left[i].y);
+      for (let i = steps; i >= 0; i--) ctx.lineTo(right[i].x, right[i].y);
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(left[0].x, left[0].y, right[0].x, right[0].y);
+      grad.addColorStop(0, barkLight);
+      grad.addColorStop(0.55, barkDark);
+      grad.addColorStop(1, '#120b09');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Delicate winding bioluminescent sap vein woven along bark grain (never a thick painted stripe!)
+      if (sapCol) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const wave = Math.sin(u * Math.PI * 2.5) * Math.min(3.5, (w0 * (1 - u) + w1 * u) * 0.14);
+          const sx = spine[i].x + wave, sy = spine[i].y;
+          if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.strokeStyle = sapCol;
+        ctx.lineWidth = Math.min(1.9, Math.max(0.75, (w0 + w1) * 0.045));
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function drawPoly(pts, fill, stroke, lw = 1) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0].sx, pts[0].sy);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].sx, pts[i].sy);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    // Draw the 3D faceted Floating Mossy Sanctuary Island + Cascading Spirit Waterfalls
+    function drawFloatingIsland(sf, t, shieldStrength) {
+      const topP = ISLAND_TOP.map(p => project3D(p.x, p.y, p.z, camYaw, camPitch, sf));
+      const midP = ISLAND_MID.map(p => project3D(p.x, p.y, p.z, camYaw, camPitch, sf));
+      const tipP = project3D(ISLAND_TIP.x, ISLAND_TIP.y, ISLAND_TIP.z, camYaw, camPitch, sf);
+
+      // Levitating satellite mossy boulders
+      for (let i = 0; i < FLOAT_ROCKS.length; i++) {
+        const rk = FLOAT_ROCKS[i];
+        const bob = Math.sin(t * 1.2 + rk.phase) * 5;
+        const rp = project3D(rk.x, rk.y + bob, rk.z, camYaw, camPitch, sf);
+        const rr = rk.r * rp.scale;
+        ctx.beginPath();
+        ctx.moveTo(rp.sx - rr, rp.sy);
+        ctx.lineTo(rp.sx - rr * 0.4, rp.sy - rr * 0.55);
+        ctx.lineTo(rp.sx + rr * 0.7, rp.sy - rr * 0.45);
+        ctx.lineTo(rp.sx + rr, rp.sy + rr * 0.15);
+        ctx.lineTo(rp.sx + rr * 0.2, rp.sy + rr * 1.15);
+        ctx.lineTo(rp.sx - rr * 0.65, rp.sy + rr * 0.70);
+        ctx.closePath();
+        ctx.fillStyle = '#1b2e2a';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(110, 231, 183, 0.34)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        // Green moss cap
+        ctx.beginPath();
+        ctx.ellipse(rp.sx + rr * 0.08, rp.sy - rr * 0.35, rr * 0.75, rr * 0.25, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#10b981';
+        ctx.fill();
+      }
+
+      // Build lower rock cone facets & upper cliff skirt facets sorted back-to-front
+      const rockFaces = [];
+      for (let k = 0; k < ISLAND_SEGMENTS; k++) {
+        const next = (k + 1) % ISLAND_SEGMENTS;
+        const upper = [topP[k], topP[next], midP[next], midP[k]];
+        const lower = [midP[k], midP[next], tipP];
+        const shade = (k % 3 === 0) ? '#213530' : ((k % 2 === 0) ? '#172724' : '#0f1c1a');
+        const shadeLow = (k % 2 === 0) ? '#12201e' : '#0b1514';
+        rockFaces.push({ pts: upper, z: (upper[0].z + upper[1].z + upper[2].z + upper[3].z) * 0.25, fill: shade });
+        rockFaces.push({ pts: lower, z: (lower[0].z + lower[1].z + lower[2].z) * 0.33, fill: shadeLow });
+      }
+      rockFaces.sort((a, b) => b.z - a.z);
+      for (let i = 0; i < rockFaces.length; i++) {
+        drawPoly(rockFaces[i].pts, rockFaces[i].fill, 'rgba(52, 211, 153, 0.14)', 0.7);
+      }
+
+      // Lush sunlit emerald-moss island plateau top
+      const pCenter = project3D(0, -2, 0, camYaw, camPitch, sf);
+      const mossGrad = ctx.createRadialGradient(pCenter.sx, pCenter.sy, 6, pCenter.sx, pCenter.sy, 98 * pCenter.scale);
+      mossGrad.addColorStop(0, '#34d399');
+      mossGrad.addColorStop(0.50, '#059669');
+      mossGrad.addColorStop(1, '#064e3b');
+      drawPoly(topP, mossGrad, 'rgba(167, 243, 208, 0.45)', 1.2);
+
+      // Two shimmering silver-cyan waterfalls spilling off cliff notches!
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      [2, 9].forEach((notch, wi) => {
+        const pTop = topP[notch];
+        const pBot = project3D(ISLAND_TOP[notch].x * 1.06, 138, ISLAND_TOP[notch].z * 1.06, camYaw, camPitch, sf);
+        const wg = ctx.createLinearGradient(pTop.sx, pTop.sy, pBot.sx, pBot.sy);
+        wg.addColorStop(0, 'rgba(207, 250, 254, 0.78)');
+        wg.addColorStop(0.45, 'rgba(56, 189, 248, 0.42)');
+        wg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.strokeStyle = wg;
+        ctx.lineWidth = Math.max(2.2, 6.2 * pTop.scale);
+        ctx.beginPath();
+        ctx.moveTo(pTop.sx, pTop.sy);
+        ctx.lineTo(pBot.sx, pBot.sy);
+        ctx.stroke();
+
+        // Falling water mist sparkles
+        for (let m = 0; m < 4; m++) {
+          const u = ((t * 0.55 + m * 0.25 + wi * 0.4) % 1);
+          const wx = pTop.sx + (pBot.sx - pTop.sx) * u + Math.sin(t * 6 + m) * 2;
+          const wy = pTop.sy + (pBot.sy - pTop.sy) * u;
+          ctx.fillStyle = `rgba(224, 242, 254, ${(1 - u) * 0.85})`;
+          ctx.beginPath(); ctx.arc(wx, wy, 1.5, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+      ctx.restore();
+
+      // Thick Sculpted Hanging Spirit Roots wrapping down the cliffside & dangling in mid-air!
+      const rootScale = 0.40 + shieldStrength * 0.72;
+      for (let i = 0; i < HANGING_ROOTS.length; i++) {
+        const rt = HANGING_ROOTS[i];
+        const sway = Math.sin(t * 1.1 + rt.swayPhase) * 6;
+        const p0 = project3D(Math.cos(rt.a) * rt.rTop, -3, Math.sin(rt.a) * rt.rTop, camYaw, camPitch, sf);
+        const pm = project3D(Math.cos(rt.a) * rt.rMid, 24 + rt.hangLen * 0.24 * rootScale, Math.sin(rt.a) * rt.rMid, camYaw, camPitch, sf);
+        const p1 = project3D(Math.cos(rt.a) * (rt.rMid * 0.82) + sway, 32 + rt.hangLen * rootScale, Math.sin(rt.a) * (rt.rMid * 0.82), camYaw, camPitch, sf);
+        drawTaperedBranch(
+          p0, pm, p1,
+          rt.thick * p0.scale,
+          Math.max(0.8, 1.1 * p1.scale),
+          '#3a2417', '#6b4226',
+          rt.gold ? `rgba(253, 224, 71, ${0.30 + shieldStrength * 0.42})` : `rgba(52, 211, 153, ${0.24 + shieldStrength * 0.36})`,
+          8
+        );
+      }
+    }
+
+    let lastTime = performance.now();
+
+    function render(now) {
+      const dt = Math.min(0.05, (now - lastTime) * 0.001);
+      lastTime = now;
+      const t = now * 0.001;
+
+      if (!dragging) targetYaw += autoSpin * dt;
+      camYaw += (targetYaw + (dragging ? 0 : pointerX * 0.14) - camYaw) * 0.07;
+      camPitch += (targetPitch + (dragging ? 0 : pointerY * 0.08) - camPitch) * 0.07;
+      zoom += (targetZoom - zoom) * 0.1;
+
+      const tgt = isIdeal ? TARGET_IDEAL : TARGET_REAL;
+      idealMix += ((isIdeal ? 1 : 0) - idealMix) * 0.075;
+      bloomWave = Math.max(0, bloomWave - dt * 1.05);
+
+      for (let i = 0; i < curNodes.length; i++) {
+        curNodes[i].x += (tgt[i].x - curNodes[i].x) * 0.08;
+        curNodes[i].y += (tgt[i].y - curNodes[i].y) * 0.08;
+        curNodes[i].z += (tgt[i].z - curNodes[i].z) * 0.08;
+        curNodes[i].size += (tgt[i].size - curNodes[i].size) * 0.08;
+        curNodes[i].alpha += (tgt[i].alpha - curNodes[i].alpha) * 0.08;
+        curNodes[i].status = tgt[i].status;
+      }
+
+      const sf = Math.min(W / 660, H / 385) * 1.08 * zoom;
+      const focus = activeIdx();
+
+      // ---------------------------------------------------------------------
+      // Layer 1: Warm Enchanted Golden-Jade Twilight Forest Sky + Volumetric God-Rays
+      //          (ZERO cosmic navy! ZERO starfield! Pure Ghibli / Erdtree dawn glow!)
+      // ---------------------------------------------------------------------
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#071a1c');
+      sky.addColorStop(0.42, '#0f302c');
+      sky.addColorStop(0.76, '#1f4938');
+      sky.addColorStop(1, '#091a16');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      // Warm golden-amber sunlit mist glowing directly behind the World-Tree crown!
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const sunGlow = ctx.createRadialGradient(W * 0.50, H * 0.36, 12, W * 0.50, H * 0.42, Math.max(W, H) * 0.58);
+      sunGlow.addColorStop(0, `rgba(254, 240, 138, ${0.28 + idealMix * 0.14})`);
+      sunGlow.addColorStop(0.38, 'rgba(52, 211, 153, 0.18)');
+      sunGlow.addColorStop(0.75, 'rgba(20, 184, 166, 0.08)');
+      sunGlow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sunGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Diagonal Volumetric Sunbeams / God-Rays slicing through the tree canopy!
+      for (let r = 0; r < 5; r++) {
+        const bx = W * (0.20 + r * 0.16) + Math.sin(t * 0.35 + r) * 18;
+        const beamW = 36 + (r % 2) * 28;
+        const rg = ctx.createLinearGradient(bx, 0, bx + 95, H * 0.92);
+        rg.addColorStop(0, `rgba(254, 249, 195, ${0.10 + idealMix * 0.05})`);
+        rg.addColorStop(0.55, 'rgba(110, 231, 183, 0.04)');
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.moveTo(bx - beamW * 0.5, 0);
+        ctx.lineTo(bx + beamW * 0.5, 0);
+        ctx.lineTo(bx + 120 + beamW, H);
+        ctx.lineTo(bx + 120 - beamW, H);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Soft misty forest valley cloud bands near bottom
+      const mist = ctx.createLinearGradient(0, H * 0.68, 0, H);
+      mist.addColorStop(0, 'rgba(0,0,0,0)');
+      mist.addColorStop(0.65, 'rgba(167, 243, 208, 0.10)');
+      mist.addColorStop(1, 'rgba(254, 240, 138, 0.07)');
+      ctx.fillStyle = mist;
+      ctx.fillRect(0, H * 0.68, W, H * 0.32);
+
+      // Spring-bloom golden dawn burst when switching to Ideal mode
+      if (bloomWave > 0.01) {
+        const bw = ctx.createRadialGradient(W * 0.5, H * 0.44, 10, W * 0.5, H * 0.44, (1 - bloomWave) * Math.max(W, H) * 0.85 + 30);
+        bw.addColorStop(0, 'rgba(0,0,0,0)');
+        bw.addColorStop(0.75, `rgba(254, 240, 138, ${bloomWave * 0.40})`);
+        bw.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = bw;
+        ctx.fillRect(0, 0, W, H);
+      }
+      ctx.restore();
+
+      // ---------------------------------------------------------------------
+      // Layer 2: Floating Mossy Rock Island + Waterfalls + Hanging Spirit Roots
+      // ---------------------------------------------------------------------
+      const shieldStrength = Math.max(idealMix, REPORT.summary.shield_ratio || 0, REPORT.summary.has_arch_guard ? 0.85 : 0);
+      drawFloatingIsland(sf, t, shieldStrength);
+
+      // ---------------------------------------------------------------------
+      // Layer 3 & 4: Project Canopy Nodes + 3D Depth-Split Back Foliage ->
+      //              Solid Sculpted Trunk & Boughs -> Front Foliage!
+      // ---------------------------------------------------------------------
+      const pBase = project3D(0, 2, 0, camYaw, camPitch, sf);
+      const pMid  = project3D(6 * Math.sin(camYaw), -54, -4 * Math.cos(camYaw), camYaw, camPitch, sf);
+      const pFork = project3D(0, -104, 0, camYaw, camPitch, sf);
+
+      const boughTips = PRIMARY_BOUGHS.map(b => {
+        const pm = project3D(b.midX, b.midY, b.midZ, camYaw, camPitch, sf);
+        const pt = project3D(b.tipX, b.tipY, b.tipZ, camYaw, camPitch, sf);
+        return { b, pm, pt, z: pt.z };
+      });
+
+      projected = curNodes.map((n, i) => {
+        let swX = Math.sin(t * 1.25 + i * 0.9) * 2.4;
+        let swY = Math.cos(t * 1.05 + i * 0.7) * 1.6;
+        let swZ = Math.sin(t * 1.15 + i * 1.1) * 2.4;
+        if (i === CORE_IDX) { swX = swY = swZ = 0; }
+        else if (!isIdeal && (n.status === 'giant' || n.status === 'anomaly' || n.status === 'cycle')) {
+          swX = Math.sin(t * 6.4 + i) * 1.8; swY = Math.cos(t * 5.8 + i) * 1.8;
+        }
+        const p = project3D(n.x + swX, n.y + swY, n.z + swZ, camYaw, camPitch, sf);
+        return {
+          ...p, i,
+          wx: n.x + swX, wy: n.y + swY, wz: n.z + swZ,
+          size: n.size * p.scale,
+          status: n.status, alpha: n.alpha,
+          boughIdx: n.boughIdx, foliageKind: n.foliageKind,
+          puffs: n.puffs, vines: n.vines, thorns: n.thorns
+        };
+      });
+
+      const canopyItems = projected.map(p => ({ kind: 'node', p, z: p.z }));
+      if (idealMix > 0.04) {
+        for (let k = 0; k < SPLIT_CROWNS.length; k++) {
+          const sc = SPLIT_CROWNS[k], par = curNodes[sc.p];
+          const sx = par.x + sc.ox * idealMix, sy = par.y + sc.oy * idealMix, sz = par.z + sc.oz * idealMix;
+          const sp = project3D(sx, sy, sz, camYaw, camPitch, sf);
+          canopyItems.push({ kind: 'split', sc, sp, sx, sy, sz, z: sp.z });
+        }
+      }
+      canopyItems.sort((a, b) => b.z - a.z);
+
+      const drawCanopyItem = (item, ci) => {
+        if (item.kind === 'split') {
+          const { sc, sp, sx, sy, sz } = item;
+          ctx.save();
+          ctx.globalAlpha = idealMix * 0.94;
+          const img = FOLIAGE[sc.kind] || FOLIAGE.clean;
+          const r = sc.size * sp.scale * 1.55;
+          ctx.drawImage(img, sp.sx - r, sp.sy - r, r * 2, r * 2);
+          ctx.globalCompositeOperation = 'lighter';
+          const bot = project3D(sx + Math.sin(t * 1.3 + ci) * 6, sy + 44 * idealMix, sz, camYaw, camPitch, sf);
+          const vg = ctx.createLinearGradient(sp.sx, sp.sy, bot.sx, bot.sy);
+          vg.addColorStop(0, 'rgba(253, 224, 71, 0.72)');
+          vg.addColorStop(0.6, 'rgba(110, 231, 183, 0.44)');
+          vg.addColorStop(1, 'rgba(110, 231, 183, 0)');
+          ctx.strokeStyle = vg; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(sp.sx, sp.sy + 4); ctx.lineTo(bot.sx, bot.sy); ctx.stroke();
+          ctx.restore();
+          return;
+        }
+
+        const p = item.p;
+        if (p.alpha < 0.03) return;
+        const isHov = focus === p.i;
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+
+        if (p.status === 'debris') {
+          const rot = t * 1.4 + p.i;
+          ctx.translate(p.sx, p.sy);
+          ctx.rotate(rot);
+          ctx.fillStyle = '#d97706';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, Math.max(3, p.size * 0.55), Math.max(1.8, p.size * 0.25), 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          return;
+        }
+
+        if (p.status === 'clean' || p.status === 'sat' || p.status === 'warn' || p.status === 'star') {
+          if (p.vines && p.vines.length > 0) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            for (let vk = 0; vk < p.vines.length; vk++) {
+              const v = p.vines[vk];
+              const sway = Math.sin(t * 1.4 + v.phase) * 7.5;
+              const vTop = project3D(p.wx + v.ox, p.wy + 4, p.wz + v.oz, camYaw, camPitch, sf);
+              const vMid = project3D(p.wx + v.ox + sway * 0.45, p.wy + v.len * 0.55, p.wz + v.oz, camYaw, camPitch, sf);
+              const vBot = project3D(p.wx + v.ox + sway, p.wy + v.len, p.wz + v.oz, camYaw, camPitch, sf);
+              const vg = ctx.createLinearGradient(vTop.sx, vTop.sy, vBot.sx, vBot.sy);
+              if (p.status === 'star') {
+                vg.addColorStop(0, 'rgba(254, 240, 138, 0.88)');
+                vg.addColorStop(0.55, 'rgba(251, 191, 36, 0.46)');
+                vg.addColorStop(1, 'rgba(52, 211, 153, 0)');
+              } else if (p.foliageKind === 'sakura') {
+                vg.addColorStop(0, 'rgba(251, 207, 232, 0.80)');
+                vg.addColorStop(0.6, 'rgba(244, 114, 182, 0.42)');
+                vg.addColorStop(1, 'rgba(244, 114, 182, 0)');
+              } else {
+                vg.addColorStop(0, 'rgba(167, 243, 208, 0.78)');
+                vg.addColorStop(0.55, 'rgba(52, 211, 153, 0.42)');
+                vg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+              }
+              ctx.strokeStyle = vg;
+              ctx.lineWidth = Math.max(0.95, 1.4 * vTop.scale);
+              ctx.beginPath();
+              ctx.moveTo(vTop.sx, vTop.sy);
+              ctx.quadraticCurveTo(vMid.sx, vMid.sy, vBot.sx, vBot.sy);
+              ctx.stroke();
+
+              ctx.fillStyle = p.status === 'star' ? '#fef08a' : (p.foliageKind === 'sakura' ? '#fbcfe8' : '#a7f3d0');
+              ctx.beginPath();
+              ctx.arc(vBot.sx, vBot.sy, Math.max(1.0, 1.7 * vBot.scale), 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          const img = FOLIAGE[p.foliageKind] || FOLIAGE.clean;
+          const breathe = 1 + Math.sin(t * 2.0 + p.i) * 0.03;
+          const hovBoost = isHov ? 1.24 : 1.0;
+
+          for (let pk = 0; pk < p.puffs.length; pk++) {
+            const pf = p.puffs[pk];
+            const pp = project3D(p.wx + pf.ox, p.wy + pf.oy, p.wz + pf.oz, camYaw, camPitch, sf);
+            const r = p.size * pf.sc * 1.42 * breathe * hovBoost;
+            ctx.drawImage(img, pp.sx - r, pp.sy - r, r * 2, r * 2);
+          }
+
+          if (p.i === CORE_IDX) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            const gR = p.size * 2.35 * hovBoost;
+            const sg = ctx.createRadialGradient(p.sx, p.sy, 4, p.sx, p.sy, gR);
+            sg.addColorStop(0, 'rgba(255, 251, 235, 0.78)');
+            sg.addColorStop(0.42, 'rgba(253, 224, 71, 0.34)');
+            sg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = sg;
+            ctx.beginPath(); ctx.arc(p.sx, p.sy, gR, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        if (p.status === 'giant') {
+          const r = p.size * 1.65 * (isHov ? 1.18 : 1);
+          ctx.drawImage(FOLIAGE.burl, p.sx - r, p.sy - r, r * 2, r * 2);
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          for (let dr = 0; dr < 4; dr++) {
+            const u = (t * 0.45 + dr * 0.27) % 1;
+            const dx = (dr - 1.5) * 9;
+            const dp = project3D(p.wx + dx, p.wy + 12 + u * 68, p.wz, camYaw, camPitch, sf);
+            ctx.fillStyle = `rgba(251, 146, 60, ${(1 - u) * 0.92})`;
+            ctx.beginPath();
+            ctx.ellipse(dp.sx, dp.sy, 1.8 * dp.scale, 3.6 * dp.scale, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        if (p.status === 'anomaly' || p.status === 'cycle') {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const bh = ctx.createRadialGradient(p.sx, p.sy, 4, p.sx, p.sy, p.size * 2.1);
+          bh.addColorStop(0, `rgba(225, 29, 72, ${0.44 * (1 - idealMix)})`);
+          bh.addColorStop(0.55, `rgba(126, 34, 206, ${0.22 * (1 - idealMix)})`);
+          bh.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = bh;
+          ctx.beginPath(); ctx.arc(p.sx, p.sy, p.size * 2.1, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          for (let tk = 0; tk < p.thorns.length; tk++) {
+            const th = p.thorns[tk];
+            const pm = project3D(p.wx + th.dx * 0.55, p.wy + th.dy * 0.4 - 6, p.wz + th.dz * 0.55, camYaw, camPitch, sf);
+            const pt = project3D(p.wx + th.dx, p.wy + th.dy, p.wz + th.dz, camYaw, camPitch, sf);
+            drawTaperedBranch(p, pm, pt, 5.2 * p.scale, 1.0, '#1f0810', '#500724', 'rgba(244,63,94,0.78)', 6);
+          }
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, Math.max(5, p.size * 0.42), 0, Math.PI * 2);
+          ctx.fillStyle = '#1f0610';
+          ctx.fill();
+          ctx.strokeStyle = '#f43f5e';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        }
+
+        if (isHov) {
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, p.size * 1.15 + 6, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(254, 249, 195, 0.92)';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 3]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.restore();
+      };
+
+      // Step A: Draw back-hemisphere foliage clouds & rear boughs behind the trunk
+      for (let ci = 0; ci < canopyItems.length; ci++) {
+        if (canopyItems[ci].z > 12) drawCanopyItem(canopyItems[ci], ci);
+      }
+
+      const boughSorted = [...boughTips].sort((a, b) => b.z - a.z);
+      for (let i = 0; i < boughSorted.length; i++) {
+        if (boughSorted[i].z > 0) {
+          const bt = boughSorted[i];
+          drawTaperedBranch(pFork, bt.pm, bt.pt, 14 * pFork.scale, 6.2 * bt.pt.scale, '#362014', '#74482a', 'rgba(110, 231, 183, 0.42)', 10);
+        }
+      }
+
+      // Step B: Monumental Solid Sculpted Trunk & Flaring Root Buttresses
+      for (let bt = 0; bt < 5; bt++) {
+        const ba = (bt / 5) * Math.PI * 2 + 0.4;
+        const pb0 = project3D(Math.cos(ba) * 38, 1, Math.sin(ba) * 38, camYaw, camPitch, sf);
+        const pbm = project3D(Math.cos(ba) * 18, -16, Math.sin(ba) * 18, camYaw, camPitch, sf);
+        const pb1 = project3D(Math.cos(ba) * 7, -44, Math.sin(ba) * 7, camYaw, camPitch, sf);
+        drawTaperedBranch(pb0, pbm, pb1, 12 * pb0.scale, 8 * pb1.scale, '#3b2416', '#7c4d2d', 'rgba(253,224,71,0.34)', 7);
+      }
+      drawTaperedBranch(pBase, pMid, pFork, 38 * pBase.scale, 20 * pFork.scale, '#3b2316', '#855331', 'rgba(254, 240, 138, 0.52)', 12);
+      // Central crown spine rising from trunk fork up into the Golden Heart Summit
+      const pSummit = project3D(0, -196, 0, camYaw, camPitch, sf);
+      const pSummitMid = project3D(-4 * Math.sin(camYaw), -150, 4 * Math.cos(camYaw), camYaw, camPitch, sf);
+      drawTaperedBranch(pFork, pSummitMid, pSummit, 16 * pFork.scale, 6 * pSummit.scale, '#3b2316', '#855331', 'rgba(254, 240, 138, 0.65)', 10);
+
+      // Step C: Front primary boughs + Secondary branches + Sap dependency filaments
+      for (let i = 0; i < boughSorted.length; i++) {
+        if (boughSorted[i].z <= 0) {
+          const bt = boughSorted[i];
+          drawTaperedBranch(pFork, bt.pm, bt.pt, 14 * pFork.scale, 6.2 * bt.pt.scale, '#362014', '#74482a', 'rgba(110, 231, 183, 0.42)', 10);
+        }
+      }
+
+      for (let i = 0; i < projected.length; i++) {
+        const p = projected[i];
+        if (i === CORE_IDX || p.alpha < 0.08 || p.status === 'debris') continue;
+        const bTip = boughTips[p.boughIdx];
+        const isG = p.status === 'giant' && !isIdeal;
+        const isBad = (p.status === 'anomaly' || p.status === 'cycle') && !isIdeal;
+        const startP = isG ? pFork : bTip.pt;
+        const midX = isG ? p.wx * 0.48 : (bTip.b.tipX + p.wx) * 0.5;
+        const midY = isG ? -124 : Math.min(bTip.b.tipY, p.wy) - 10;
+        const midZ = isG ? p.wz * 0.48 : (bTip.b.tipZ + p.wz) * 0.5;
+        const pm = project3D(midX, midY, midZ, camYaw, camPitch, sf);
+
+        drawTaperedBranch(
+          startP, pm, p,
+          (isG ? 13 : 5.4) * startP.scale,
+          (isG ? 7.5 : 2.2) * p.scale,
+          isBad ? '#1f0b12' : '#321e13',
+          isG ? '#9a3412' : (isBad ? '#4c0519' : '#6b4226'),
+          isG ? 'rgba(251,146,60,0.68)' : (isBad ? 'rgba(244,63,94,0.62)' : 'rgba(110,231,183,0.34)'),
+          8
+        );
+      }
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const stride = EDGES.length > 75 ? 3 : 2;
+      for (let idx = 0; idx < EDGES.length; idx++) {
+        const e = EDGES[idx], p1 = projected[e.a], p2 = projected[e.b];
+        const focused = focus === e.a || focus === e.b;
+        const isCyc = e.kind === 'cycle' && idealMix < 0.5;
+        const isGiant = e.kind === 'giant' && idealMix < 0.5;
+        const isAnom = e.kind === 'anomaly' && idealMix < 0.5;
+        if (focus < 0 && !isCyc && !isAnom && idx % 2 === 1) continue;
+        const pm = project3D((p1.wx + p2.wx) * 0.5, Math.min(p1.wy, p2.wy) - 18, (p1.wz + p2.wz) * 0.5, camYaw, camPitch, sf);
+        const baseA = focus >= 0 ? (focused ? 0.90 : 0.06) : (isCyc ? 0.68 : (isAnom ? 0.44 : (isGiant ? 0.24 : 0.16)));
+        ctx.beginPath();
+        ctx.moveTo(p1.sx, p1.sy);
+        ctx.quadraticCurveTo(pm.sx, pm.sy, p2.sx, p2.sy);
+        ctx.strokeStyle = (isCyc || isAnom) ? `rgba(244,63,94,${baseA})` : (isGiant ? `rgba(251,146,60,${baseA})` : `rgba(253,224,71,${baseA})`);
+        ctx.lineWidth = focused ? 2.0 : (isCyc ? 1.7 : 0.85);
+        ctx.stroke();
+
+        if ((idx % stride === 0 || focused || isCyc) && (focus < 0 || focused)) {
+          const u = (t * e.speed + e.phase) % 1, inv = 1 - u;
+          const px = inv * inv * p1.sx + 2 * inv * u * pm.sx + u * u * p2.sx;
+          const py = inv * inv * p1.sy + 2 * inv * u * pm.sy + u * u * p2.sy;
+          ctx.fillStyle = (isCyc || isAnom) ? '#fb7185' : '#fef08a';
+          ctx.beginPath(); ctx.arc(px, py, focused ? 2.6 : 1.7, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      // Step D: Front-hemisphere foliage clouds & core crown in front of the trunk!
+      for (let ci = 0; ci < canopyItems.length; ci++) {
+        if (canopyItems[ci].z <= 12) drawCanopyItem(canopyItems[ci], ci);
+      }
+
+      // ---------------------------------------------------------------------
+      // Layer 6: Drifting Sakura / Golden Forest Petals & Bloom Gust
+      // ---------------------------------------------------------------------
+      ctx.save();
+      for (let i = 0; i < PETALS.length; i++) {
+        const pt = PETALS[i];
+        pt.x += (pt.vx + Math.sin(t + pt.phase) * 6) * dt;
+        pt.y += pt.vy * dt;
+        if (pt.x > 240) pt.x = -240;
+        if (pt.y > 110) pt.y = -230;
+        if (pt.y < -235) pt.y = 95;
+        const p = project3D(pt.x, pt.y, pt.z, camYaw, camPitch, sf);
+        ctx.save();
+        ctx.translate(p.sx, p.sy);
+        ctx.rotate(pt.rot + t * 1.2);
+        ctx.globalAlpha = 0.50 + 0.38 * Math.sin(t * 2.4 + pt.phase);
+        ctx.fillStyle = pt.col;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, Math.max(1.2, pt.size * p.scale), Math.max(0.7, pt.size * 0.48 * p.scale), 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      if (burstPetals.length > 0) {
+        burstPetals = burstPetals.filter(bp => bp.life > 0.02);
+        for (let i = 0; i < burstPetals.length; i++) {
+          const bp = burstPetals[i];
+          bp.x += bp.vx * dt; bp.y += bp.vy * dt; bp.z += bp.vz * dt;
+          bp.vx *= 0.96; bp.vy *= 0.97; bp.vz *= 0.96; bp.life -= bp.decay * dt;
+          const p = project3D(bp.x, bp.y, bp.z, camYaw, camPitch, sf);
+          ctx.save();
+          ctx.translate(p.sx, p.sy);
+          ctx.rotate(bp.rot + t * 3);
+          ctx.globalAlpha = Math.max(0, bp.life);
+          ctx.fillStyle = bp.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, Math.max(1.4, bp.size * p.scale * bp.life), Math.max(0.8, bp.size * 0.5 * p.scale * bp.life), 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+      ctx.globalAlpha = 1;
+
+      // ---------------------------------------------------------------------
+      // Layer 7: Minimal Landmark Callouts
+      // ---------------------------------------------------------------------
+      ctx.font = '600 12px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
+      const drawTag = (idx, text, color, dy) => {
+        const p = projected[idx];
+        if (!p || p.alpha < 0.2) return;
+        const tw = ctx.measureText(text).width + 16;
+        const tx = Math.max(tw / 2 + 12, Math.min(W - tw / 2 - 12, p.sx));
+        const ty = Math.max(66, Math.min(H - 68, p.sy + dy));
+        roundRectPath(ctx, tx - tw / 2, ty - 13, tw, 20, 10);
+        ctx.fillStyle = 'rgba(6, 24, 20, 0.78)';
+        ctx.fill();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 0.95;
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.fillText(text, tx, ty + 1);
+      };
+
+      if (projected[CORE_IDX]) {
+        drawTag(CORE_IDX, `${NODES[CORE_IDX].label} · 黄金树冠`, '#fde68a', -projected[CORE_IDX].size - 16);
+      }
+      if (!isIdeal) {
+        HOTSPOT_INDICES.forEach(hi => {
+          const n = NODES[hi];
+          const suffix = n.status === 'giant' ? '垂枝树瘤' : (n.status === 'cycle' ? '绞杀枯藤' : '无叶枯枝');
+          const col = n.status === 'giant' ? '#fdba74' : '#fda4af';
+          drawTag(hi, `${n.label} · ${suffix}`, col, projected[hi].size + 18);
+        });
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    function pickNode(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const mx = clientX - rect.left, my = clientY - rect.top;
+      let best = -1, bestD = 42;
+      for (let i = 0; i < projected.length; i++) {
+        const p = projected[i];
+        if (p.alpha < 0.15) continue;
+        const d = Math.hypot(mx - p.sx, my - p.sy);
+        if (d < Math.max(p.size + 8, 20) && d < bestD) { bestD = d; best = p.i; }
+      }
+      return best;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true; draggedMoved = false; lastX = e.clientX; lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (dragging) {
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        if (Math.hypot(dx, dy) > 2) draggedMoved = true;
+        lastX = e.clientX; lastY = e.clientY;
+        targetYaw += dx * 0.008;
+        targetPitch = Math.max(-0.12, Math.min(0.85, targetPitch + dy * 0.006));
+        return;
+      }
+      const hit = pickNode(e.clientX, e.clientY);
+      if (hit !== hoveredIdx) { hoveredIdx = hit; updateHoverCard(); }
+    });
+    canvas.addEventListener('pointerup', (e) => {
+      if (dragging) {
+        dragging = false;
+        if (!draggedMoved) {
+          const hit = pickNode(e.clientX, e.clientY);
+          pinnedIdx = (hit === pinnedIdx) ? -1 : hit;
+          hoveredIdx = hit; updateHoverCard();
+        }
+      }
+    });
+    canvas.addEventListener('pointerleave', () => {
+      dragging = false; pointerX = 0; pointerY = 0;
+      if (hoveredIdx !== -1) { hoveredIdx = -1; updateHoverCard(); }
+    });
+
+    if (!IS_EMBED) {
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        targetZoom = Math.max(0.62, Math.min(2.1, targetZoom - e.deltaY * 0.001));
+      }, { passive: false });
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') { e.preventDefault(); setMode(!isIdeal); }
+        if (e.key === 'r' || e.key === 'R') { targetYaw = 0.34; targetPitch = 0.09; targetZoom = 1.0; }
+      });
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    updateHUD();
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

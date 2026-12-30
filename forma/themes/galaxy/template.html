@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__FORMA_PAGE_TITLE__</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    body.is-embed {
+      background: transparent;
+      color: var(--foreground);
+      padding: 4px 0;
+    }
+    body.is-standalone {
+      background: #02040a;
+      color: #f1f5f9;
+      overflow: hidden;
+    }
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #02040a;
+    }
+    body.is-embed .stage-wrap {
+      height: 404px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.35);
+    }
+    body.is-standalone .stage-wrap {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+    }
+    canvas#glx {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    canvas#glx:active { cursor: grabbing; }
+
+    .hud-top {
+      pointer-events: none;
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 10;
+    }
+    .hud-brand { min-width: 0; }
+    .hud-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hud-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #f8fafc;
+      text-shadow: 0 1px 10px rgba(2, 6, 23, 0.85);
+    }
+    .hud-score {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hud-desc {
+      margin-top: 3px;
+      font-size: 12px;
+      color: rgba(203, 213, 225, 0.84);
+      line-height: 1.35;
+      max-width: 460px;
+      text-shadow: 0 1px 8px rgba(2, 6, 23, 0.9);
+    }
+    .mode-switch {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      flex-shrink: 0;
+    }
+    .pill-btn {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: rgba(226, 232, 240, 0.78);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+    .pill-btn:active { transform: scale(0.96); }
+
+    .hud-bottom {
+      pointer-events: none;
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 10;
+    }
+    .hover-card {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: min(74%, 440px);
+      min-width: 0;
+    }
+    .hover-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .hover-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .hover-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f1f5f9;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .hover-meta {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+    .hover-note {
+      margin-top: 3px;
+      font-size: 12px;
+      color: rgba(203, 213, 225, 0.88);
+      line-height: 1.4;
+    }
+
+    .hud-right-tools {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .dims-panel {
+      pointer-events: auto;
+      display: none;
+      width: 248px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #e2e8f0;
+      font-size: 12px;
+    }
+    .dims-panel.open { display: block; }
+    .dim-row { margin-top: 7px; }
+    .dim-row:first-child { margin-top: 0; }
+    .dim-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    .dim-bar-bg {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+    .dim-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #fde047);
+    }
+
+    .hint-bar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(148, 163, 184, 0.9);
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .tool-link {
+      border: none;
+      background: transparent;
+      color: #7dd3fc;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0 2px;
+      font-weight: 500;
+    }
+    .tool-link:hover { color: #e0f2fe; }
+    .standalone-only { display: none; }
+    body.is-standalone .standalone-only { display: inline-flex; }
+    @media (max-width: 600px) {
+      .hide-sm { display: none !important; }
+      .hover-card { max-width: 100%; }
+      .hud-desc { display: none; }
+    }
+  </style>
+</head>
+<body class="__FORMA_BODY_CLASS__">
+  <div id="stage-wrap" class="stage-wrap">
+    <canvas id="glx"></canvas>
+
+    <div class="hud-top">
+      <div class="hud-brand">
+        <div class="hud-title-row">
+          <span id="hud-name" class="hud-name"></span>
+          <span id="hud-score" class="hud-score"></span>
+        </div>
+        <div id="hud-desc" class="hud-desc"></div>
+      </div>
+
+      <div class="mode-switch">
+        <button id="btn-real" class="pill-btn" type="button">真实星图</button>
+        <button id="btn-ideal" class="pill-btn" type="button">瘦身蜕变</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div id="hover-card" class="hover-card">
+        <div class="hover-head">
+          <span id="hover-dot" class="hover-dot"></span>
+          <span id="hover-title" class="hover-title"></span>
+          <span id="hover-meta" class="hover-meta"></span>
+        </div>
+        <div id="hover-note" class="hover-note"></div>
+      </div>
+
+      <div class="hud-right-tools">
+        <div id="dims-panel" class="dims-panel"></div>
+        <div class="hint-bar hide-sm">
+          <span>拖拽旋转 3D</span>
+          <span style="opacity:.4">·</span>
+          <span>悬停/点击星体</span>
+          <button id="btn-dims" class="tool-link standalone-only" type="button">五维拆解</button>
+          <button id="btn-reset" class="tool-link standalone-only" type="button">重置视角</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REPORT = __FORMA_REPORT_JSON__;
+    const IS_EMBED = __FORMA_EMBED_FLAG__;
+
+    const NODES = REPORT.nodes || [];
+    const byId = Object.fromEntries(NODES.map((n, i) => [n.id, i]));
+    const CORE_IDX = byId[REPORT.core_id] !== undefined ? byId[REPORT.core_id] : 0;
+
+    const EDGES = (REPORT.edges || [])
+      .filter(e => byId[e.source] !== undefined && byId[e.target] !== undefined)
+      .map((e, idx) => ({
+        a: byId[e.source],
+        b: byId[e.target],
+        kind: e.kind || 'clean',
+        phase: (idx * 0.137) % 1,
+        speed: 0.17 + (idx % 5) * 0.045
+      }));
+
+    const SPLIT_STARS = (REPORT.split_companions || [])
+      .filter(s => byId[s.parent_id] !== undefined)
+      .map(s => ({ p: byId[s.parent_id], ox: s.ox, oy: s.oy, oz: s.oz, r: s.r }));
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) || 2026;
+    }
+
+    function mulberry32(seed) {
+      let s = seed >>> 0;
+      return () => {
+        s += 0x6D2B79F5;
+        let t = Math.imul(s ^ (s >>> 15), s | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const rng = mulberry32(hashString(REPORT.summary.repo_name || 'forma'));
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. Pre-baked offscreen optical glow & lens flare sprites
+    // -----------------------------------------------------------------------
+    function makeGlowSprite(stops, size = 128) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const g = c.getContext('2d');
+      const h = size / 2;
+      const grad = g.createRadialGradient(h, h, 0, h, h, h);
+      stops.forEach(([pos, col]) => grad.addColorStop(pos, col));
+      g.fillStyle = grad;
+      g.fillRect(0, 0, size, size);
+      return c;
+    }
+
+    function makeFlareSprite(colorA, colorB, size = 192) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const g = c.getContext('2d');
+      const h = size / 2;
+      const rg = g.createRadialGradient(h, h, 0, h, h, h * 0.56);
+      rg.addColorStop(0, '#ffffff');
+      rg.addColorStop(0.22, colorA);
+      rg.addColorStop(0.6, colorB);
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = rg;
+      g.fillRect(0, 0, size, size);
+
+      g.save();
+      g.translate(h, h);
+      const drawRay = (len, thick, alpha) => {
+        const lg = g.createLinearGradient(-len, 0, len, 0);
+        lg.addColorStop(0, 'rgba(255,255,255,0)');
+        lg.addColorStop(0.5, `rgba(255,255,255,${alpha})`);
+        lg.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = lg;
+        g.fillRect(-len, -thick / 2, len * 2, thick);
+      };
+      drawRay(h * 0.96, 1.9, 0.88);
+      g.rotate(Math.PI / 2);
+      drawRay(h * 0.74, 1.5, 0.68);
+      g.rotate(Math.PI / 4);
+      drawRay(h * 0.44, 1.0, 0.36);
+      g.rotate(Math.PI / 2);
+      drawRay(h * 0.44, 1.0, 0.36);
+      g.restore();
+      return c;
+    }
+
+    const SPRITES = {
+      star:    makeFlareSprite('rgba(254, 240, 138, 0.96)', 'rgba(56, 189, 248, 0.36)', 192),
+      clean:   makeGlowSprite([[0,'#ffffff'],[0.16,'rgba(125,211,252,0.95)'],[0.45,'rgba(14,165,233,0.34)'],[1,'rgba(0,0,0,0)']], 128),
+      sat:     makeGlowSprite([[0,'#e0f2fe'],[0.18,'rgba(56,189,248,0.85)'],[0.52,'rgba(99,102,241,0.22)'],[1,'rgba(0,0,0,0)']], 96),
+      warn:    makeGlowSprite([[0,'#fef3c7'],[0.2,'rgba(251,191,36,0.82)'],[0.55,'rgba(217,119,6,0.24)'],[1,'rgba(0,0,0,0)']], 96),
+      giant:   makeGlowSprite([[0,'#fff7ed'],[0.18,'rgba(251,146,60,0.96)'],[0.46,'rgba(234,88,12,0.48)'],[0.75,'rgba(185,28,28,0.18)'],[1,'rgba(0,0,0,0)']], 192),
+      anomaly: makeGlowSprite([[0,'#fecdd3'],[0.14,'rgba(244,63,94,0.95)'],[0.42,'rgba(190,18,60,0.46)'],[0.76,'rgba(109,40,217,0.18)'],[1,'rgba(0,0,0,0)']], 192),
+      cycle:   makeGlowSprite([[0,'#ffe4e6'],[0.16,'rgba(244,63,94,0.96)'],[0.46,'rgba(225,29,72,0.48)'],[0.78,'rgba(147,51,234,0.22)'],[1,'rgba(0,0,0,0)']], 160),
+      debris:  makeGlowSprite([[0,'rgba(203,213,225,0.75)'],[0.35,'rgba(100,116,139,0.25)'],[1,'rgba(0,0,0,0)']], 64),
+    };
+
+    const COLOR_MAP = {
+      star: '#fde047',
+      clean: '#38bdf8',
+      sat: '#60a5fa',
+      warn: '#fbbf24',
+      giant: '#fb923c',
+      anomaly: '#f43f5e',
+      cycle: '#f43f5e',
+      debris: '#94a3b8',
+    };
+
+    // -----------------------------------------------------------------------
+    // 2. Node state + spiral starfield dust
+    // -----------------------------------------------------------------------
+    const TARGET_REAL = NODES.map(n => ({ ...n.real_pos }));
+    const TARGET_IDEAL = NODES.map(n => ({ ...n.ideal_pos }));
+    const curNodes = TARGET_REAL.map(p => ({ ...p }));
+
+    const BG_STARS = Array.from({ length: 150 }, () => ({
+      u: rng(),
+      v: rng(),
+      s: 0.4 + rng() * 1.4,
+      a: 0.16 + rng() * 0.56,
+      tw: rng() * Math.PI * 2,
+      hue: rng() > 0.72 ? '#fde68a' : '#bae6fd'
+    }));
+
+    const DUST = Array.from({ length: 420 }, (_, i) => {
+      const arm = i % 3;
+      const dist = 24 + Math.pow(rng(), 0.72) * 240;
+      const baseAng = (arm / 3) * Math.PI * 2 + dist * 0.0145 + (rng() - 0.5) * 0.85;
+      const y = (rng() - 0.5) * (24 * Math.exp(-dist / 180) + 6);
+      return {
+        dist,
+        ang: baseAng,
+        y,
+        speed: (0.075 + rng() * 0.095) * (120 / (dist + 60)),
+        size: 0.7 + rng() * 1.55,
+        gold: rng() > 0.74,
+        alpha: 0.15 + rng() * 0.46
+      };
+    });
+
+    // Identify key dramatic landmarks (Core + up to 2 worst hotspots)
+    const HOTSPOT_INDICES = NODES
+      .map((n, i) => ({ n, i }))
+      .filter(x => x.i !== CORE_IDX && (x.n.status === 'giant' || x.n.status === 'anomaly' || x.n.status === 'cycle'))
+      .sort((a, b) => b.n.loc - a.n.loc)
+      .slice(0, 2)
+      .map(x => x.i);
+
+    let isIdeal = false;
+    let idealMix = 0;
+    let shockwave = 0;
+    let hoveredIdx = -1;
+    let pinnedIdx = -1;
+    let burstParticles = [];
+
+    let camYaw = 0.22;
+    let camPitch = 0.54;
+    let targetYaw = 0.22;
+    let targetPitch = 0.54;
+    let zoom = 1.0;
+    let targetZoom = 1.0;
+    const autoSpin = 0.08;
+    let dragging = false;
+    let draggedMoved = false;
+    let lastX = 0, lastY = 0;
+    let pointerX = 0, pointerY = 0;
+
+    function spawnBurst() {
+      burstParticles = [];
+      const origins = HOTSPOT_INDICES.length
+        ? HOTSPOT_INDICES.map(i => curNodes[i])
+        : (curNodes[CORE_IDX] ? [curNodes[CORE_IDX]] : []);
+      origins.forEach((o, oi) => {
+        for (let k = 0; k < 34; k++) {
+          const theta = rng() * Math.PI * 2;
+          const phi = (rng() - 0.5) * Math.PI;
+          const spd = 75 + rng() * 185;
+          burstParticles.push({
+            x: o.x, y: o.y, z: o.z,
+            vx: Math.cos(theta) * Math.cos(phi) * spd,
+            vy: Math.sin(phi) * spd,
+            vz: Math.sin(theta) * Math.cos(phi) * spd,
+            life: 1.0,
+            decay: 0.72 + rng() * 0.65,
+            size: 1.4 + rng() * 2.2,
+            color: isIdeal ? (k % 2 === 0 ? '#7dd3fc' : '#fde68a') : (oi % 2 === 0 ? '#fb923c' : '#f43f5e')
+          });
+        }
+      });
+    }
+
+    function scorePalette(val) {
+      if (val >= 90) return { fg: '#7dd3fc', bg: 'rgba(14,165,233,0.22)', bd: 'rgba(56,189,248,0.48)', btn: 'rgba(14,165,233,0.9)' };
+      if (val >= 75) return { fg: '#fdba74', bg: 'rgba(249,115,22,0.22)', bd: 'rgba(251,146,60,0.48)', btn: 'rgba(249,115,22,0.88)' };
+      return { fg: '#fda4af', bg: 'rgba(244,63,94,0.24)', bd: 'rgba(251,113,133,0.52)', btn: 'rgba(225,29,72,0.88)' };
+    }
+
+    function updateHUD() {
+      const bReal = document.getElementById('btn-real');
+      const bIdeal = document.getElementById('btn-ideal');
+      const sc = REPORT.score;
+      const sum = REPORT.summary;
+      const realPal = scorePalette(sc.total);
+      const idealPal = scorePalette(sc.ideal_total);
+
+      bReal.style.background = !isIdeal ? realPal.btn : 'transparent';
+      bReal.style.color = !isIdeal ? '#ffffff' : 'rgba(226,232,240,0.75)';
+      bIdeal.style.background = isIdeal ? idealPal.btn : 'transparent';
+      bIdeal.style.color = isIdeal ? '#ffffff' : 'rgba(226,232,240,0.75)';
+
+      const nameEl = document.getElementById('hud-name');
+      const scoreEl = document.getElementById('hud-score');
+      const descEl = document.getElementById('hud-desc');
+
+      const repoUpper = (sum.repo_name || 'REPO').toUpperCase();
+      if (!isIdeal) {
+        nameEl.textContent = `${repoUpper} · 真实星系`;
+        scoreEl.textContent = `${sc.total} 分 · ${sc.grade_label}`;
+        scoreEl.style.color = realPal.fg;
+        scoreEl.style.background = realPal.bg;
+        scoreEl.style.border = `1px solid ${realPal.bd}`;
+        descEl.textContent = sc.headline;
+      } else {
+        nameEl.textContent = `${repoUpper} · 瘦身蜕变预览`;
+        scoreEl.textContent = `${sc.ideal_total} 分 · ${sc.ideal_grade_label}`;
+        scoreEl.style.color = idealPal.fg;
+        scoreEl.style.background = idealPal.bg;
+        scoreEl.style.border = `1px solid ${idealPal.bd}`;
+        descEl.textContent = sc.ideal_headline;
+      }
+      updateHoverCard();
+    }
+
+    function activeIdx() {
+      return hoveredIdx >= 0 ? hoveredIdx : pinnedIdx;
+    }
+
+    function updateHoverCard() {
+      const dot = document.getElementById('hover-dot');
+      const title = document.getElementById('hover-title');
+      const meta = document.getElementById('hover-meta');
+      const note = document.getElementById('hover-note');
+      const idx = activeIdx();
+
+      if (idx >= 0 && NODES[idx]) {
+        const n = NODES[idx];
+        const st = isIdeal ? n.ideal_status : n.status;
+        title.textContent = n.label;
+        const shieldTxt = n.test_funcs > 0 ? ` · ${n.test_funcs}盾` : '';
+        meta.textContent = `${n.id} · ${n.loc.toLocaleString()}行${shieldTxt}`;
+        note.textContent = isIdeal ? (n.ideal_note || n.note) : n.note;
+        dot.style.background = COLOR_MAP[st] || '#38bdf8';
+      } else if (!isIdeal) {
+        const s = REPORT.summary;
+        title.textContent = `${s.displayed_modules} 星体 · ${s.edge_count} 光桥` + (s.cycle_count > 0 ? ` · ${s.cycle_count} 死结` : ' · 零死结');
+        meta.textContent = `${(s.prod_loc / 1000).toFixed(1)}k 行`;
+        note.textContent = REPORT.score.verdict;
+        dot.style.background = REPORT.score.total >= 90 ? '#38bdf8' : (REPORT.score.total >= 75 ? '#fb923c' : '#f43f5e');
+      } else {
+        title.textContent = `蜕变目标 · ${REPORT.score.ideal_total} 分璀璨秩序`;
+        meta.textContent = '零死结 · 匀称舒展';
+        note.textContent = REPORT.score.ideal_verdict;
+        dot.style.background = '#38bdf8';
+      }
+    }
+
+    // Build standalone 5-dimension breakdown drawer
+    (function populateDims() {
+      const panel = document.getElementById('dims-panel');
+      const dims = REPORT.score.dimensions || [];
+      if (!dims.length) return;
+      panel.innerHTML = dims.map(d => {
+        const pct = Math.max(4, Math.min(100, Math.round((d.score / d.max_score) * 100)));
+        return `<div class="dim-row">
+          <div class="dim-head"><span>${d.label}</span><span style="font-family:monospace;color:#7dd3fc">${d.score}/${d.max_score}</span></div>
+          <div class="dim-bar-bg"><div class="dim-bar-fill" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('');
+    })();
+
+    function setMode(ideal) {
+      if (isIdeal !== ideal) {
+        isIdeal = ideal;
+        shockwave = 1.0;
+        spawnBurst();
+        updateHUD();
+      }
+    }
+
+    document.getElementById('btn-real').onclick = () => setMode(false);
+    document.getElementById('btn-ideal').onclick = () => setMode(true);
+    const btnDims = document.getElementById('btn-dims');
+    if (btnDims) {
+      btnDims.onclick = () => document.getElementById('dims-panel').classList.toggle('open');
+    }
+    const btnReset = document.getElementById('btn-reset');
+    if (btnReset) {
+      btnReset.onclick = () => { targetYaw = 0.22; targetPitch = 0.54; targetZoom = 1.0; pinnedIdx = -1; updateHoverCard(); };
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. 3D projection & Canvas renderer
+    // -----------------------------------------------------------------------
+    const canvas = document.getElementById('glx');
+    const ctx = canvas.getContext('2d');
+    let W = 720, H = 404;
+    let projected = [];
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      W = Math.max(1, rect.width);
+      H = Math.max(1, rect.height);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function project3D(x, y, z, yaw, pitch, scaleFactor) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y2 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+      const fov = 760;
+      const depth = fov / (fov + z2 + 240);
+      return {
+        sx: W * 0.5 + x1 * depth * scaleFactor,
+        sy: H * 0.52 + y2 * depth * scaleFactor,
+        z: z2,
+        scale: depth * scaleFactor
+      };
+    }
+
+    function drawLightning(x, y, radius, t, alpha) {
+      if (alpha < 0.04) return;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let b = 0; b < 4; b++) {
+        const a0 = t * 1.65 + b * 1.57 + Math.sin(t * 7 + b) * 0.42;
+        let lx = x + Math.cos(a0) * radius * 0.4;
+        let ly = y + Math.sin(a0) * radius * 0.4;
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        for (let seg = 1; seg <= 5; seg++) {
+          const dist = radius * (0.4 + seg * 0.30);
+          const jitter = Math.sin(t * 28 + b * 9 + seg * 5) * 0.25;
+          lx = x + Math.cos(a0 + jitter) * dist;
+          ly = y + Math.sin(a0 + jitter) * dist;
+          ctx.lineTo(lx, ly);
+        }
+        ctx.strokeStyle = b % 2 === 0 ? `rgba(244,63,94,${0.75 * alpha})` : `rgba(192,132,252,${0.68 * alpha})`;
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    let lastTime = performance.now();
+
+    function render(now) {
+      const dt = Math.min(0.05, (now - lastTime) * 0.001);
+      lastTime = now;
+      const t = now * 0.001;
+
+      if (!dragging) targetYaw += autoSpin * dt;
+      const parallaxYaw = dragging ? 0 : pointerX * 0.14;
+      const parallaxPitch = dragging ? 0 : pointerY * 0.10;
+      camYaw += (targetYaw + parallaxYaw - camYaw) * 0.07;
+      camPitch += (targetPitch + parallaxPitch - camPitch) * 0.07;
+      zoom += (targetZoom - zoom) * 0.1;
+
+      const tgt = isIdeal ? TARGET_IDEAL : TARGET_REAL;
+      idealMix += ((isIdeal ? 1 : 0) - idealMix) * 0.075;
+      shockwave = Math.max(0, shockwave - dt * 1.45);
+
+      for (let i = 0; i < curNodes.length; i++) {
+        curNodes[i].x += (tgt[i].x - curNodes[i].x) * 0.08;
+        curNodes[i].y += (tgt[i].y - curNodes[i].y) * 0.08;
+        curNodes[i].z += (tgt[i].z - curNodes[i].z) * 0.08;
+        curNodes[i].r += (tgt[i].r - curNodes[i].r) * 0.08;
+        curNodes[i].alpha += (tgt[i].alpha - curNodes[i].alpha) * 0.08;
+        curNodes[i].status = tgt[i].status;
+      }
+
+      const scaleFactor = Math.min(W / 660, H / 380) * 1.16 * zoom;
+      const focus = activeIdx();
+
+      // Layer 1: Deep cosmic nebula + dynamic hotspot thermal haze
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.48, 12, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+      bg.addColorStop(0, '#0c1934');
+      bg.addColorStop(0.46, '#060c1c');
+      bg.addColorStop(1, '#02040a');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const nebC = ctx.createRadialGradient(W * 0.5, H * 0.52, 6, W * 0.5, H * 0.52, Math.min(W, H) * 0.66);
+      nebC.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+      nebC.addColorStop(0.44, 'rgba(99, 102, 241, 0.11)');
+      nebC.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = nebC;
+      ctx.fillRect(0, 0, W, H);
+
+      const heatA = 1 - idealMix;
+      if (heatA > 0.02) {
+        HOTSPOT_INDICES.forEach(hi => {
+          const n = curNodes[hi];
+          const p = project3D(n.x, n.y, n.z, camYaw, camPitch, scaleFactor);
+          const isG = NODES[hi].status === 'giant';
+          const neb = ctx.createRadialGradient(p.sx, p.sy, 4, p.sx, p.sy, 155 * scaleFactor);
+          if (isG) {
+            neb.addColorStop(0, `rgba(249, 115, 22, ${0.24 * heatA})`);
+            neb.addColorStop(0.5, `rgba(185, 28, 28, ${0.09 * heatA})`);
+          } else {
+            neb.addColorStop(0, `rgba(244, 63, 94, ${0.23 * heatA})`);
+            neb.addColorStop(0.5, `rgba(126, 34, 206, ${0.11 * heatA})`);
+          }
+          neb.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = neb;
+          ctx.fillRect(0, 0, W, H);
+        });
+      }
+      ctx.restore();
+
+      // Twinkling distant stars
+      for (let i = 0; i < BG_STARS.length; i++) {
+        const s = BG_STARS[i];
+        const tw = 0.55 + 0.45 * Math.sin(t * 2.1 + s.tw);
+        ctx.globalAlpha = s.a * tw;
+        ctx.fillStyle = s.hue;
+        ctx.beginPath();
+        ctx.arc(s.u * W, s.v * H, s.s, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Layer 2: 3D Astrolabe Orbital Rings + Guardrail Shield Ring
+      const drawOrbitRing = (R, color, lw, dashed, ticks, tickColor) => {
+        const steps = 84;
+        ctx.beginPath();
+        for (let k = 0; k <= steps; k++) {
+          const a = (k / steps) * Math.PI * 2;
+          const p = project3D(Math.cos(a) * R, 0, Math.sin(a) * R, camYaw, camPitch, scaleFactor);
+          if (k === 0) ctx.moveTo(p.sx, p.sy);
+          else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lw;
+        ctx.setLineDash(dashed ? [4, 5] : []);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (ticks > 0) {
+          ctx.beginPath();
+          for (let k = 0; k < ticks; k++) {
+            const a = (k / ticks) * Math.PI * 2 + t * 0.05;
+            const len = k % 6 === 0 ? 8 : 3.5;
+            const p1 = project3D(Math.cos(a) * (R - len), 0, Math.sin(a) * (R - len), camYaw, camPitch, scaleFactor);
+            const p2 = project3D(Math.cos(a) * (R + len), 0, Math.sin(a) * (R + len), camYaw, camPitch, scaleFactor);
+            ctx.moveTo(p1.sx, p1.sy);
+            ctx.lineTo(p2.sx, p2.sy);
+          }
+          ctx.strokeStyle = tickColor;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      };
+
+      const shieldStrength = Math.max(idealMix, REPORT.summary.shield_ratio || 0, REPORT.summary.has_arch_guard ? 0.85 : 0);
+      const shieldAlpha = 0.14 + shieldStrength * 0.24;
+      const shieldColor = shieldStrength >= 0.45
+        ? `rgba(52, 211, 153, ${shieldAlpha})`
+        : `rgba(251, 191, 36, ${shieldAlpha})`;
+
+      drawOrbitRing(106, 'rgba(125, 211, 252, 0.16)', 1, false, 0, '');
+      drawOrbitRing(150, shieldColor, 1.2, true, shieldStrength >= 0.35 ? 48 : 16, shieldColor);
+      drawOrbitRing(202, 'rgba(125, 211, 252, 0.12)', 1, false, 0, '');
+
+      if (shockwave > 0.01) {
+        const swR = (1 - shockwave) * 320 + 18;
+        drawOrbitRing(swR, `rgba(125, 211, 252, ${shockwave * 0.78})`, 2.6 * shockwave + 0.5, false, 0, '');
+      }
+
+      // Layer 3: Logarithmic spiral dust particles
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < DUST.length; i++) {
+        const d = DUST[i];
+        const a = d.ang + t * d.speed;
+        const p = project3D(Math.cos(a) * d.dist, d.y, Math.sin(a) * d.dist, camYaw, camPitch, scaleFactor);
+        const rad = Math.max(0.6, d.size * p.scale);
+        ctx.globalAlpha = d.alpha * Math.min(1, p.scale * 1.15);
+        ctx.fillStyle = d.gold ? '#fde68a' : '#7dd3fc';
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+      ctx.globalAlpha = 1;
+
+      // Layer 4: Project nodes
+      projected = curNodes.map((n, i) => {
+        let jx = 0, jy = 0, jz = 0;
+        if (!isIdeal && (n.status === 'giant' || n.status === 'anomaly' || n.status === 'cycle')) {
+          const amp = n.status === 'cycle' ? 3.2 : 2.1;
+          jx = Math.sin(t * 7.8 + i) * amp;
+          jy = Math.cos(t * 6.9 + i) * amp;
+          jz = Math.sin(t * 5.9 + i) * (amp * 0.8);
+        }
+        const p = project3D(n.x + jx, n.y + jy, n.z + jz, camYaw, camPitch, scaleFactor);
+        return { ...p, i, r: n.r * p.scale, status: n.status, alpha: n.alpha };
+      });
+
+      // Layer 5: 3D Vaulted Energy Bridges + Comet-Tail Streams
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const cometStride = EDGES.length > 80 ? 3 : 2;
+      for (let idx = 0; idx < EDGES.length; idx++) {
+        const e = EDGES[idx];
+        const p1 = projected[e.a];
+        const p2 = projected[e.b];
+        const n1 = curNodes[e.a];
+        const n2 = curNodes[e.b];
+        const focused = focus === e.a || focus === e.b;
+
+        const mx = (n1.x + n2.x) * 0.5;
+        const mz = (n1.z + n2.z) * 0.5;
+        const dist3D = Math.hypot(n1.x - n2.x, n1.z - n2.z);
+        const archLift = -Math.min(60, dist3D * 0.22);
+        const my = (n1.y + n2.y) * 0.5 + archLift;
+        const pm = project3D(mx, my, mz, camYaw, camPitch, scaleFactor);
+
+        ctx.beginPath();
+        ctx.moveTo(p1.sx, p1.sy);
+        ctx.quadraticCurveTo(pm.sx, pm.sy, p2.sx, p2.sy);
+
+        const isCyc = e.kind === 'cycle' && idealMix < 0.5;
+        const isGiant = e.kind === 'giant' && idealMix < 0.5;
+        const isAnom = e.kind === 'anomaly' && idealMix < 0.5;
+
+        const baseA = focus >= 0 ? (focused ? 0.92 : 0.10) : (isCyc ? 0.65 : (isGiant ? 0.34 : 0.27));
+        if (isCyc)        ctx.strokeStyle = `rgba(244, 63, 94, ${baseA})`;
+        else if (isGiant) ctx.strokeStyle = `rgba(251, 146, 60, ${baseA})`;
+        else if (isAnom)  ctx.strokeStyle = `rgba(244, 63, 94, ${Math.min(1, baseA * 1.35)})`;
+        else              ctx.strokeStyle = `rgba(56, 189, 248, ${baseA})`;
+
+        ctx.lineWidth = focused ? 2.2 : (isCyc ? 1.8 : (isGiant ? 1.15 : 0.95));
+        ctx.stroke();
+
+        if ((idx % cometStride === 0 || focused || isCyc) && (focus < 0 || focused)) {
+          const u = (t * e.speed + e.phase) % 1;
+          for (let ts = 0; ts < 4; ts++) {
+            const uu = Math.max(0, u - ts * 0.022);
+            const inv = 1 - uu;
+            const px = inv * inv * p1.sx + 2 * inv * uu * pm.sx + uu * uu * p2.sx;
+            const py = inv * inv * p1.sy + 2 * inv * uu * pm.sy + uu * uu * p2.sy;
+            ctx.beginPath();
+            ctx.arc(px, py, (2.1 - ts * 0.38) * (focused ? 1.3 : 1), 0, Math.PI * 2);
+            ctx.fillStyle = (isCyc || isAnom)
+              ? `rgba(251, 113, 133, ${0.88 - ts * 0.2})`
+              : (isGiant ? `rgba(253, 186, 116, ${0.85 - ts * 0.2})` : `rgba(254, 240, 138, ${0.9 - ts * 0.22})`);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Split companion stars in Ideal mode
+      if (idealMix > 0.03 && SPLIT_STARS.length > 0) {
+        for (let k = 0; k < SPLIT_STARS.length; k++) {
+          const s = SPLIT_STARS[k];
+          const par = curNodes[s.p];
+          const pp = projected[s.p];
+          const sp = project3D(
+            par.x + s.ox * idealMix,
+            par.y + s.oy * idealMix,
+            par.z + s.oz * idealMix,
+            camYaw, camPitch, scaleFactor
+          );
+          ctx.globalAlpha = idealMix * 0.85;
+          ctx.beginPath();
+          ctx.moveTo(pp.sx, pp.sy);
+          ctx.lineTo(sp.sx, sp.sy);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          const glowR = s.r * sp.scale * 4.2;
+          ctx.drawImage(SPRITES.clean, sp.sx - glowR, sp.sy - glowR, glowR * 2, glowR * 2);
+        }
+        ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+
+      // Layer 6: Depth-sorted 3D Stars (Painter's Algorithm)
+      const sorted = [...projected].sort((a, b) => b.z - a.z);
+      for (let si = 0; si < sorted.length; si++) {
+        const p = sorted[si];
+        if (p.alpha < 0.03) continue;
+        const isHov = focus === p.i;
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.globalCompositeOperation = 'lighter';
+
+        const isHot = p.status === 'giant' || p.status === 'anomaly' || p.status === 'cycle';
+        const breathe = 1 + Math.sin(t * 2.8 + p.i) * (isHot ? 0.09 : 0.04);
+        const mult = p.status === 'star' ? 5.6 : (isHot ? 3.5 : 4.2);
+        const glowSize = p.r * mult * breathe * (isHov ? 1.35 : 1);
+
+        const sprite = SPRITES[p.status] || SPRITES.clean;
+        ctx.drawImage(sprite, p.sx - glowSize, p.sy - glowSize, glowSize * 2, glowSize * 2);
+
+        if (p.status === 'giant') {
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, p.r * 0.92 * breathe, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255, 237, 213, 0.55)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(p.sx, p.sy, p.r * 1.48, p.r * 0.52, -0.35 + t * 0.25, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(251, 146, 60, 0.48)';
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+        }
+
+        if (p.status === 'anomaly' || p.status === 'cycle') {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, p.r * 0.54, 0, Math.PI * 2);
+          ctx.fillStyle = '#18040c';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(244, 63, 94, 0.92)';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          drawLightning(p.sx, p.sy, p.r, t, 1 - idealMix);
+        }
+
+        if (isHov) {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, p.r + 7, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(248, 250, 252, 0.92)';
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([4, 3]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.restore();
+      }
+
+      // Supernova burst particles
+      if (burstParticles.length > 0) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        burstParticles = burstParticles.filter(bp => bp.life > 0.02);
+        for (let i = 0; i < burstParticles.length; i++) {
+          const bp = burstParticles[i];
+          bp.x += bp.vx * dt;
+          bp.y += bp.vy * dt;
+          bp.z += bp.vz * dt;
+          bp.vx *= 0.96; bp.vy *= 0.96; bp.vz *= 0.96;
+          bp.life -= bp.decay * dt;
+          const p = project3D(bp.x, bp.y, bp.z, camYaw, camPitch, scaleFactor);
+          ctx.globalAlpha = Math.max(0, bp.life);
+          ctx.fillStyle = bp.color;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, Math.max(0.8, bp.size * p.scale * bp.life), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        ctx.globalAlpha = 1;
+      }
+
+      // Layer 7: Minimal floating landmark callouts (Core + top 2 hotspots)
+      ctx.font = '600 12px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
+      const drawTag = (idx, text, color, dy) => {
+        const p = projected[idx];
+        if (!p || p.alpha < 0.2) return;
+        const tw = ctx.measureText(text).width + 16;
+        const tx = Math.max(tw / 2 + 12, Math.min(W - tw / 2 - 12, p.sx));
+        const ty = Math.max(66, Math.min(H - 68, p.sy + dy));
+        roundRectPath(ctx, tx - tw / 2, ty - 13, tw, 20, 10);
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.66)';
+        ctx.fill();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.fillText(text, tx, ty + 1);
+      };
+
+      if (projected[CORE_IDX]) {
+        const coreNode = NODES[CORE_IDX];
+        drawTag(CORE_IDX, `${coreNode.label} · 核心`, '#fde68a', projected[CORE_IDX].r + 22);
+      }
+      if (!isIdeal) {
+        HOTSPOT_INDICES.forEach(hi => {
+          const n = NODES[hi];
+          const suffix = n.status === 'giant' ? '超重' : (n.status === 'cycle' ? '死结' : '畸变');
+          const col = n.status === 'giant' ? '#fdba74' : '#fda4af';
+          drawTag(hi, `${n.label} · ${suffix}`, col, -projected[hi].r - 16);
+        });
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. Interaction (360° drag, hover, click-pin, wheel zoom, keyboard)
+    // -----------------------------------------------------------------------
+    function pickStar(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const mx = clientX - rect.left;
+      const my = clientY - rect.top;
+      let best = -1;
+      let bestD = 32;
+      for (let i = 0; i < projected.length; i++) {
+        const p = projected[i];
+        if (p.alpha < 0.15) continue;
+        const d = Math.hypot(mx - p.sx, my - p.sy);
+        const hit = Math.max(p.r + 8, 15);
+        if (d < hit && d < bestD) {
+          bestD = d;
+          best = p.i;
+        }
+      }
+      return best;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      draggedMoved = false;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+
+      if (dragging) {
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        if (Math.hypot(dx, dy) > 2) draggedMoved = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        targetYaw += dx * 0.008;
+        targetPitch = Math.max(0.10, Math.min(1.30, targetPitch + dy * 0.006));
+        return;
+      }
+
+      const hit = pickStar(e.clientX, e.clientY);
+      if (hit !== hoveredIdx) {
+        hoveredIdx = hit;
+        updateHoverCard();
+      }
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (dragging) {
+        dragging = false;
+        if (!draggedMoved) {
+          const hit = pickStar(e.clientX, e.clientY);
+          pinnedIdx = (hit === pinnedIdx) ? -1 : hit;
+          hoveredIdx = hit;
+          updateHoverCard();
+        }
+      }
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      dragging = false;
+      pointerX = 0;
+      pointerY = 0;
+      if (hoveredIdx !== -1) {
+        hoveredIdx = -1;
+        updateHoverCard();
+      }
+    });
+
+    if (!IS_EMBED) {
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        targetZoom = Math.max(0.62, Math.min(2.1, targetZoom - e.deltaY * 0.001));
+      }, { passive: false });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') { e.preventDefault(); setMode(!isIdeal); }
+        if (e.key === 'r' || e.key === 'R') { targetYaw = 0.22; targetPitch = 0.54; targetZoom = 1.0; }
+      });
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    updateHUD();
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

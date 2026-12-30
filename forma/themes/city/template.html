@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__FORMA_PAGE_TITLE__</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    body.is-embed {
+      background: transparent;
+      color: var(--foreground);
+      padding: 4px 0;
+    }
+    body.is-standalone {
+      background: #080314;
+      color: #fdf4ff;
+      overflow: hidden;
+    }
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #080314;
+    }
+    body.is-embed .stage-wrap {
+      height: 404px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 12px 38px rgba(24, 5, 42, 0.52);
+    }
+    body.is-standalone .stage-wrap {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+    }
+    canvas#metro {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    canvas#metro:active { cursor: grabbing; }
+
+    .hud-top {
+      pointer-events: none;
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 10;
+    }
+    .hud-brand { min-width: 0; }
+    .hud-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hud-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #fdf4ff;
+      text-shadow: 0 0 14px rgba(255, 42, 133, 0.65);
+    }
+    .hud-score {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hud-desc {
+      margin-top: 3px;
+      font-size: 12px;
+      color: rgba(245, 208, 254, 0.88);
+      line-height: 1.35;
+      max-width: 460px;
+      text-shadow: 0 1px 10px rgba(8, 3, 20, 0.96);
+    }
+    .mode-switch {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(14, 4, 30, 0.72);
+      border: 1px solid rgba(255, 42, 133, 0.36);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      flex-shrink: 0;
+    }
+    .pill-btn {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: rgba(245, 208, 254, 0.82);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+    .pill-btn:active { transform: scale(0.96); }
+
+    .hud-bottom {
+      pointer-events: none;
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 10;
+    }
+    .hover-card {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(12, 4, 26, 0.78);
+      border: 1px solid rgba(0, 240, 255, 0.30);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: min(74%, 440px);
+      min-width: 0;
+    }
+    .hover-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .hover-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .hover-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fdf4ff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .hover-meta {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #67e8f9;
+      flex-shrink: 0;
+    }
+    .hover-note {
+      margin-top: 3px;
+      font-size: 12px;
+      color: rgba(241, 245, 249, 0.90);
+      line-height: 1.4;
+    }
+    .hud-right-tools {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .dims-panel {
+      pointer-events: auto;
+      display: none;
+      width: 248px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(12, 4, 26, 0.88);
+      border: 1px solid rgba(255, 42, 133, 0.34);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #fdf4ff;
+      font-size: 12px;
+    }
+    .dims-panel.open { display: block; }
+    .dim-row { margin-top: 7px; }
+    .dim-row:first-child { margin-top: 0; }
+    .dim-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    .dim-bar-bg {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(245, 208, 254, 0.18);
+      overflow: hidden;
+    }
+    .dim-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff2a85, #00f0ff);
+    }
+    .hint-bar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(245, 208, 254, 0.88);
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(12, 4, 26, 0.64);
+      border: 1px solid rgba(255, 42, 133, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .tool-link {
+      border: none;
+      background: transparent;
+      color: #00f0ff;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0 2px;
+      font-weight: 600;
+    }
+    .tool-link:hover { color: #ff79c6; }
+    .standalone-only { display: none; }
+    body.is-standalone .standalone-only { display: inline-flex; }
+    @media (max-width: 600px) {
+      .hide-sm { display: none !important; }
+      .hover-card { max-width: 100%; }
+      .hud-desc { display: none; }
+    }
+  </style>
+</head>
+<body class="__FORMA_BODY_CLASS__">
+  <div id="stage-wrap" class="stage-wrap">
+    <canvas id="metro"></canvas>
+
+    <div class="hud-top">
+      <div class="hud-brand">
+        <div class="hud-title-row">
+          <span id="hud-name" class="hud-name"></span>
+          <span id="hud-score" class="hud-score"></span>
+        </div>
+        <div id="hud-desc" class="hud-desc"></div>
+      </div>
+
+      <div class="mode-switch">
+        <button id="btn-real" class="pill-btn" type="button">夜之城实景</button>
+        <button id="btn-ideal" class="pill-btn" type="button">极乐新都</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div id="hover-card" class="hover-card">
+        <div class="hover-head">
+          <span id="hover-dot" class="hover-dot"></span>
+          <span id="hover-title" class="hover-title"></span>
+          <span id="hover-meta" class="hover-meta"></span>
+        </div>
+        <div id="hover-note" class="hover-note"></div>
+      </div>
+
+      <div class="hud-right-tools">
+        <div id="dims-panel" class="dims-panel"></div>
+        <div class="hint-bar hide-sm">
+          <span>拖拽 360° 巡航</span>
+          <span style="opacity:.4">·</span>
+          <span>悬停/点击街区</span>
+          <button id="btn-dims" class="tool-link standalone-only" type="button">五维拆解</button>
+          <button id="btn-reset" class="tool-link standalone-only" type="button">重置视角</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REPORT = __FORMA_REPORT_JSON__;
+    const IS_EMBED = __FORMA_EMBED_FLAG__;
+
+    const NODES = REPORT.nodes || [];
+    const byId = Object.fromEntries(NODES.map((n, i) => [n.id, i]));
+    const CORE_IDX = byId[REPORT.core_id] !== undefined ? byId[REPORT.core_id] : 0;
+
+    const EDGES = (REPORT.edges || [])
+      .filter(e => byId[e.source] !== undefined && byId[e.target] !== undefined)
+      .map((e, idx) => ({
+        a: byId[e.source],
+        b: byId[e.target],
+        kind: e.kind || 'clean',
+        phase: (idx * 0.171) % 1,
+        speed: 0.25 + (idx % 5) * 0.05
+      }));
+
+    const HOTSPOT_INDICES = NODES
+      .map((n, i) => ({ n, i }))
+      .filter(x => x.i !== CORE_IDX && (x.n.status === 'giant' || x.n.status === 'anomaly' || x.n.status === 'cycle'))
+      .sort((a, b) => b.n.loc - a.n.loc)
+      .slice(0, 2)
+      .map(x => x.i);
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) || 2026;
+    }
+
+    function mulberry32(seed) {
+      let s = seed >>> 0;
+      return () => {
+        s += 0x6D2B79F5;
+        let t = Math.imul(s ^ (s >>> 15), s | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const rng = mulberry32(hashString((REPORT.summary.repo_name || 'forma') + ':nightcity-v2'));
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. Pre-baked Neon Bloom Sprites & Stylized Vertical Cyber Signboard Glyphs
+    // -----------------------------------------------------------------------
+    function makeGlowSprite(stops, size = 144) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const g = c.getContext('2d');
+      const h = size / 2;
+      const grad = g.createRadialGradient(h, h, 0, h, h, h);
+      stops.forEach(([pos, col]) => grad.addColorStop(pos, col));
+      g.fillStyle = grad;
+      g.fillRect(0, 0, size, size);
+      return c;
+    }
+
+    const SPRITES = {
+      pink:   makeGlowSprite([[0,'#fff0f6'],[0.20,'rgba(255,42,133,0.92)'],[0.54,'rgba(219,39,119,0.28)'],[1,'rgba(0,0,0,0)']], 144),
+      cyan:   makeGlowSprite([[0,'#ecfeff'],[0.20,'rgba(0,240,255,0.90)'],[0.54,'rgba(6,182,212,0.26)'],[1,'rgba(0,0,0,0)']], 144),
+      yellow: makeGlowSprite([[0,'#fefce8'],[0.20,'rgba(255,230,0,0.92)'],[0.54,'rgba(234,179,8,0.28)'],[1,'rgba(0,0,0,0)']], 144),
+      orange: makeGlowSprite([[0,'#fff7ed'],[0.18,'rgba(255,107,0,0.95)'],[0.50,'rgba(234,88,12,0.44)'],[0.82,'rgba(154,52,18,0.14)'],[1,'rgba(0,0,0,0)']], 192),
+      red:    makeGlowSprite([[0,'#ffe4e6'],[0.18,'rgba(255,23,68,0.95)'],[0.50,'rgba(190,18,60,0.46)'],[0.82,'rgba(88,28,135,0.18)'],[1,'rgba(0,0,0,0)']], 192),
+    };
+
+    // -----------------------------------------------------------------------
+    // 2. Dense Night City Urban Canyon Layout + Distant Horizon Megastructures
+    // -----------------------------------------------------------------------
+    const GRID_STEP = 50;
+
+    function buildDistrictBlock(n, ideal, idx) {
+      const p = ideal ? n.ideal_pos : n.real_pos;
+      const st = ideal ? n.ideal_status : n.status;
+      const snapX = idx === CORE_IDX ? 0 : Math.round(p.x / GRID_STEP) * GRID_STEP + ((idx % 3) - 1) * 10;
+      const snapZ = idx === CORE_IDX ? 0 : Math.round(p.z / GRID_STEP) * GRID_STEP + (((idx * 2) % 3) - 1) * 10;
+      const x = idx === CORE_IDX ? 0 : (p.x * 0.40 + snapX * 0.60);
+      const z = idx === CORE_IDX ? 0 : (p.z * 0.40 + snapZ * 0.60);
+
+      // Tall dramatic Night City skyscrapers towering up against the horizon sun!
+      const baseH = Math.min(138, 32 + Math.sqrt(Math.max(50, n.loc)) * 1.48);
+      let h = baseH;
+      let w = Math.min(26, 12 + Math.sqrt(Math.max(1, n.files)) * 2.1);
+      let d = w * (0.84 + ((idx * 11) % 4) * 0.08);
+      let signCol = (idx % 3 === 0) ? '#ff2a85' : (idx % 3 === 1 ? '#00f0ff' : '#ffe600');
+      let hasHoloAd = (st === 'clean' && baseH > 68);
+      let hasSideSign = (st === 'clean' || st === 'sat' || st === 'warn') && baseH > 42;
+
+      if (idx === CORE_IDX) {
+        h = Math.max(160, baseH * 1.48);
+        w = 38; d = 28;
+        signCol = '#ffe600';
+      } else if (st === 'star') {
+        h = Math.max(118, baseH * 1.15);
+        w = 24; d = 22;
+        signCol = '#00f0ff';
+        hasHoloAd = true;
+      } else if (st === 'giant') {
+        h = 148; w = 48; d = 42;
+        signCol = '#ff6b00';
+        hasSideSign = false;
+      } else if (st === 'anomaly') {
+        h = 126; w = 32; d = 30;
+        signCol = '#ff1744';
+        hasSideSign = true;
+      } else if (st === 'cycle') {
+        h = 96; w = 26; d = 26;
+        signCol = '#ff1744';
+      } else if (st === 'debris') {
+        h = 16; w = 13; d = 13;
+        hasSideSign = false;
+      } else if (ideal) {
+        h = Math.min(108, Math.max(38, baseH * 0.90));
+        w = Math.min(21, Math.max(13, w * 0.85));
+        d = w;
+      }
+
+      return {
+        x, z, h, w, d, status: st, alpha: p.alpha,
+        signCol, hasHoloAd, hasSideSign,
+        signSide: (idx % 2 === 0 ? 1 : -1),
+        seed: (idx * 53) % 97
+      };
+    }
+
+    const REAL_BLOCKS = NODES.map((n, i) => buildDistrictBlock(n, false, i));
+    const IDEAL_BLOCKS = NODES.map((n, i) => buildDistrictBlock(n, true, i));
+    const curBlocks = REAL_BLOCKS.map(b => ({ ...b }));
+
+    const SPLIT_BLOCKS = (REPORT.split_companions || [])
+      .filter(s => byId[s.parent_id] !== undefined)
+      .map((s, k) => ({
+        p: byId[s.parent_id], ox: s.ox, oz: s.oz,
+        h: 46 + s.r * 7.2, w: 14,
+        signCol: k % 2 === 0 ? '#00f0ff' : '#ff2a85'
+      }));
+
+    // Distant silhouetted Megacity skyline ring (infinite horizon feel, parallax with camYaw!)
+    const HORIZON_TOWERS = Array.from({ length: 56 }, (_, k) => ({
+      u: k / 56,
+      w: 14 + rng() * 34,
+      h: 28 + Math.pow(rng(), 1.3) * 118,
+      neon: k % 5 === 0 ? '#ff2a85' : (k % 7 === 0 ? '#00f0ff' : null),
+      beacon: rng() > 0.58
+    }));
+
+    // Multi-level Elevated Ring Highway Spinner Streams (Red taillights + Cyan headlights!)
+    const RING_SPINNERS = Array.from({ length: 54 }, (_, k) => {
+      const level = k % 2 === 0 ? -34 : -66;
+      const rad = k % 2 === 0 ? 136 : 204;
+      const dir = (k % 4 < 2) ? 1 : -1;
+      return {
+        ang: rng() * Math.PI * 2,
+        rad: rad + ((k % 3) - 1) * 5,
+        y: level,
+        spd: (0.24 + rng() * 0.24) * dir,
+        len: 0.14 + rng() * 0.12,
+        col: dir > 0 ? '#00f0ff' : '#ff2a6d'
+      };
+    });
+
+    // Ground Avenue Akira Light-Cycles stretching to horizon
+    const STREET_LANES = [-250, -200, -150, -100, -50, 50, 100, 150, 200, 250];
+    const TRAFFIC = Array.from({ length: 42 }, (_, k) => {
+      const horiz = k % 2 === 0;
+      const lane = STREET_LANES[k % STREET_LANES.length] + ((k % 3) - 1) * 4;
+      const dir = (k % 4 < 2) ? 1 : -1;
+      return {
+        horiz, lane,
+        pos: (rng() - 0.5) * 620,
+        spd: (95 + rng() * 130) * dir,
+        len: 26 + rng() * 34,
+        col: dir > 0 ? '#00f0ff' : '#ff2a6d'
+      };
+    });
+
+    // 180 Slanted Neon Cyber-Rain Streaks
+    const RAIN = Array.from({ length: 180 }, (_, k) => ({
+      u: rng(), v: rng(),
+      len: 12 + rng() * 24,
+      spd: 0.85 + rng() * 0.72,
+      alpha: 0.10 + rng() * 0.24,
+      col: k % 3 === 0 ? '#ff6ec7' : '#67e8f9'
+    }));
+
+    // Opaque high-contrast obsidian megastructures with subtle metallic rims so bright neon signs & windows POP!
+    const PALETTES = {
+      star:    { top: '#241e42', left: '#15102e', right: '#09071a', rim: 'rgba(255,230,0,0.68)',  edge: '#ffe600', neon: '#ffe600', winA: '#fef08a', winB: '#00f0ff', sprite: 'yellow' },
+      clean:   { top: '#1d1638', left: '#120e28', right: '#080618', rim: 'rgba(0,240,255,0.42)',  edge: '#00f0ff', neon: '#00f0ff', winA: '#fde68a', winB: '#00f0ff', sprite: 'cyan' },
+      cleanP:  { top: '#29133c', left: '#180c2a', right: '#0b0518', rim: 'rgba(255,42,133,0.44)', edge: '#ff2a85', neon: '#ff2a85', winA: '#fbcfe8', winB: '#00f0ff', sprite: 'pink' },
+      sat:     { top: '#191436', left: '#100c26', right: '#070516', rim: 'rgba(168,85,247,0.36)', edge: '#a855f7', neon: '#a855f7', winA: '#67e8f9', winB: '#f0abfc', sprite: 'cyan' },
+      warn:    { top: '#291c16', left: '#1b110d', right: '#0e0806', rim: 'rgba(251,191,36,0.42)', edge: '#fbbf24', neon: '#fbbf24', winA: '#fde68a', winB: '#fb923c', sprite: 'yellow' },
+      giant:   { top: '#33170d', left: '#210f09', right: '#120705', rim: 'rgba(255,107,0,0.72)',  edge: '#ff6b00', neon: '#ff6b00', winA: '#fdba74', winB: '#ff3b00', sprite: 'orange' },
+      anomaly: { top: '#200918', left: '#140510', right: '#0a0208', rim: 'rgba(255,23,68,0.76)',  edge: '#ff1744', neon: '#ff1744', winA: '#ff1744', winB: '#00f0ff', sprite: 'red' },
+      cycle:   { top: '#280a1e', left: '#180614', right: '#0c030a', rim: 'rgba(255,23,68,0.76)',  edge: '#ff1744', neon: '#ff1744', winA: '#fb7185', winB: '#ff2a85', sprite: 'red' },
+      debris:  { top: '#1e1b2e', left: '#12101e', right: '#090812', rim: 'rgba(148,163,184,0.32)',edge: 'rgba(148,163,184,0.45)', neon: '#94a3b8', winA: '#64748b', winB: '#475569', sprite: 'cyan' },
+    };
+
+    // -----------------------------------------------------------------------
+    // 3. Interaction State & EMP Grid-Purge Spark Burst
+    // -----------------------------------------------------------------------
+    let isIdeal = false, idealMix = 0, empWave = 0, hoveredIdx = -1, pinnedIdx = -1;
+    let burstSparks = [];
+
+    // Dramatic low-angle Night City skyline camera (ZERO resemblance to isometric tower!)
+    let camYaw = 0.44, camPitch = 0.17, targetYaw = 0.44, targetPitch = 0.17;
+    let zoom = 1.0, targetZoom = 1.0;
+    const autoSpin = 0.052;
+    let dragging = false, draggedMoved = false, lastX = 0, lastY = 0, pointerX = 0, pointerY = 0;
+
+    function spawnEmpBurst() {
+      burstSparks = [];
+      const origins = HOTSPOT_INDICES.length
+        ? HOTSPOT_INDICES.map(i => curBlocks[i])
+        : (curBlocks[CORE_IDX] ? [curBlocks[CORE_IDX]] : []);
+      origins.forEach((o, oi) => {
+        for (let k = 0; k < 44; k++) {
+          const ang = rng() * Math.PI * 2, spd = 50 + rng() * 175;
+          burstSparks.push({
+            x: o.x + (rng() - 0.5) * o.w,
+            y: -rng() * o.h,
+            z: o.z + (rng() - 0.5) * o.d,
+            vx: Math.cos(ang) * spd,
+            vy: -(40 + rng() * 145),
+            vz: Math.sin(ang) * spd,
+            life: 1.0,
+            decay: 0.65 + rng() * 0.55,
+            size: 1.6 + rng() * 2.5,
+            color: isIdeal ? (k % 3 === 0 ? '#ffe600' : (k % 2 === 0 ? '#00f0ff' : '#ff2a85')) : (oi % 2 === 0 ? '#ff6b00' : '#ff1744')
+          });
+        }
+      });
+    }
+
+    function scorePalette(val) {
+      if (val >= 90) return { fg: '#67e8f9', bg: 'rgba(0,240,255,0.18)', bd: 'rgba(0,240,255,0.52)', btn: 'rgba(0,180,216,0.92)' };
+      if (val >= 75) return { fg: '#fda4af', bg: 'rgba(255,42,133,0.22)', bd: 'rgba(255,42,133,0.55)', btn: 'rgba(236,72,153,0.90)' };
+      return { fg: '#fda4af', bg: 'rgba(255,23,68,0.26)', bd: 'rgba(255,23,68,0.56)', btn: 'rgba(225,29,72,0.90)' };
+    }
+
+    function updateHUD() {
+      const bReal = document.getElementById('btn-real'), bIdeal = document.getElementById('btn-ideal');
+      const sc = REPORT.score, sum = REPORT.summary;
+      const realPal = scorePalette(sc.total), idealPal = scorePalette(sc.ideal_total);
+      bReal.style.background = !isIdeal ? realPal.btn : 'transparent'; bReal.style.color = !isIdeal ? '#ffffff' : 'rgba(245,208,254,0.80)';
+      bIdeal.style.background = isIdeal ? idealPal.btn : 'transparent'; bIdeal.style.color = isIdeal ? '#ffffff' : 'rgba(245,208,254,0.80)';
+
+      const nameEl = document.getElementById('hud-name'), scoreEl = document.getElementById('hud-score'), descEl = document.getElementById('hud-desc');
+      const repoUpper = (sum.repo_name || 'REPO').toUpperCase();
+      if (!isIdeal) {
+        nameEl.textContent = `${repoUpper} · 夜之城 NIGHT CITY`;
+        scoreEl.textContent = `${sc.total} 分 · ${sc.grade_label}`;
+        scoreEl.style.color = realPal.fg; scoreEl.style.background = realPal.bg; scoreEl.style.border = `1px solid ${realPal.bd}`;
+        descEl.textContent = sc.headline;
+      } else {
+        nameEl.textContent = `${repoUpper} · 极乐新都预览`;
+        scoreEl.textContent = `${sc.ideal_total} 分 · ${sc.ideal_grade_label}`;
+        scoreEl.style.color = idealPal.fg; scoreEl.style.background = idealPal.bg; scoreEl.style.border = `1px solid ${idealPal.bd}`;
+        descEl.textContent = sc.ideal_headline;
+      }
+      updateHoverCard();
+    }
+
+    function activeIdx() { return hoveredIdx >= 0 ? hoveredIdx : pinnedIdx; }
+
+    function updateHoverCard() {
+      const dot = document.getElementById('hover-dot'), title = document.getElementById('hover-title'), meta = document.getElementById('hover-meta'), note = document.getElementById('hover-note');
+      const idx = activeIdx();
+      if (idx >= 0 && NODES[idx]) {
+        const n = NODES[idx], st = isIdeal ? n.ideal_status : n.status;
+        title.textContent = n.label;
+        const guardTxt = n.test_funcs > 0 ? ` · 防火墙×${n.test_funcs}` : ' · 无护盾街区';
+        meta.textContent = `${n.id} · ${n.loc.toLocaleString()}行${guardTxt}`;
+        note.textContent = isIdeal ? (n.ideal_note || n.note) : n.note;
+        dot.style.background = (PALETTES[st] || PALETTES.clean).neon;
+      } else if (!isIdeal) {
+        const s = REPORT.summary;
+        title.textContent = `${s.displayed_modules} 座霓虹街区 · ${s.edge_count} 条磁浮航道`;
+        meta.textContent = `${(s.prod_loc / 1000).toFixed(1)}k 行`;
+        note.textContent = REPORT.score.verdict;
+        dot.style.background = REPORT.score.total >= 90 ? '#00f0ff' : (REPORT.score.total >= 75 ? '#ff2a85' : '#ff1744');
+      } else {
+        title.textContent = `改造目标 · ${REPORT.score.ideal_total} 分极乐霓虹新都`;
+        meta.textContent = '航道通畅 · 全城护盾';
+        note.textContent = REPORT.score.ideal_verdict;
+        dot.style.background = '#00f0ff';
+      }
+    }
+
+    (function populateDims() {
+      const panel = document.getElementById('dims-panel');
+      const dims = REPORT.score.dimensions || [];
+      if (!dims.length) return;
+      panel.innerHTML = dims.map(d => {
+        const pct = Math.max(4, Math.min(100, Math.round((d.score / d.max_score) * 100)));
+        return `<div class="dim-row">
+          <div class="dim-head"><span>${d.label}</span><span style="font-family:monospace;color:#00f0ff">${d.score}/${d.max_score}</span></div>
+          <div class="dim-bar-bg"><div class="dim-bar-fill" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('');
+    })();
+
+    function setMode(ideal) {
+      if (isIdeal !== ideal) { isIdeal = ideal; empWave = 1.0; spawnEmpBurst(); updateHUD(); }
+    }
+    document.getElementById('btn-real').onclick = () => setMode(false);
+    document.getElementById('btn-ideal').onclick = () => setMode(true);
+    const btnDims = document.getElementById('btn-dims');
+    if (btnDims) btnDims.onclick = () => document.getElementById('dims-panel').classList.toggle('open');
+    const btnReset = document.getElementById('btn-reset');
+    if (btnReset) btnReset.onclick = () => { targetYaw = 0.44; targetPitch = 0.17; targetZoom = 1.0; pinnedIdx = -1; updateHoverCard(); };
+
+    // -----------------------------------------------------------------------
+    // 4. Low-Angle Cinematic Night City Renderer:
+    //    - Giant Scanline-Sliced Synthwave Cyber-Sun & Infinite Horizon Skyline
+    //    - Opaque Obsidian Megastructures + Vertical Hanging Japanese Neon Signs
+    //    - Twin-Monolith Megacorp HQ with Spinning Hologram Core Cube
+    //    - Orthogonal Multi-Level Maglev Skyways + Ring-Highway Spinner Streams
+    // -----------------------------------------------------------------------
+    const canvas = document.getElementById('metro');
+    const ctx = canvas.getContext('2d');
+    let W = 720, H = 404, blockBounds = [];
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      W = Math.max(1, rect.width); H = Math.max(1, rect.height);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function project3D(x, y, z, yaw, pitch, sf) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y2 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+      const fov = 780;
+      const depth = fov / (fov + z2 + 315);
+      return {
+        sx: W * 0.5 + x1 * depth * sf,
+        sy: H * 0.72 + y2 * depth * sf,
+        z: z2,
+        scale: depth * sf
+      };
+    }
+
+    function drawPoly(pts, fill, stroke, lw = 1) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0].sx, pts[0].sy);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].sx, pts[i].sy);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    // Draw the colossal Synthwave scanline-sliced Cyber-Sun + distant parallax skyline!
+    function drawNightCityHorizon(t, sf) {
+      const farEdge = project3D(0, 0, 420, 0, camPitch, sf);
+      const horizonY = Math.max(H * 0.24, Math.min(H * 0.76, farEdge.sy - 4));
+
+      // 1) Vivid Synthwave Purple-Crimson Night Smog Sky
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#070312');
+      sky.addColorStop(0.32, '#17082e');
+      sky.addColorStop(0.58, '#3b0c42');
+      sky.addColorStop(0.70, '#5e1149');
+      sky.addColorStop(0.76, '#120822');
+      sky.addColorStop(1, '#05030e');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2) Colossal Glowing Synthwave Cyber-Sun with Iconic Horizontal Scanline Slices!
+      const sunX = W * 0.50;
+      const sunY = horizonY - Math.min(W, H) * 0.25;
+      const sunR = Math.min(W, H) * 0.30;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const sunAura = ctx.createRadialGradient(sunX, sunY, sunR * 0.3, sunX, sunY, sunR * 2.4);
+      sunAura.addColorStop(0, 'rgba(255, 42, 133, 0.38)');
+      sunAura.addColorStop(0.45, 'rgba(255, 107, 0, 0.18)');
+      sunAura.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sunAura;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+      ctx.clip();
+      const sg = ctx.createLinearGradient(sunX, sunY - sunR, sunX, sunY + sunR);
+      sg.addColorStop(0, '#fff3b0');
+      sg.addColorStop(0.32, '#ff9e00');
+      sg.addColorStop(0.64, '#ff2a85');
+      sg.addColorStop(1, '#9d0257');
+      ctx.fillStyle = sg;
+      ctx.fillRect(sunX - sunR, sunY - sunR, sunR * 2, sunR * 2);
+
+      // Iconic widening horizontal dark synthwave scanline bands right across the visible disc!
+      ctx.fillStyle = '#240834';
+      for (let sl = 0; sl < 7; sl++) {
+        const yOff = sunY - sunR * 0.12 + sl * sunR * 0.155;
+        const hBand = 1.8 + sl * 1.45;
+        ctx.fillRect(sunX - sunR - 2, yOff, sunR * 2 + 4, hBand);
+      }
+      ctx.restore();
+
+      // 3) Sweeping Blade Runner Atmospheric Searchlights behind the skyline
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      [-0.30, 0.28].forEach((side, bi) => {
+        const sx = W * (0.5 + side), sy = horizonY + 18;
+        const ang = -Math.PI * 0.5 + Math.sin(t * 0.45 + bi * 2.1) * 0.52;
+        const len = H * 0.95;
+        const ex = sx + Math.cos(ang) * len, ey = sy + Math.sin(ang) * len;
+        const bg = ctx.createLinearGradient(sx, sy, ex, ey);
+        bg.addColorStop(0, bi === 0 ? 'rgba(0, 240, 255, 0.20)' : 'rgba(255, 42, 133, 0.18)');
+        bg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.moveTo(sx - 5, sy); ctx.lineTo(sx + 5, sy);
+        ctx.lineTo(ex + 54, ey); ctx.lineTo(ex - 54, ey);
+        ctx.closePath();
+        ctx.fill();
+      });
+      ctx.restore();
+
+      // 4) Distant Infinite Parallax Megacity Horizon Silhouettes!
+      const shift = ((camYaw / (Math.PI * 2)) % 1 + 1) % 1;
+      for (let i = 0; i < HORIZON_TOWERS.length; i++) {
+        const ht = HORIZON_TOWERS[i];
+        const u = ((ht.u - shift) % 1 + 1) % 1;
+        const bx = u * (W + 80) - 40;
+        const bh = ht.h * (H / 404);
+        ctx.fillStyle = 'rgba(13, 6, 28, 0.92)';
+        ctx.fillRect(bx, horizonY - bh, ht.w, bh + 30);
+        if (ht.neon) {
+          ctx.fillStyle = ht.neon;
+          ctx.globalAlpha = 0.42;
+          ctx.fillRect(bx + ht.w * 0.2, horizonY - bh + 6, 2, bh * 0.55);
+          ctx.globalAlpha = 1;
+        }
+        if (ht.beacon && Math.sin(t * 3.5 + i) > 0.2) {
+          ctx.fillStyle = '#ff1744';
+          ctx.beginPath(); ctx.arc(bx + ht.w * 0.5, horizonY - bh - 2, 1.4, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Ground wet-asphalt horizon fade plane
+      const ground = ctx.createLinearGradient(0, horizonY, 0, H);
+      ground.addColorStop(0, 'rgba(22, 8, 38, 0.94)');
+      ground.addColorStop(0.28, '#090517');
+      ground.addColorStop(1, '#04020a');
+      ctx.fillStyle = ground;
+      ctx.fillRect(0, horizonY, W, H - horizonY);
+    }
+
+    // Draw an opaque obsidian cyberpunk skyscraper with neon window rows, vertical hanging signs & glitch tears
+    function drawCyberMegastructure(cx, baseY, cz, hw, hd, height, pal, sf, isHov, isWireframe, seed, t, isGlitch, signCol, hasSideSign, signSide) {
+      const topY = baseY - height;
+      const b = [
+        project3D(cx - hw, baseY, cz - hd, camYaw, camPitch, sf),
+        project3D(cx + hw, baseY, cz - hd, camYaw, camPitch, sf),
+        project3D(cx + hw, baseY, cz + hd, camYaw, camPitch, sf),
+        project3D(cx - hw, baseY, cz + hd, camYaw, camPitch, sf),
+      ];
+      const top = [
+        project3D(cx - hw, topY, cz - hd, camYaw, camPitch, sf),
+        project3D(cx + hw, topY, cz - hd, camYaw, camPitch, sf),
+        project3D(cx + hw, topY, cz + hd, camYaw, camPitch, sf),
+        project3D(cx - hw, topY, cz + hd, camYaw, camPitch, sf),
+      ];
+
+      const faces = [
+        { idx: [0, 1, 1, 0], shade: pal.left,  side: 0 },
+        { idx: [1, 2, 2, 1], shade: pal.right, side: 1 },
+        { idx: [2, 3, 3, 2], shade: pal.left,  side: 2 },
+        { idx: [3, 0, 0, 3], shade: pal.right, side: 3 },
+      ].map(f => {
+        const pts = [b[f.idx[0]], b[f.idx[1]], top[f.idx[2]], top[f.idx[3]]];
+        return { pts, avgZ: (pts[0].z + pts[1].z + pts[2].z + pts[3].z) * 0.25, shade: f.shade, side: f.side };
+      }).sort((a, b) => b.avgZ - a.avgZ);
+
+      const lw = isHov ? 2.1 : 0.85;
+      const edgeCol = isHov ? '#ffffff' : (pal.rim || pal.edge);
+
+      // Solid opaque dark obsidian facades with rich bottom-to-top atmospheric neon bounce gradient!
+      for (let i = 2; i < 4; i++) {
+        const f = faces[i];
+        let fillCol = isWireframe ? null : f.shade;
+        if (!isWireframe) {
+          const fg = ctx.createLinearGradient(f.pts[0].sx, f.pts[0].sy, f.pts[3].sx, f.pts[3].sy);
+          fg.addColorStop(0, i === 2 ? '#1e0e32' : '#130824');
+          fg.addColorStop(0.45, f.shade);
+          fg.addColorStop(1, '#070512');
+          fillCol = fg;
+        }
+        drawPoly(f.pts, fillCol, edgeCol, lw);
+
+        if (!isWireframe && height > 22) {
+          const pA = f.pts[0], pB = f.pts[1], pC = f.pts[2], pD = f.pts[3];
+          const floors = Math.min(16, Math.max(3, Math.floor(height / 8.5)));
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+
+          // Dense warm-amber / electric-cyan / neon-pink lit apartment window dashes
+          for (let fl = 1; fl < floors; fl++) {
+            const frac = fl / floors;
+            if (((fl * 7 + seed + f.side * 5) % 4) === 0) continue;
+            const lx = pA.sx + (pD.sx - pA.sx) * frac, ly = pA.sy + (pD.sy - pA.sy) * frac;
+            const rx = pB.sx + (pC.sx - pB.sx) * frac, ry = pB.sy + (pC.sy - pB.sy) * frac;
+            ctx.strokeStyle = ((fl + seed) % 3 === 0) ? pal.winB : pal.winA;
+            ctx.lineWidth = Math.max(0.85, 1.3 * pA.scale);
+            ctx.beginPath();
+            for (let sg = 0; sg < 4; sg++) {
+              if (((fl + sg * 3 + seed) % 3) === 0) continue;
+              const s0 = 0.08 + (sg / 4) * 0.84;
+              const s1 = s0 + 0.14;
+              ctx.moveTo(lx + (rx - lx) * s0, ly + (ry - ly) * s0);
+              ctx.lineTo(lx + (rx - lx) * s1, ly + (ry - ly) * s1);
+            }
+            ctx.stroke();
+          }
+
+          // Vertical neon corner racing strip running full height of the tower
+          ctx.strokeStyle = pal.edge;
+          ctx.lineWidth = isHov ? 2.4 : 1.3;
+          ctx.beginPath(); ctx.moveTo(pA.sx, pA.sy); ctx.lineTo(pD.sx, pD.sy); ctx.stroke();
+
+          // Violent RGB horizontal CRT glitch-slice tears on Blackout Quarantine towers!
+          if (isGlitch && Math.sin(t * 16 + seed + i) > -0.2) {
+            for (let gl = 0; gl < 2; gl++) {
+              const gf = ((t * 1.1 + seed * 0.19 + gl * 0.42) % 0.76) + 0.12;
+              const lx = pA.sx + (pD.sx - pA.sx) * gf, ly = pA.sy + (pD.sy - pA.sy) * gf;
+              const rx = pB.sx + (pC.sx - pB.sx) * gf, ry = pB.sy + (pC.sy - pB.sy) * gf;
+              const sh = Math.sin(t * 48 + seed + gl * 7) * 12;
+              ctx.strokeStyle = '#00f0ff'; ctx.lineWidth = 3.0;
+              ctx.beginPath(); ctx.moveTo(lx + sh, ly); ctx.lineTo(rx + sh, ry); ctx.stroke();
+              ctx.strokeStyle = '#ff1744'; ctx.lineWidth = 2.8;
+              ctx.beginPath(); ctx.moveTo(lx - sh, ly + 3.5); ctx.lineTo(rx - sh, ry + 3.5); ctx.stroke();
+            }
+          }
+          ctx.restore();
+        }
+      }
+
+      drawPoly(top, isWireframe ? null : pal.top, edgeCol, lw);
+
+      // Iconic Vertical Hanging Shinjuku / Kowloon Neon Street Signboard jutting off tower facade!
+      if (hasSideSign && !isWireframe && height > 44) {
+        const sx = cx + signSide * (hw + 2.5);
+        const syTop = -height * 0.86;
+        const syBot = -height * 0.32;
+        const sw = 6.5 * signSide;
+        const p1 = project3D(sx, syTop, cz, camYaw, camPitch, sf);
+        const p2 = project3D(sx + sw, syTop, cz, camYaw, camPitch, sf);
+        const p3 = project3D(sx + sw, syBot, cz, camYaw, camPitch, sf);
+        const p4 = project3D(sx, syBot, cz, camYaw, camPitch, sf);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        drawPoly([p1, p2, p3, p4], 'rgba(12, 4, 24, 0.85)', signCol, 1.5);
+        // Stylized glowing neon glyph strokes stacked vertically down the signboard!
+        ctx.strokeStyle = signCol;
+        ctx.lineWidth = Math.max(1.0, 1.5 * p1.scale);
+        ctx.beginPath();
+        const glyphs = 5;
+        for (let g = 0; g < glyphs; g++) {
+          const u = (g + 0.5) / glyphs;
+          const ax = p1.sx + (p4.sx - p1.sx) * u, ay = p1.sy + (p4.sy - p1.sy) * u;
+          const bx = p2.sx + (p3.sx - p2.sx) * u, by = p2.sy + (p3.sy - p2.sy) * u;
+          ctx.moveTo(ax + (bx - ax) * 0.18, ay + (by - ay) * 0.18);
+          ctx.lineTo(ax + (bx - ax) * 0.82, ay + (by - ay) * 0.82);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      return {
+        roofCenter: project3D(cx, topY, cz, camYaw, camPitch, sf),
+        baseCenter: project3D(cx, baseY, cz, camYaw, camPitch, sf)
+      };
+    }
+
+    // Floating holographic rooftop monolith projection screen (animated cyber waveform!)
+    function drawRooftopHoloAd(cx, y, cz, bw, bh, col, t, sf) {
+      const p1 = project3D(cx - bw, y, cz, camYaw, camPitch, sf);
+      const p2 = project3D(cx + bw, y, cz, camYaw, camPitch, sf);
+      const p3 = project3D(cx + bw, y - bh, cz, camYaw, camPitch, sf);
+      const p4 = project3D(cx - bw, y - bh, cz, camYaw, camPitch, sf);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      drawPoly([p1, p2, p3, p4], 'rgba(255, 42, 133, 0.14)', col, 1.4);
+      // Animated equalizer bars inside the floating holo ad
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let b = 0; b < 5; b++) {
+        const fx = 0.15 + b * 0.17;
+        const barH = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 4.0 + b * 1.3 + cx));
+        const bx = p1.sx + (p2.sx - p1.sx) * fx, by = p1.sy + (p2.sy - p1.sy) * fx;
+        const tx = p4.sx + (p3.sx - p4.sx) * fx, ty = p4.sy + (p3.sy - p4.sy) * fx;
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + (tx - bx) * barH, by + (ty - by) * barH);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Spinning 3D Holographic Data-Cube hovering between the Twin Arasaka Core Monoliths!
+    function drawSpinningHoloCube(cx, cy, cz, r, t, sf) {
+      const verts = [
+        [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+        [-1,-1, 1],[1,-1, 1],[1,1, 1],[-1,1, 1]
+      ].map(([vx, vy, vz]) => {
+        const a = t * 0.9, b = t * 0.55;
+        const x1 = vx * Math.cos(a) - vz * Math.sin(a);
+        const z1 = vx * Math.sin(a) + vz * Math.cos(a);
+        const y2 = vy * Math.cos(b) - z1 * Math.sin(b);
+        const z2 = vy * Math.sin(b) + z1 * Math.cos(b);
+        return project3D(cx + x1 * r, cy + y2 * r, cz + z2 * r, camYaw, camPitch, sf);
+      });
+      const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = '#ffe600';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i < edges.length; i++) {
+        const p1 = verts[edges[i][0]], p2 = verts[edges[i][1]];
+        ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy);
+      }
+      ctx.stroke();
+      const cP = project3D(cx, cy, cz, camYaw, camPitch, sf);
+      const gr = 38 * cP.scale;
+      ctx.drawImage(SPRITES.yellow, cP.sx - gr, cP.sy - gr, gr * 2, gr * 2);
+      ctx.restore();
+    }
+
+    let lastTime = performance.now();
+
+    function render(now) {
+      const dt = Math.min(0.05, (now - lastTime) * 0.001);
+      lastTime = now;
+      const t = now * 0.001;
+
+      if (!dragging) targetYaw += autoSpin * dt;
+      camYaw += (targetYaw + (dragging ? 0 : pointerX * 0.14) - camYaw) * 0.07;
+      camPitch += (targetPitch + (dragging ? 0 : pointerY * 0.08) - camPitch) * 0.07;
+      zoom += (targetZoom - zoom) * 0.1;
+
+      const tgt = isIdeal ? IDEAL_BLOCKS : REAL_BLOCKS;
+      idealMix += ((isIdeal ? 1 : 0) - idealMix) * 0.075;
+      empWave = Math.max(0, empWave - dt * 1.10);
+
+      for (let i = 0; i < curBlocks.length; i++) {
+        const c = curBlocks[i], g = tgt[i];
+        c.x += (g.x - c.x) * 0.08;
+        c.z += (g.z - c.z) * 0.08;
+        c.h += (g.h - c.h) * 0.08;
+        c.w += (g.w - c.w) * 0.08;
+        c.d += (g.d - c.d) * 0.08;
+        c.alpha += (g.alpha - c.alpha) * 0.08;
+        c.status = g.status;
+      }
+
+      const sf = Math.min(W / 650, H / 380) * 1.06 * zoom;
+      const focus = activeIdx();
+
+      // ---------------------------------------------------------------------
+      // Layer 1: Synthwave Cyber-Sun, Crimson-Purple Smog Sky & Infinite Horizon
+      // ---------------------------------------------------------------------
+      drawNightCityHorizon(t, sf);
+
+      // ---------------------------------------------------------------------
+      // Layer 2: Infinite Perspective Wet-Asphalt Street Grid + Reflections + Akira Traffic
+      // ---------------------------------------------------------------------
+      ctx.save();
+      for (let g = -350; g <= 350; g += GRID_STEP) {
+        const isBoulevard = (g === -50 || g === 50 || g === 0);
+        const a1 = project3D(g, 0, -380, camYaw, camPitch, sf), a2 = project3D(g, 0, 380, camYaw, camPitch, sf);
+        ctx.strokeStyle = isBoulevard ? 'rgba(0, 240, 255, 0.34)' : 'rgba(255, 42, 133, 0.16)';
+        ctx.lineWidth = isBoulevard ? 1.25 : 0.75;
+        ctx.beginPath(); ctx.moveTo(a1.sx, a1.sy); ctx.lineTo(a2.sx, a2.sy); ctx.stroke();
+
+        const b1 = project3D(-380, 0, g, camYaw, camPitch, sf), b2 = project3D(380, 0, g, camYaw, camPitch, sf);
+        ctx.strokeStyle = isBoulevard ? 'rgba(255, 42, 133, 0.30)' : 'rgba(0, 240, 255, 0.13)';
+        ctx.beginPath(); ctx.moveTo(b1.sx, b1.sy); ctx.lineTo(b2.sx, b2.sy); ctx.stroke();
+      }
+
+      // Wet rain-slicked puddle neon reflections stretching beneath every skyscraper
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < curBlocks.length; i++) {
+        const b = curBlocks[i];
+        if (b.alpha < 0.06 || b.status === 'debris') continue;
+        const pTop = project3D(b.x, 1, b.z, camYaw, camPitch, sf);
+        const pRef = project3D(b.x, Math.min(72, b.h * 0.52), b.z, camYaw, camPitch, sf);
+        const rg = ctx.createLinearGradient(pTop.sx, pTop.sy, pRef.sx, pRef.sy);
+        rg.addColorStop(0, b.signCol + '88');
+        rg.addColorStop(0.45, b.signCol + '33');
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.strokeStyle = rg;
+        ctx.lineWidth = Math.max(5, b.w * 0.72 * pTop.scale);
+        ctx.beginPath(); ctx.moveTo(pTop.sx, pTop.sy); ctx.lineTo(pRef.sx, pRef.sy); ctx.stroke();
+      }
+
+      // Ground Akira Light-Cycle traffic streaks
+      for (let i = 0; i < TRAFFIC.length; i++) {
+        const tr = TRAFFIC[i];
+        tr.pos += tr.spd * dt;
+        if (tr.pos > 340) tr.pos = -340;
+        if (tr.pos < -340) tr.pos = 340;
+        const tail = tr.pos - Math.sign(tr.spd) * tr.len;
+        const pH = tr.horiz ? project3D(tr.pos, -1, tr.lane, camYaw, camPitch, sf) : project3D(tr.lane, -1, tr.pos, camYaw, camPitch, sf);
+        const pT = tr.horiz ? project3D(tail, -1, tr.lane, camYaw, camPitch, sf) : project3D(tr.lane, -1, tail, camYaw, camPitch, sf);
+        const tg = ctx.createLinearGradient(pH.sx, pH.sy, pT.sx, pT.sy);
+        tg.addColorStop(0, '#ffffff');
+        tg.addColorStop(0.28, tr.col);
+        tg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.strokeStyle = tg;
+        ctx.lineWidth = Math.max(1.2, 2.0 * pH.scale);
+        ctx.beginPath(); ctx.moveTo(pH.sx, pH.sy); ctx.lineTo(pT.sx, pT.sy); ctx.stroke();
+      }
+
+      // EMP Neon-Cyan Grid-Purge Shockwave on Mode Switch
+      if (empWave > 0.01) {
+        const ew = (1 - empWave) * 380 + 26;
+        const ep = [
+          project3D(-ew, -2, -ew, camYaw, camPitch, sf),
+          project3D( ew, -2, -ew, camYaw, camPitch, sf),
+          project3D( ew, -2,  ew, camYaw, camPitch, sf),
+          project3D(-ew, -2,  ew, camYaw, camPitch, sf),
+        ];
+        drawPoly(ep, null, `rgba(0, 240, 255, ${empWave * 0.96})`, 3.6 * empWave + 0.6);
+      }
+      ctx.restore();
+
+      // ---------------------------------------------------------------------
+      // Layer 3: Multi-Level Elevated Neon Ring Expressways (Mid-Skyline Traffic!)
+      // ---------------------------------------------------------------------
+      const shieldRatio = Math.max(idealMix, REPORT.summary.shield_ratio || 0, REPORT.summary.has_arch_guard ? 0.85 : 0);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      [
+        { rad: 136, y: -34, col: shieldRatio >= 0.45 ? `rgba(52, 211, 153, ${0.26 + shieldRatio * 0.34})` : 'rgba(251, 191, 36, 0.34)' },
+        { rad: 204, y: -66, col: 'rgba(255, 42, 133, 0.24)' }
+      ].forEach(ring => {
+        ctx.beginPath();
+        for (let k = 0; k <= 64; k++) {
+          const a = (k / 64) * Math.PI * 2;
+          const p = project3D(Math.cos(a) * ring.rad, ring.y, Math.sin(a) * ring.rad, camYaw, camPitch, sf);
+          if (k === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.strokeStyle = ring.col;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      });
+
+      // Flying Blade Runner Spinner light-trails weaving along elevated ring expressways!
+      for (let i = 0; i < RING_SPINNERS.length; i++) {
+        const sp = RING_SPINNERS[i];
+        sp.ang += sp.spd * dt;
+        const aHead = sp.ang, aTail = sp.ang - Math.sign(sp.spd) * sp.len;
+        const pH = project3D(Math.cos(aHead) * sp.rad, sp.y, Math.sin(aHead) * sp.rad, camYaw, camPitch, sf);
+        const pM = project3D(Math.cos((aHead + aTail) * 0.5) * sp.rad, sp.y, Math.sin((aHead + aTail) * 0.5) * sp.rad, camYaw, camPitch, sf);
+        const pT = project3D(Math.cos(aTail) * sp.rad, sp.y, Math.sin(aTail) * sp.rad, camYaw, camPitch, sf);
+        const sg = ctx.createLinearGradient(pH.sx, pH.sy, pT.sx, pT.sy);
+        sg.addColorStop(0, '#ffffff');
+        sg.addColorStop(0.28, sp.col);
+        sg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.strokeStyle = sg;
+        ctx.lineWidth = Math.max(1.1, 2.0 * pH.scale);
+        ctx.beginPath(); ctx.moveTo(pH.sx, pH.sy); ctx.quadraticCurveTo(pM.sx, pM.sy, pT.sx, pT.sy); ctx.stroke();
+      }
+      ctx.restore();
+
+      // ---------------------------------------------------------------------
+      // Layer 4: Orthogonal Elevated Maglev Sky-Bridges (Dependencies!)
+      //          Sharp L-shaped mid-level cyber walkways — ZERO parabolic arcs!
+      // ---------------------------------------------------------------------
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const stride = EDGES.length > 75 ? 3 : 2;
+      for (let idx = 0; idx < EDGES.length; idx++) {
+        const e = EDGES[idx], b1 = curBlocks[e.a], b2 = curBlocks[e.b];
+        const focused = focus === e.a || focus === e.b;
+        const isCyc = e.kind === 'cycle' && idealMix < 0.5;
+        const isGiant = e.kind === 'giant' && idealMix < 0.5;
+        const isAnom = e.kind === 'anomaly' && idealMix < 0.5;
+        const bridgeY = -Math.min(b1.h, b2.h) * 0.62 - 8;
+
+        // Sharp orthogonal L-shaped elevated skyway routing along city blocks!
+        const p1 = project3D(b1.x, bridgeY, b1.z, camYaw, camPitch, sf);
+        const pc = project3D(b2.x, bridgeY, b1.z, camYaw, camPitch, sf);
+        const p2 = project3D(b2.x, bridgeY, b2.z, camYaw, camPitch, sf);
+
+        const baseA = focus >= 0 ? (focused ? 0.94 : 0.06) : (isCyc ? 0.72 : (isGiant ? 0.30 : 0.20));
+        ctx.strokeStyle = (isCyc || isAnom) ? `rgba(255,23,68,${baseA})` : (isGiant ? `rgba(255,107,0,${baseA})` : (idx % 2 === 0 ? `rgba(0,240,255,${baseA})` : `rgba(255,42,133,${baseA})`));
+        ctx.lineWidth = focused ? 2.2 : (isCyc ? 1.8 : 0.95);
+        ctx.beginPath();
+        ctx.moveTo(p1.sx, p1.sy);
+        ctx.lineTo(pc.sx, pc.sy);
+        ctx.lineTo(p2.sx, p2.sy);
+        ctx.stroke();
+
+        // Glowing maglev express pod streaking cleanly along the L-shaped skybridge!
+        if ((idx % stride === 0 || focused || isCyc) && (focus < 0 || focused)) {
+          const u = (t * e.speed + e.phase) % 1;
+          let px, py;
+          if (u < 0.5) {
+            const f = u * 2;
+            px = p1.sx + (pc.sx - p1.sx) * f; py = p1.sy + (pc.sy - p1.sy) * f;
+          } else {
+            const f = (u - 0.5) * 2;
+            px = pc.sx + (p2.sx - pc.sx) * f; py = pc.sy + (p2.sy - pc.sy) * f;
+          }
+          ctx.fillStyle = (isCyc || isAnom) ? '#ff1744' : (isGiant ? '#ff9e00' : '#ffffff');
+          ctx.beginPath(); ctx.arc(px, py, focused ? 2.8 : 1.8, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      // ---------------------------------------------------------------------
+      // Layer 5: Depth-Sorted Opaque Night City Megastructures + Hanging Signs
+      // ---------------------------------------------------------------------
+      const items = curBlocks.map((b, i) => ({
+        kind: 'main', i, b,
+        z: project3D(b.x, -b.h * 0.4, b.z, camYaw, camPitch, sf).z
+      }));
+      if (idealMix > 0.05) {
+        for (let k = 0; k < SPLIT_BLOCKS.length; k++) {
+          const sb = SPLIT_BLOCKS[k], par = curBlocks[sb.p];
+          const sx = par.x + sb.ox * idealMix, sz = par.z + sb.oz * idealMix;
+          items.push({ kind: 'split', sb, sx, sz, z: project3D(sx, -sb.h * 0.4, sz, camYaw, camPitch, sf).z });
+        }
+      }
+      items.sort((a, b) => b.z - a.z);
+      blockBounds = new Array(curBlocks.length);
+
+      for (let idx = 0; idx < items.length; idx++) {
+        const item = items[idx];
+        if (item.kind === 'split') {
+          ctx.save();
+          ctx.globalAlpha = idealMix * 0.94;
+          const spPal = item.sb.signCol === '#ff2a85' ? PALETTES.cleanP : PALETTES.clean;
+          drawCyberMegastructure(item.sx, 0, item.sz, item.sb.w * 0.5, item.sb.w * 0.5, item.sb.h * idealMix, spPal, sf, false, false, idx * 17, t, false, item.sb.signCol, true, idx % 2 === 0 ? 1 : -1);
+          ctx.restore();
+          continue;
+        }
+
+        const { i, b } = item;
+        if (b.alpha < 0.04) continue;
+        const pal = (b.status === 'clean' && b.signCol === '#ff2a85') ? PALETTES.cleanP : (PALETTES[b.status] || PALETTES.clean);
+        const isHov = focus === i;
+        ctx.save();
+        ctx.globalAlpha = b.alpha;
+
+        let roofTip;
+        let baseCenter;
+
+        // 1) CORE HQ: Arasaka Twin-Monolith Megacorp Towers + Spinning Central 3D Holo-Cube!
+        if (i === CORE_IDX) {
+          const piers = [
+            { dx: -13, col: '#ffe600', side: -1, seed: b.seed,     z: project3D(b.x - 13, 0, b.z, camYaw, camPitch, sf).z },
+            { dx:  13, col: '#00f0ff', side:  1, seed: b.seed + 9, z: project3D(b.x + 13, 0, b.z, camYaw, camPitch, sf).z },
+          ].sort((a, bb) => bb.z - a.z);
+          drawCyberMegastructure(b.x + piers[0].dx, 0, b.z, 9.5, 11, b.h, pal, sf, isHov, false, piers[0].seed, t, false, piers[0].col, true, piers[0].side);
+          // Elevated neon sky-deck bridging the twin monolith piers + spinning golden 3D Holo-Cube
+          drawCyberMegastructure(b.x, -b.h * 0.52, b.z, 18, 9, 14, pal, sf, isHov, false, b.seed + 3, t, false, '#ffe600', false, 1);
+          drawSpinningHoloCube(b.x, -b.h * 0.88, b.z, 12.5, t, sf);
+          drawCyberMegastructure(b.x + piers[1].dx, 0, b.z, 9.5, 11, b.h, pal, sf, isHov, false, piers[1].seed, t, false, piers[1].col, true, piers[1].side);
+          roofTip = project3D(b.x, -b.h - 14, b.z, camYaw, camPitch, sf);
+          baseCenter = project3D(b.x, 0, b.z, camYaw, camPitch, sf);
+        } else {
+          const isGlitch = (b.status === 'anomaly' || b.status === 'cycle') && idealMix < 0.65;
+          const res = drawCyberMegastructure(
+            b.x, 0, b.z, b.w * 0.5, b.d * 0.5, b.h,
+            pal, sf, isHov, b.status === 'debris', b.seed, t, isGlitch, b.signCol, b.hasSideSign, b.signSide
+          );
+          roofTip = res.roofCenter;
+          baseCenter = res.baseCenter;
+
+          // Healthy major towers: Floating animated Neon Holographic Rooftop Ads!
+          if (b.hasHoloAd && b.status === 'clean') {
+            drawRooftopHoloAd(b.x, -b.h - 6, b.z, b.w * 0.62, 16, b.signCol, t, sf);
+            roofTip = project3D(b.x, -b.h - 24, b.z, camYaw, camPitch, sf);
+          }
+
+          // GIANT: Kowloon Overcrowded Brutalist Megablock (stacked illegal container blocks + industrial smog)
+          if (b.status === 'giant') {
+            drawCyberMegastructure(b.x + 14, -b.h * 0.52, b.z - 8, b.w * 0.44, b.d * 0.38, 38, pal, sf, isHov, false, b.seed + 11, t, false, '#ff6b00', false, 1);
+            drawCyberMegastructure(b.x - 13, -b.h * 0.78, b.z + 9, b.w * 0.36, b.d * 0.34, 34, pal, sf, isHov, false, b.seed + 23, t, false, '#ffe600', true, -1);
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            const gR = (44 + Math.sin(t * 5) * 6) * roofTip.scale;
+            ctx.drawImage(SPRITES.orange, roofTip.sx - gR, roofTip.sy - gR, gR * 2, gR * 2);
+            ctx.restore();
+          }
+
+          // ANOMALY / CYCLE: Blackout Quarantine Red-Zone (flashing crimson holo-cordon + flicker strobe!)
+          if ((b.status === 'anomaly' || b.status === 'cycle') && idealMix < 0.85) {
+            const flicker = Math.sin(t * 25 + i) > -0.3 ? 1 : 0.2;
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            // Pulsing crimson quarantine holo-cordon ring circling tower waist
+            ctx.beginPath();
+            for (let k = 0; k <= 36; k++) {
+              const a = (k / 36) * Math.PI * 2 + t * 0.8;
+              const qp = project3D(b.x + Math.cos(a) * (b.w * 0.88), -b.h * 0.65, b.z + Math.sin(a) * (b.d * 0.88), camYaw, camPitch, sf);
+              if (k === 0) ctx.moveTo(qp.sx, qp.sy); else ctx.lineTo(qp.sx, qp.sy);
+            }
+            ctx.strokeStyle = `rgba(255, 23, 68, ${0.88 * flicker * (1 - idealMix)})`;
+            ctx.lineWidth = 2.0;
+            ctx.setLineDash([6, 4]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            const cR = 40 * flicker * roofTip.scale * (1 - idealMix);
+            ctx.drawImage(SPRITES.red, roofTip.sx - cR, roofTip.sy - cR, cR * 2, cR * 2);
+            ctx.restore();
+          }
+        }
+
+        blockBounds[i] = {
+          cx: (roofTip.sx + baseCenter.sx) * 0.5,
+          cy: (roofTip.sy + baseCenter.sy) * 0.5,
+          roofX: roofTip.sx,
+          roofY: roofTip.sy,
+          hitR: Math.max(18, Math.abs(baseCenter.sy - roofTip.sy) * 0.55),
+          alpha: b.alpha
+        };
+        ctx.restore();
+      }
+
+      // EMP Sparks + Slanted Shimmering Neon Rain + Subtle CRT Scanlines
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      if (burstSparks.length > 0) {
+        burstSparks = burstSparks.filter(bp => bp.life > 0.02);
+        for (let i = 0; i < burstSparks.length; i++) {
+          const bp = burstSparks[i];
+          bp.x += bp.vx * dt; bp.y += bp.vy * dt; bp.z += bp.vz * dt;
+          bp.vx *= 0.96; bp.vy *= 0.97; bp.vz *= 0.96; bp.life -= bp.decay * dt;
+          const p = project3D(bp.x, bp.y, bp.z, camYaw, camPitch, sf);
+          ctx.globalAlpha = Math.max(0, bp.life);
+          ctx.fillStyle = bp.color;
+          ctx.beginPath(); ctx.arc(p.sx, p.sy, Math.max(0.9, bp.size * p.scale * bp.life), 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      ctx.lineWidth = 0.95;
+      for (let i = 0; i < RAIN.length; i++) {
+        const rn = RAIN[i];
+        rn.v += rn.spd * dt;
+        rn.u -= rn.spd * 0.16 * dt;
+        if (rn.v > 1.05) { rn.v = -0.05; rn.u = rng(); }
+        if (rn.u < -0.05) rn.u = 1.05;
+        const rx = rn.u * W, ry = rn.v * H;
+        ctx.globalAlpha = rn.alpha;
+        ctx.strokeStyle = rn.col;
+        ctx.beginPath();
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - rn.len * 0.20, ry + rn.len);
+        ctx.stroke();
+      }
+      ctx.restore();
+      ctx.globalAlpha = 1;
+
+      // ---------------------------------------------------------------------
+      // Layer 6: Minimal Cyberpunk Landmark Callouts
+      // ---------------------------------------------------------------------
+      ctx.font = '600 12px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
+      const drawTag = (idx, text, color) => {
+        const b = blockBounds[idx];
+        if (!b || b.alpha < 0.2) return;
+        const tw = ctx.measureText(text).width + 16;
+        const tx = Math.max(tw / 2 + 12, Math.min(W - tw / 2 - 12, b.roofX));
+        const ty = Math.max(66, Math.min(H - 68, b.roofY - 12));
+        roundRectPath(ctx, tx - tw / 2, ty - 13, tw, 20, 4);
+        ctx.fillStyle = 'rgba(12, 4, 26, 0.84)';
+        ctx.fill();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.0;
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.fillText(text, tx, ty + 1);
+      };
+
+      if (blockBounds[CORE_IDX]) {
+        drawTag(CORE_IDX, `${NODES[CORE_IDX].label} · 双子中枢`, '#ffe600');
+      }
+      if (!isIdeal) {
+        HOTSPOT_INDICES.forEach(hi => {
+          const n = NODES[hi];
+          const suffix = n.status === 'giant' ? '九龙拥堵巨构' : (n.status === 'cycle' ? '过载死锁' : '断电封锁黑区');
+          const col = n.status === 'giant' ? '#ff9e00' : '#ff4d6d';
+          drawTag(hi, `${n.label} · ${suffix}`, col);
+        });
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    function pickBlock(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const mx = clientX - rect.left, my = clientY - rect.top;
+      let best = -1, bestD = 44;
+      for (let i = 0; i < blockBounds.length; i++) {
+        const b = blockBounds[i];
+        if (!b || b.alpha < 0.15) continue;
+        const d = Math.min(Math.hypot(mx - b.cx, my - b.cy), Math.hypot(mx - b.roofX, my - b.roofY));
+        if (d < Math.max(20, b.hitR) && d < bestD) { bestD = d; best = i; }
+      }
+      return best;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true; draggedMoved = false; lastX = e.clientX; lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (dragging) {
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        if (Math.hypot(dx, dy) > 2) draggedMoved = true;
+        lastX = e.clientX; lastY = e.clientY;
+        targetYaw += dx * 0.008;
+        targetPitch = Math.max(0.02, Math.min(0.95, targetPitch + dy * 0.006));
+        return;
+      }
+      const hit = pickBlock(e.clientX, e.clientY);
+      if (hit !== hoveredIdx) { hoveredIdx = hit; updateHoverCard(); }
+    });
+    canvas.addEventListener('pointerup', (e) => {
+      if (dragging) {
+        dragging = false;
+        if (!draggedMoved) {
+          const hit = pickNodeOrBlock(e.clientX, e.clientY);
+          pinnedIdx = (hit === pinnedIdx) ? -1 : hit;
+          hoveredIdx = hit; updateHoverCard();
+        }
+      }
+    });
+    function pickNodeOrBlock(x, y) { return pickBlock(x, y); }
+    canvas.addEventListener('pointerleave', () => {
+      dragging = false; pointerX = 0; pointerY = 0;
+      if (hoveredIdx !== -1) { hoveredIdx = -1; updateHoverCard(); }
+    });
+
+    if (!IS_EMBED) {
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        targetZoom = Math.max(0.62, Math.min(2.1, targetZoom - e.deltaY * 0.001));
+      }, { passive: false });
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') { e.preventDefault(); setMode(!isIdeal); }
+        if (e.key === 'r' || e.key === 'R') { targetYaw = 0.44; targetPitch = 0.17; targetZoom = 1.0; }
+      });
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    updateHUD();
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>
